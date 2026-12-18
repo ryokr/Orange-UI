@@ -53,4 +53,15 @@ jobs:
           npm publish "$archive" --access public --ignore-scripts --dry-run
           if [[ "$PUBLISH" == true ]]; then
             npm publish "$archive" --access public --ignore-scripts
+            expected=$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)
+            for attempt in {1..20}; do
+              actual=$(npm view "@ryokr/ui@$version" dist.integrity --prefer-online --fetch-retries=0 2>/dev/null || true)
+              if [[ "$actual" == "sha512-$expected" ]]; then
+                echo "Verified @ryokr/ui@$version on npm"
+                exit 0
+              fi
+              sleep 6
+            done
+            echo "::error::Registry did not return the tested archive integrity"
+            exit 1
           fi
