@@ -35,7 +35,7 @@ jobs:
           cp bundle-test.mjs "$RUNNER_TEMP/consumer/"
           cd "$RUNNER_TEMP/consumer"
           echo '{"private":true,"type":"module"}' > package.json
-          pnpm add --offline "$archive" preact@11.3.0 vite@8.4.2
+          pnpm add --prefer-offline "$archive" preact@11.3.0 vite@8.4.2
           node --input-type=module -e "import {Button,DataTable} from '@ryokr/ui'; import {Drawer} from '@ryokr/ui/unstyled'; console.log(Button.name,DataTable.name,Drawer.name)"
           node bundle-test.mjs
       - uses: actions/upload-artifact@v4
