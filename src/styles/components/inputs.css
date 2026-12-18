@@ -1,0 +1,83 @@
+.ui-control {
+   display: grid;
+   gap: 6px;
+   font-weight: 600;
+   min-width: 0;
+   flex: 1;
+}
+.ui-control :is(input, select),
+.ui-password button,
+.ui-multi {
+   font: inherit;
+   font-weight: 400;
+   min-width: 0;
+   border: 1px solid var(--border-strong);
+   border-radius: 8px;
+   background: var(--bg-card);
+   padding: 8px 10px;
+   color: var(--text-main);
+   accent-color: var(--palette-tone);
+}
+.ui-control option {
+   color: CanvasText;
+   background: Canvas;
+}
+.ui-control input[type="color"] {
+   padding: 2px;
+   width: 100%;
+   height: 36px;
+}
+.ui-control :focus-visible {
+   outline: 2px solid var(--palette-tone);
+}
+.ui-control [aria-invalid="true"] {
+   border-color: var(--danger);
+}
+.ui-control small {
+   color: var(--text-muted);
+}
+.ui-control small[role="alert"] {
+   color: var(--destructive-text);
+}
+.ui-password,
+.ui-check {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+}
+.ui-password button {
+   align-self: end;
+   cursor: pointer;
+}
+.ui-check input {
+   accent-color: var(--palette-tone);
+}
+.ui-multi .ui-check {
+   display: inline-flex;
+   margin: 4px 14px 4px 0;
+}
+.ui-rating {
+   border: none;
+   min-width: 0;
+   padding: 0;
+}
+.ui-rating label {
+   position: relative;
+   font-size: 24px;
+   color: var(--text-dim);
+   cursor: pointer;
+}
+.ui-rating input {
+   position: absolute;
+   opacity: 0;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   cursor: pointer;
+}
+.ui-rating label:focus-within {
+   outline: 2px solid currentColor;
+}
+.ui-rating [data-on="true"] {
+   color: var(--palette-tone);
+}

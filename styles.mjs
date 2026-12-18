@@ -2,7 +2,10 @@ import { cpSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 
 // Add static imports only to browser modules. Node and declaration files remain CSS-free.
 const groups = {
-   buttons: 'Button Dialog PlaybackControls',
+   buttons: 'Button Dialog PlaybackControls Surfaces',
+   navigation: 'Navigation',
+   inputs: 'Inputs',
+   surfaces: 'Surfaces',
    forms: 'Avatar ChoiceFields DetailList FormFields InfoCard InlineNotice SearchField TagEditor',
    collection: 'EmptyState FavoriteButton SearchField',
    settings: 'FluentToggle SliderSettingCard SwitchRow WindowPositionDock',
@@ -20,7 +23,7 @@ const groups = {
 cpSync('src/styles', 'dist/styles', { recursive: true })
 writeFileSync('dist/styles.css', '@import "./styles/styles.css";\n')
 const common = ['base', 'tokens', 'motion']
-for (const file of readdirSync('src/components/ui').filter(name => name.endsWith('.tsx'))) {
+for (const file of readdirSync('src/components/ui').filter((name) => name.endsWith('.tsx'))) {
    const name = file.slice(0, -4)
    const styles = Object.entries(groups)
       .filter(([, names]) => names.split(' ').includes(name))
@@ -28,6 +31,6 @@ for (const file of readdirSync('src/components/ui').filter(name => name.endsWith
    if (name === 'FluentIcon' || name === 'Icons') styles.push('icons')
    if (!styles.length) throw new Error('Assign styles for ' + name)
    const path = 'dist/components/ui/' + name + '.js'
-   const imports = [...common, ...styles].map(style => "import '../../styles/" + style + ".css'").join('\n')
+   const imports = [...common, ...styles].map((style) => "import '../../styles/" + style + ".css'").join('\n')
    writeFileSync(path, imports + '\n' + readFileSync(path, 'utf8'))
 }

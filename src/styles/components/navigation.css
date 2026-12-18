@@ -1,0 +1,106 @@
+.ui-tabs > [role="tablist"],
+.ui-crumbs,
+.ui-pages,
+.ui-steps {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   flex-wrap: wrap;
+}
+.ui-tabs > [role="tablist"] {
+   border-bottom: 1px solid var(--border-subtle);
+   margin-bottom: 14px;
+}
+.ui-tabs [role="tab"],
+.ui-pages button,
+.ui-data th button {
+   border: 0;
+   background: none;
+   font: inherit;
+   font-weight: 600;
+   color: inherit;
+   cursor: pointer;
+}
+.ui-tabs [role="tab"] {
+   padding: 10px;
+   border-bottom: 3px solid transparent;
+}
+.ui-tabs [aria-selected="true"] {
+   border-color: var(--palette-tone);
+}
+.ui-pages {
+   justify-content: end;
+   gap: 12px;
+   margin-top: 10px;
+}
+.ui-pages button {
+   background: var(--bg-card);
+   padding: 7px 12px;
+   border-radius: 8px;
+}
+.ui-pages button:disabled,
+.ui-tabs [role="tab"]:disabled {
+   opacity: 0.5;
+   cursor: default;
+}
+.ui-crumbs span + span:before {
+   content: "/";
+   margin-right: 8px;
+   color: var(--text-dim);
+}
+.ui-crumbs a {
+   color: var(--text-muted);
+}
+.ui-steps {
+   padding: 0;
+   list-style: none;
+   counter-reset: step;
+}
+.ui-steps li {
+   counter-increment: step;
+   margin-right: 14px;
+}
+.ui-steps li:before {
+   content: counter(step);
+   display: inline-grid;
+   place-items: center;
+   width: 24px;
+   height: 24px;
+   border-radius: 50%;
+   background: var(--bg-hover);
+   margin-right: 6px;
+}
+.ui-steps [aria-current]:before,
+.ui-steps [data-complete="true"]:before {
+   background: var(--palette-tone);
+   color: #151515;
+}
+.ui-steps [data-complete="true"]:before {
+   content: "✓";
+}
+.ui-data > div {
+   overflow: auto;
+}
+.ui-data table {
+   border-collapse: collapse;
+   width: 100%;
+   text-align: left;
+   font-variant-numeric: tabular-nums;
+}
+.ui-data caption {
+   text-align: left;
+   font-size: 16px;
+   font-weight: 600;
+   padding-bottom: 12px;
+}
+.ui-data :is(th, td) {
+   padding: 12px;
+   border-bottom: 1px solid var(--border-subtle);
+}
+.ui-data th,
+.ui-data tbody tr:hover {
+   background: var(--bg-card);
+}
+.ui-data th button {
+   padding: 0;
+}
