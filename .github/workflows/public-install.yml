@@ -1,0 +1,33 @@
+name: Verify public install
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  install:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm install --global pnpm@12.23.0
+      - name: Download from public npm and check integrity
+        run: |
+          set -euo pipefail
+          version=$(npm view @ryokr/ui@latest version)
+          echo "Testing @ryokr/ui@$version"
+          echo '{"type":"module","private":true}' > package.json
+          for attempt in {1..12}; do
+            if pnpm add --ignore-scripts "@ryokr/ui@$version" preact@11.3.0; then
+              node --input-type=module -e "import {Button,DataTable} from '@ryokr/ui'; console.log(Button.name,DataTable.name)"
+              exit 0
+            fi
+            sleep 30
+          done
+          exit 1
