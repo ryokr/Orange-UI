@@ -38,5 +38,16 @@
     "vite": "8.4.2",
     "@preact/preset-vite": "2.10.6",
     "playwright-core": "1.57.0"
+  },
+  "description": "Orange UI components, themed controls and Fluent icons for Preact",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ryokr/Orange-UI.git"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

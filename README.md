@@ -2,9 +2,13 @@
 
 A Preact 11 component library with Orange palettes and Fluent System Icons. No Tauri runtime or asset server required.
 
+## Install
+
+    pnpm add @ryokr/ui preact@^11.3.0
+
 ## Install from a local release
 
-    pnpm add preact@^11.3.0 ./ryokr-ui-0.3.0.tgz
+    pnpm add preact@^11.3.0 ./ryokr-ui-VERSION.tgz
 
 Configure JSX with jsxImportSource set to preact. Browser bundlers load the CSS for imported component groups automatically. Mount the optional gradient definitions once per page for gradient accents. Mount Tooltip if you use rich tooltips.
 
@@ -40,7 +44,7 @@ Node resolves the same API without CSS for server rendering. Include a browser e
 
 The demo imports the package through its public exports. See demo/UiShowcase.tsx for examples and src/components/ui/index.ts for exports. The icons page copies JSX. The path data in paths.ts was extracted from the YTMS Fluent sprite. See fluent-LICENSE.txt for Microsoft's license.
 
-Before publishing, verify the npm scope, distribution rights and desired visibility. The package has no public release configured.
+Release instructions are in RELEASE.md in the source repository.
 
 
 ## Component guide
@@ -71,3 +75,4 @@ export function Library() {
    </Card>
 }
 ```
+

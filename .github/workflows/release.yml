@@ -1,0 +1,56 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        description: Publish this version to public npm
+        default: false
+permissions: {}
+concurrency: orange-ui-release
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-package
+          path: release
+      - name: Validate release and publish tested tarball
+        env:
+          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+        run: |
+          set -euo pipefail
+          version=$(node -p 'require("./package.json").version')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          archive="release/ryokr-ui-$version.tgz"
+          tar -xOf "$archive" package/package.json | jq -e --arg v "$version" '.name=="@ryokr/ui" and .version==$v'
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            [[ "$GITHUB_REF" == "refs/tags/v$version" ]]
+          else
+            [[ "$GITHUB_REF" == refs/heads/main ]]
+          fi
+          npm publish "$archive" --access public --ignore-scripts --dry-run
+          if [[ "$PUBLISH" == true ]]; then
+            npm publish "$archive" --access public --ignore-scripts
+          fi
