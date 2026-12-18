@@ -42,7 +42,7 @@ jobs:
           set -euo pipefail
           version=$(node -p 'require("./package.json").version')
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          archive="release/ryokr-ui-$version.tgz"
+          archive="./release/ryokr-ui-$version.tgz"
           tar -xOf "$archive" package/package.json | jq -e --arg v "$version" '.name=="@ryokr/ui" and .version==$v'
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
