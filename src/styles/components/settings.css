@@ -1,0 +1,471 @@
+/* ============================================================================
+   Settings Panel, Fluent Toggles, Slider Setting Row & Window Dock
+   ============================================================================ */
+
+.settings {
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+   height: 100%;
+}
+
+.settings-tabs {
+   position: relative;
+   display: grid;
+   grid-template-columns: repeat(var(--tab-count, 3), minmax(0, 1fr));
+   align-items: center;
+   gap: 6px;
+   padding: var(--pill-inset);
+   background: var(--bg-card);
+   border: 0;
+   border-radius: var(--radius-md);
+   box-shadow:
+      inset 0 0 0 1px var(--border-subtle),
+      var(--shadow-card);
+   flex-shrink: 0;
+   touch-action: none;
+   outline: none;
+}
+
+.settings-tab-pill {
+   inset-block: var(--pill-inset);
+   left: var(--pill-inset);
+   width: calc((100% - 2 * var(--pill-inset) - (var(--tab-count) - 1) * 6px) / var(--tab-count));
+   transform: translateX(calc(var(--tab-idx) * (100% + 6px)));
+   border-radius: var(--radius-sm);
+   box-shadow: var(--card-outer-shadow);
+   transition: transform 0.32s var(--ease);
+}
+
+.settings-tab-pill::before {
+   content: "";
+   position: absolute;
+   inset: auto 16px 3px;
+   height: 2.5px;
+   border-radius: 999px;
+   background: var(--theme-gradient);
+   box-shadow: 0 0 8px var(--palette-deep);
+   z-index: 3;
+   pointer-events: none;
+}
+
+.settings-tab {
+   position: relative;
+   z-index: 2;
+   height: 36px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 6px;
+   padding: 0 10px 4px;
+   border: 0;
+   border-radius: var(--radius-sm);
+   background: transparent;
+   color: var(--text-dim);
+   font-size: 12px;
+   font-weight: 600;
+   letter-spacing: 0.2px;
+   cursor: pointer;
+   transition:
+      background 0.18s var(--ease),
+      color 0.18s var(--ease);
+}
+
+.settings-tab:not(.settings-tab--active):hover {
+   background: var(--bg-hover);
+   color: var(--text-main);
+   box-shadow: var(--shadow-control);
+}
+
+.settings-tab--active {
+   color: var(--palette-detail);
+}
+
+.settings-tab--active .ui-icon,
+.settings-tab--active .ui-icon path {
+   fill: url(#ui-active-gradient) currentColor;
+}
+
+.settings-body {
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+   flex: 1;
+   min-height: 0;
+   overflow-y: auto;
+   overflow-x: hidden;
+   scrollbar-gutter: stable;
+   padding: var(--panel-shadow-space);
+   padding-inline-end: calc(var(--panel-shadow-space) - var(--scrollbar-width));
+   margin-inline: calc(-1 * var(--panel-shadow-space));
+   animation: orangeSettingsTabEnter 0.24s var(--ease) both;
+}
+
+.settings-card {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   flex-shrink: 0;
+   width: 100%;
+   padding: 12px 14px;
+   background: var(--bg-card);
+   border: 1px solid var(--border-subtle);
+   border-radius: var(--radius-sm);
+   box-shadow: var(--shadow-card);
+   font-size: 13px;
+   color: var(--text-main);
+   cursor: pointer;
+   transition: all 0.15s var(--ease);
+   text-align: left;
+}
+
+.settings-card:hover {
+   background: var(--bg-hover);
+   border-color: var(--border-strong);
+   box-shadow: var(--shadow-card-hover);
+}
+
+.settings-card-main {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   min-width: 0;
+   flex: 1;
+}
+
+.settings-card-info {
+   display: flex;
+   flex-direction: column;
+   gap: 2px;
+   min-width: 0;
+}
+
+.settings-card-label {
+   font-size: 13px;
+   font-weight: 500;
+   color: var(--text-main);
+}
+
+.settings-card-sub {
+   font-size: 11.5px;
+   color: var(--text-dim);
+}
+
+.settings-card-icon {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   width: 30px;
+   height: 30px;
+   border-radius: var(--radius-sm);
+   background: var(--tile-medallion-bg);
+   box-shadow: var(--shadow-control);
+   color: var(--text-muted);
+   flex-shrink: 0;
+   transition:
+      background 0.15s var(--ease),
+      color 0.15s var(--ease);
+}
+
+.settings-card:hover .settings-card-icon {
+   background: var(--tile-medallion-hover-bg);
+   color: var(--palette-detail);
+}
+
+/* Fluent Toggle Switch */
+
+.ui-toggle {
+   position: relative;
+   --toggle-width: 40px;
+   --toggle-height: 22px;
+   width: var(--toggle-width);
+   height: var(--toggle-height);
+   padding: 0;
+   border-radius: 999px;
+   border: 0;
+   background: var(--bg-surface-active);
+   box-shadow:
+      inset 0 0 0 1px var(--border-strong),
+      var(--shadow-well);
+   flex-shrink: 0;
+   cursor: pointer;
+   transition:
+      background 0.22s var(--ease),
+      border-color 0.22s var(--ease),
+      box-shadow 0.22s var(--ease);
+}
+
+.ui-toggle--compact {
+   --toggle-width: 34px;
+   --toggle-height: 20px;
+}
+
+.ui-toggle--on {
+   background: var(--pill-fill-bg);
+   box-shadow: 0 2px 10px var(--glow-color);
+}
+
+.ui-toggle-thumb {
+   position: absolute;
+   inset: var(--pill-inset) auto var(--pill-inset) var(--pill-inset);
+   aspect-ratio: 1;
+   border-radius: 50%;
+   background: var(--text-muted);
+   box-shadow: 0 1px 2px var(--shadow-thumb);
+   transition:
+      transform 0.22s var(--ease),
+      background 0.22s var(--ease),
+      box-shadow 0.22s var(--ease);
+}
+
+.ui-toggle--on .ui-toggle-thumb {
+   transform: translateX(calc(var(--toggle-width) - var(--toggle-height)));
+   background: var(--control-white);
+   box-shadow: 0 1px 4px var(--shadow-thumb-active);
+}
+
+/* Slider Setting Row */
+
+.ui-slider-row {
+   display: flex;
+   align-items: center;
+   flex-shrink: 0;
+   gap: 8px;
+}
+
+.ui-slider-input {
+   position: relative;
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   width: 120px;
+   height: 40px;
+   padding: 0 11px 0 8px;
+   background: var(--input-fill, var(--pill-track-bg));
+   border: 1px solid var(--border-strong);
+   border-radius: 999px;
+   box-shadow: var(--shadow-card);
+   backdrop-filter: var(--control-backdrop, blur(12px) saturate(150%));
+   flex-shrink: 0;
+   transition:
+      border-color 0.15s var(--ease),
+      background 0.15s var(--ease),
+      box-shadow 0.15s var(--ease);
+}
+
+.ui-slider-input:hover {
+   box-shadow: var(--shadow-card-hover);
+}
+
+.ui-slider-input:focus-within {
+   background: var(--input-fill, var(--bg-surface));
+   box-shadow: var(--shadow-card-hover);
+}
+
+.ui-slider-field {
+   flex: 1;
+   min-width: 0;
+   width: 44px;
+   height: 100%;
+   padding: 0;
+   background: transparent;
+   border: 0;
+   color: var(--text-main);
+   font-size: 14px;
+   font-weight: 600;
+   font-variant-numeric: tabular-nums;
+   text-align: right;
+   outline: none;
+}
+
+.ui-slider-field:disabled {
+   color: var(--text-muted);
+   opacity: 0.42;
+   cursor: not-allowed;
+}
+
+.ui-slider-unit {
+   font-size: 11px;
+   font-weight: 600;
+   letter-spacing: 0.5px;
+   color: var(--text-muted);
+   flex-shrink: 0;
+   pointer-events: none;
+}
+
+.ui-slider-input--disabled .ui-slider-unit {
+   opacity: 0.42;
+}
+
+/* Window Position Dock */
+
+.window-dock-card {
+   background: var(--bg-card);
+   border: 1px solid var(--border-subtle);
+   border-radius: var(--radius-sm);
+   box-shadow: var(--shadow-card);
+}
+
+.window-dock-card > .settings-card {
+   border: 0;
+   background: transparent;
+   box-shadow: none;
+}
+
+.window-dock-card > .settings-card:hover {
+   background: var(--bg-hover);
+}
+
+.window-dock-controls {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+   align-items: center;
+   gap: 16px 24px;
+   margin: 0 14px;
+   padding: 14px 0;
+   border-top: 1px solid var(--border-subtle);
+}
+
+.dock-dimensions {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: 10px;
+}
+
+.ui-dock.ui-dock--embedded {
+   padding: 0;
+   background: transparent;
+   border: 0;
+   box-shadow: none;
+}
+
+.ui-dock {
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+   padding: 12px 14px;
+   background: var(--bg-card);
+   border: 1px solid var(--border-subtle);
+   border-radius: var(--radius-sm);
+   box-shadow: var(--shadow-card);
+}
+
+.ui-dock-header {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 10px;
+}
+
+.ui-dock-title {
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   font-size: 13px;
+   font-weight: 500;
+   color: var(--text-main);
+}
+
+.ui-dock-badge {
+   font-size: 11px;
+   font-weight: 600;
+   color: var(--palette-detail);
+   padding: 2px 8px;
+   border-radius: 999px;
+   background: var(--pill-track-bg);
+}
+
+.ui-dock-stage {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+}
+
+.ui-dock-frame {
+   position: relative;
+   width: 212px;
+   aspect-ratio: 16 / 9;
+   border-radius: var(--radius-sm);
+   background: var(--dock-well-bg);
+   border: 1px solid var(--border-subtle);
+   box-shadow: var(--shadow-well);
+   overflow: hidden;
+   user-select: none;
+   touch-action: none;
+}
+
+.ui-dock-indicator {
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: calc(100% / 3);
+   height: calc(100% / 3);
+   padding: 4px;
+   pointer-events: none;
+   z-index: 3;
+   transform: translate3d(calc(var(--dock-col, 1) * 100%), calc(var(--dock-row, 1) * 100%), 0);
+   transition: transform 0.32s var(--ease);
+}
+
+.ui-dock-frame--dragging .ui-dock-indicator {
+   transition: transform 0.14s var(--ease);
+}
+
+.ui-dock-thumb {
+   width: 100%;
+   height: 100%;
+   border-radius: 4px;
+   background: var(--pill-fill-bg);
+   border: 1px solid var(--pill-fill-border);
+   border-top-width: 0;
+   box-shadow: var(--card-outer-shadow);
+}
+
+.ui-dock-grid {
+   position: relative;
+   z-index: 2;
+   width: 100%;
+   height: 100%;
+   display: grid;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+   grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+
+.ui-dock-slot {
+   position: relative;
+   padding: 0;
+   margin: 0;
+   border: 0;
+   background: transparent;
+   cursor: pointer;
+   outline: none;
+}
+
+.ui-dock-slot--col-0,
+.ui-dock-slot--col-1 {
+   border-right: 1px solid var(--dock-grid-line);
+}
+
+.ui-dock-slot--row-0,
+.ui-dock-slot--row-1 {
+   border-bottom: 1px solid var(--dock-grid-line);
+}
+
+.ui-dock-slot::after {
+   content: "";
+   position: absolute;
+   inset: 4px;
+   border-radius: 4px;
+   background: var(--dock-slot-hover);
+   opacity: 0;
+   transform: scale(0.94);
+   pointer-events: none;
+   transition:
+      opacity 0.16s var(--ease),
+      transform 0.16s var(--ease);
+}
+
+.ui-dock-slot:not(.ui-dock-slot--selected):hover::after {
+   opacity: 1;
+   transform: scale(1);
+}

@@ -1,0 +1,94 @@
+.ui-icon {
+   display: block;
+   flex-shrink: 0;
+}
+.ui-icon-regular {
+   display: var(--icon-regular, inline);
+}
+.ui-icon-filled {
+   display: var(--icon-filled, none);
+}
+:is(button:enabled, a, [role="menuitem"], [role="switch"], [role="tab"]):is(:hover, :focus-visible, :active),
+:is(
+   [aria-current]:not([aria-current="false"]),
+   [aria-selected="true"],
+   [aria-pressed="true"],
+   [aria-checked="true"],
+   .nav-item--active,
+   .titlebar-btn--active
+),
+.ui-icon[data-active="true"] {
+   --icon-regular: none;
+   --icon-filled: inline;
+}
+@media (prefers-reduced-motion: no-preference) {
+   body:not(.reduce-motion)
+      :where(button:enabled, a, [role="menuitem"], [role="switch"], [role="tab"]):where(
+         :hover,
+         :focus-visible,
+         [aria-pressed="true"],
+         [aria-selected="true"],
+         [aria-current="page"],
+         [aria-checked="true"]
+      )
+      .ui-icon
+      > g,
+   body:not(.reduce-motion) .ui-icon[data-active="true"] > g {
+      transform-origin: center;
+      animation: var(--icon-effect, var(--icon-motion)) var(--icon-duration, 320ms) var(--icon-ease, var(--ease));
+   }
+}
+@keyframes icon-spin {
+   60% {
+      transform: rotate(65deg);
+   }
+}
+@keyframes icon-twinkle {
+   40% {
+      transform: scale(1.16) rotate(-10deg);
+   }
+   75% {
+      transform: scale(0.95) rotate(6deg);
+   }
+}
+@keyframes icon-lift {
+   50% {
+      transform: translateY(-1.7px) scale(1.06);
+   }
+}
+@keyframes icon-pop {
+   45% {
+      transform: scale(1.16);
+   }
+   75% {
+      transform: scale(0.95);
+   }
+}
+@keyframes icon-rotate90 {
+   to {
+      transform: rotate(90deg);
+   }
+}
+@keyframes icon-shake {
+   30% {
+      transform: rotate(-11deg);
+   }
+   65% {
+      transform: rotate(8deg);
+   }
+}
+@keyframes icon-zoomTilt {
+   55% {
+      transform: scale(1.12) rotate(-10deg);
+   }
+}
+@keyframes icon-forward {
+   55% {
+      transform: translateX(1.7px);
+   }
+}
+@keyframes icon-back {
+   55% {
+      transform: translateX(-1.7px);
+   }
+}

@@ -1,0 +1,152 @@
+/* ============================================================================
+   Feedback Components (Toast Banner & Fluent Hover Tooltip)
+   ============================================================================ */
+
+.ui-toast {
+   position: absolute;
+   bottom: 16px;
+   left: 50%;
+   transform: translateX(-50%);
+   background: var(--bg-flyout);
+   border: 1px solid var(--border-strong);
+   color: var(--text-main);
+   padding: 8px 16px;
+   border-radius: var(--radius-md);
+   font-size: 12px;
+   font-weight: 500;
+   box-shadow: var(--shadow-flyout);
+   backdrop-filter: var(--acrylic-blur);
+   z-index: 100;
+   pointer-events: none;
+   white-space: nowrap;
+   max-width: calc(100% - 24px);
+   overflow: hidden;
+   text-overflow: ellipsis;
+   animation: orangeToastFadeIn 0.2s var(--ease);
+}
+
+/* Fluent Hover Tooltip */
+
+.ui-tooltip {
+   position: fixed;
+   z-index: 200;
+   box-sizing: border-box;
+   padding: 0;
+   background: var(--bg-flyout);
+   border: 1px solid var(--border-strong);
+   border-radius: var(--radius-sm);
+   color: var(--text-main);
+   box-shadow: var(--shadow-flyout);
+   backdrop-filter: var(--acrylic-blur);
+   pointer-events: none;
+   overflow: hidden;
+   contain: layout style;
+   width: 2px;
+   height: 2px;
+   left: var(--tooltip-origin-x);
+   top: var(--tooltip-origin-y);
+   transition-property: left, top, width, height;
+   transition-duration: 140ms;
+   transition-timing-function: var(--ease);
+}
+
+.ui-tooltip--visible {
+   left: var(--tooltip-left);
+   top: var(--tooltip-top);
+   width: var(--tooltip-width);
+   height: var(--tooltip-height);
+}
+
+.ui-tooltip[data-measuring] {
+   visibility: hidden;
+   transition: none;
+}
+
+.ui-tooltip--gliding {
+   transition-property: left, top, width, height, border-radius;
+   transition-duration: 280ms;
+   transition-timing-function: cubic-bezier(0.2, 0.85, 0.32, 1);
+}
+
+.ui-tooltip-content {
+   box-sizing: border-box;
+   width: max-content;
+}
+
+.ui-tooltip-inner {
+   box-sizing: border-box;
+   padding: 6px 12px;
+   width: max-content;
+   max-width: calc(100vw - 16px);
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   text-align: center;
+}
+
+.ui-tooltip-text {
+   font-size: 12px;
+   font-weight: 600;
+   line-height: 1.35;
+   white-space: nowrap;
+}
+
+.ui-tooltip--rich {
+   border-radius: var(--radius-md);
+}
+
+.ui-tooltip-inner--rich {
+   padding: 12px 14px;
+   width: 265px;
+   min-width: 200px;
+   max-width: min(310px, calc(100vw - 20px));
+   white-space: normal;
+   align-items: stretch;
+   text-align: left;
+}
+
+.ui-tooltip-card {
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+}
+
+.ui-tooltip-preview {
+   width: 100%;
+   aspect-ratio: 16 / 9;
+   object-fit: contain;
+   border-radius: var(--radius-sm);
+   background: var(--bg-card);
+}
+
+.ui-tooltip-header {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 10px;
+}
+
+.ui-tooltip-title {
+   font-size: 13.5px;
+   font-weight: 700;
+   color: var(--text-main);
+}
+
+.ui-tooltip-badge {
+   font-size: 10px;
+   font-weight: 700;
+   letter-spacing: 0.4px;
+   padding: 2px 7px;
+   border-radius: 999px;
+   background: var(--primary-fill);
+   color: var(--highlight-text);
+   border: 1px solid var(--palette-edge);
+   flex-shrink: 0;
+}
+
+.ui-tooltip-description {
+   font-size: 12px;
+   line-height: 1.42;
+   color: var(--text-muted);
+}

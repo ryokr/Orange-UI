@@ -1,0 +1,403 @@
+
+import type { JSX } from 'preact'
+import { useEffect, useState } from 'preact/hooks'
+import { useTheme, COLOR_THEMES, THEME_MODES, showToast, type ColorTheme, type ThemeMode } from './theme'
+import type {DockPosition} from '@ryokr/ui'
+import {
+   Avatar,
+   Button,
+   type CardChooserItem,
+   CheckboxRow,
+   CollapsibleCardChooser,
+   DateField,
+   DetailList,
+   Dialog,
+   Disclosure,
+   DropdownMenu,
+   EmptyState,
+   FavoriteButton,
+   FluentToggle,
+   GridRow,
+   IconPlus,
+   IconSettings,
+   IconSparkles,
+   InfoCard,
+   InlineNotice,
+   MultiSelectTiles,
+   PILL_SLIDER_RESET_HINT,
+   PillSlider,
+   PlaybackControls,
+   RadioList,
+   ResponsiveGrid,
+   richTooltipAttrs,
+   SearchField,
+   SegmentedPillChooser,
+   SliderSettingCard,
+   SwitchRow,
+   TagEditor,
+   TextAreaField,
+   TextField,
+   TimelinePill,
+   WindowPositionDock,
+} from '@ryokr/ui'
+
+const DEMO_CARDS: CardChooserItem<'acrylic' | 'mica' | 'solid'>[] = [
+   { id: 'acrylic', name: 'Acrylic', badge: 'BLUR', description: 'Translucent acrylic surface with backdrop vibrancy.' },
+   { id: 'mica', name: 'Mica', badge: 'ALT', description: 'Subtle desktop-tinted material elevation.' },
+   { id: 'solid', name: 'Solid', badge: 'OPAQUE', description: 'High-contrast fallback surface.' },
+]
+
+const PREVIEW_TRACKS = [
+   { name: 'Opening', duration: 210 },
+   { name: 'Interlude', duration: 60 },
+   { name: 'Finale', duration: 120 },
+] as const
+
+const PREVIEW_CHANNELS = [
+   { id: 'voice', name: 'Voice' },
+   { id: 'music', name: 'Music' },
+   { id: 'effects', name: 'Effects' },
+] as const
+
+const PALETTE_ORDERS = [
+   { value: 'default', label: 'Default order' },
+   { value: 'ascending', label: 'Name (A–Z)' },
+   { value: 'descending', label: 'Name (Z–A)' },
+] as const
+
+function ThemeExamples(): JSX.Element {
+   const { mode, palette, setMode, setPalette } = useTheme()
+   return (
+      <section className="showcase-section">
+         <div className="showcase-section-header">
+            <span className="showcase-section-title">Theme &amp; Color Palette Switchers</span>
+            <span className="ui-badge">3-Way + 4 Palettes</span>
+         </div>
+         <div className="showcase-stack">
+            <SegmentedPillChooser<ThemeMode> options={THEME_MODES} value={mode.value} ariaLabel="Demo Theme Mode" onChange={setMode} />
+            <SegmentedPillChooser<ColorTheme> options={COLOR_THEMES} value={palette.value} ariaLabel="Demo Color Theme" onChange={setPalette} />
+         </div>
+      </section>
+   )
+}
+
+function PaletteLibrary(): JSX.Element {
+   const { setPalette } = useTheme()
+   const [order, setOrder] = useState<(typeof PALETTE_ORDERS)[number]['value']>('default')
+   const [preview, setPreview] = useState<(typeof COLOR_THEMES)[number] | null>(null)
+   const [query, setQuery] = useState('')
+   const [favorites, setFavorites] = useState<ColorTheme[]>([])
+   const [onlyFavorites, setOnlyFavorites] = useState(false)
+   const matches = COLOR_THEMES.filter(
+      (palette) => palette.name.toLowerCase().includes(query.trim().toLowerCase()) && (!onlyFavorites || favorites.includes(palette.id)),
+   )
+   if (order !== 'default') matches.sort((a, b) => (order === 'ascending' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name)))
+   return (
+      <section className="showcase-section">
+         <h3 className="showcase-section-title">Palette library</h3>
+         <div className="showcase-library-tools">
+            <SearchField label="Search palettes" value={query} onChange={setQuery} resultCount={matches.length} />
+            <DropdownMenu label="Sort by" value={order} options={PALETTE_ORDERS} onChange={setOrder} />
+         </div>
+         <SwitchRow label="Favorites only" description="Show palettes marked with a heart" checked={onlyFavorites} onChange={setOnlyFavorites} />
+         {matches.length ? (
+            <ul className="showcase-palette-list">
+               {matches.map((palette) => (
+                  <li className="showcase-palette" key={palette.id}>
+                     <button
+                        type="button"
+                        className="showcase-palette-preview"
+                        aria-label={`Preview ${palette.name} palette`}
+                        onClick={() => setPreview(palette)}
+                     >
+                        <span className="showcase-palette-swatch" style={{ background: palette.swatch }} />
+                        <span className="showcase-palette-name">{palette.name}</span>
+                     </button>
+                     <FavoriteButton
+                        item={palette.name}
+                        selected={favorites.includes(palette.id)}
+                        onChange={(selected) =>
+                           setFavorites((current) => (selected ? [...current, palette.id] : current.filter((id) => id !== palette.id)))
+                        }
+                     />
+                  </li>
+               ))}
+            </ul>
+         ) : (
+            <EmptyState title="No matching palettes" description="Clear the filters to see all palettes.">
+               <Button
+                  onClick={() => {
+                     setQuery('')
+                     setOnlyFavorites(false)
+                  }}
+               >
+                  Clear filters
+               </Button>
+            </EmptyState>
+         )}
+         {preview && (
+            <Dialog title={`${preview.name} palette`} onDismiss={() => setPreview(null)}>
+               <div className="showcase-palette-sample" style={{ background: preview.swatch }} />
+               <Button
+                  variant="highlight"
+                  onClick={() => {
+                     setPalette(preview.id)
+                     setPreview(null)
+                  }}
+               >
+                  Apply palette
+               </Button>
+            </Dialog>
+         )}
+      </section>
+   )
+}
+
+function SliderExamples(): JSX.Element {
+   const [progress, setProgress] = useState(64)
+   const [verticalLevel, setVerticalLevel] = useState(72)
+   const [sliderVal, setSliderVal] = useState(120)
+   const [sliderEnabled, setSliderEnabled] = useState(true)
+   return (
+      <section className="showcase-section">
+         <div className="showcase-section-header">
+            <span className="showcase-section-title">Pill Sliders &amp; Setting Inputs</span>
+            <span className="ui-badge">Dual-Layer Contrast</span>
+         </div>
+         <div className="showcase-split">
+            <div className="showcase-stack">
+               <PillSlider
+                  className="ui-pill--progress"
+                  value={progress}
+                  min={0}
+                  max={100}
+                  defaultValue={50}
+                  wheelStep={2}
+                  ariaLabel="Progress"
+                  leftContent="Progress"
+                  title={PILL_SLIDER_RESET_HINT}
+                  rightContent={`${progress}%`}
+                  onInput={setProgress}
+               />
+               <SliderSettingCard
+                  label="Release Offset"
+                  min={-200}
+                  max={200}
+                  step={5}
+                  defaultValue={0}
+                  unit="MS"
+                  value={sliderVal}
+                  enabled={sliderEnabled}
+                  onToggle={() => setSliderEnabled((v) => !v)}
+                  onChange={setSliderVal}
+               />
+            </div>
+            <PillSlider
+               orientation="vertical"
+               value={verticalLevel}
+               min={0}
+               max={100}
+               defaultValue={50}
+               wheelStep={5}
+               ariaLabel="Level"
+               leftContent="LVL"
+               rightContent={`${verticalLevel}%`}
+               onInput={setVerticalLevel}
+            />
+         </div>
+      </section>
+   )
+}
+
+function TimelineExamples(): JSX.Element {
+   const [position, setPosition] = useState(42)
+   const [trackIndex, setTrackIndex] = useState(0)
+   const [playing, setPlaying] = useState(false)
+   const track = PREVIEW_TRACKS[trackIndex]
+   useEffect(() => {
+      if (!playing) return
+      if (position >= track.duration) {
+         setPlaying(false)
+         return
+      }
+      const started = performance.now()
+      const timer = window.setTimeout(() => {
+         const elapsed = Math.max(1, Math.floor((performance.now() - started) / 1000))
+         setPosition(Math.min(track.duration, position + elapsed))
+      }, 1000)
+      return () => window.clearTimeout(timer)
+   }, [playing, position, track])
+   function selectTrack(index: number): void {
+      setTrackIndex(index)
+      setPosition(0)
+   }
+   const [channels, setChannels] = useState<(typeof PREVIEW_CHANNELS)[number]['id'][]>([])
+   return (
+      <section className="showcase-section">
+         <h3 className="showcase-section-title">Timeline and channel selection</h3>
+         <div className="showcase-player">
+            <PlaybackControls
+               label="Timeline preview controls"
+               playing={playing}
+               onPrevious={trackIndex > 0 ? () => selectTrack(trackIndex - 1) : undefined}
+               onNext={trackIndex < PREVIEW_TRACKS.length - 1 ? () => selectTrack(trackIndex + 1) : undefined}
+               onToggle={() => {
+                  if (!playing && position >= track.duration) setPosition(0)
+                  setPlaying(!playing)
+               }}
+            />
+            <TimelinePill
+               label={track.name}
+               positionSeconds={position}
+               durationSeconds={track.duration}
+               onSeek={setPosition}
+               onPrevious={trackIndex > 0 ? () => selectTrack(trackIndex - 1) : undefined}
+               onNext={trackIndex < PREVIEW_TRACKS.length - 1 ? () => selectTrack(trackIndex + 1) : undefined}
+            />
+         </div>
+         <Disclosure label="Channel selection" initiallyOpen>
+            <MultiSelectTiles label="Preview channels" options={PREVIEW_CHANNELS} selected={channels} onChange={setChannels} />
+         </Disclosure>
+      </section>
+   )
+}
+
+const VISIBILITY_OPTIONS = [
+   { value: 'Private', label: 'Private' },
+   { value: 'Shared', label: 'Shared' },
+] as const
+
+function WorkspacePreview(): JSX.Element {
+   const [name, setName] = useState('Studio workspace')
+   const [notes, setNotes] = useState('')
+   const [date, setDate] = useState('')
+   const [pinned, setPinned] = useState(false)
+   const [visibility, setVisibility] = useState<(typeof VISIBILITY_OPTIONS)[number]['value']>('Private')
+   const [tags, setTags] = useState(['Design'])
+   return (
+      <section className="showcase-section">
+         <h2 className="showcase-section-title">Workspace preview</h2>
+         <ResponsiveGrid minColumnWidth={200} maxColumns={3} gap={12}>
+            <InfoCard title="Workspace details">
+               <TextField label="Workspace name" value={name} onChange={setName} />
+               <TextAreaField label="Notes" value={notes} onChange={setNotes} />
+               <DateField label="Review date" value={date} onChange={setDate} />
+            </InfoCard>
+            <InfoCard title="Organization">
+               <RadioList label="Visibility" options={VISIBILITY_OPTIONS} value={visibility} onChange={setVisibility} />
+               <CheckboxRow label="Pin workspace" checked={pinned} onChange={setPinned} />
+               <TagEditor label="Workspace tags" tags={tags} onChange={setTags} />
+            </InfoCard>
+            <InfoCard title="Preview">
+               <Avatar name={name} />
+               <DetailList
+                  items={[
+                     { label: 'Name', value: name.trim() || 'Untitled workspace' },
+                     { label: 'Notes', value: notes || 'None' },
+                     { label: 'Review date', value: date || 'Unscheduled' },
+                     { label: 'Tags', value: tags.join(', ') || 'None' },
+                     { label: 'Pinned', value: pinned ? 'Yes' : 'No' },
+                  ]}
+               />
+            </InfoCard>
+            <GridRow>
+               <InlineNotice>
+                  {visibility === 'Private' ? 'Only you can view this workspace.' : 'Workspace members can view this workspace.'}
+               </InlineNotice>
+            </GridRow>
+         </ResponsiveGrid>
+      </section>
+   )
+}
+
+/**
+ * Single-file removable UI Showcase.
+ * Delete this file and remove its single import/route in App.tsx & NavRail.tsx
+ * when starting real application development.
+ */
+export const UiShowcase = (): JSX.Element => {
+   const [toggleA, setToggleA] = useState(true)
+   const [cardCollapsed, setCardCollapsed] = useState(false)
+   const [selectedMaterial, setSelectedMaterial] = useState<'acrylic' | 'mica' | 'solid'>('acrylic')
+   const [demoDock, setDemoDock] = useState<DockPosition>('center')
+
+
+
+   return (
+      <div className="showcase">
+         <section className="showcase-hero">
+            <div className="showcase-hero-text">
+               <h2 className="showcase-hero-title">Component playground</h2>
+               <p className="showcase-hero-desc">Try the controls, switch palettes and preview motion.</p>
+            </div>
+            <div className="showcase-row">
+               
+               <Button variant="primary" onClick={() => showToast('Hello from Orange UI!')}>
+                  <IconSparkles width={14} height={14} />
+                  <span>Trigger Toast</span>
+               </Button>
+            </div>
+         </section>
+
+         <ThemeExamples />
+
+         <section className="showcase-section">
+            <div className="showcase-section-header">
+               <span className="showcase-section-title">Buttons, Toggles &amp; Rich Tooltips</span>
+               <span className="ui-badge">Interactive States</span>
+            </div>
+            <div className="showcase-row">
+               <Button variant="primary" onClick={() => showToast('Primary action clicked')}>
+                  Primary
+               </Button>
+               <Button variant="highlight" onClick={() => showToast('Highlight action clicked')}>
+                  Highlight
+               </Button>
+               <Button onClick={() => showToast('Default action clicked')}>Default</Button>
+               <Button variant="danger" onClick={() => showToast('Danger action clicked')}>
+                  Danger
+               </Button>
+               <Button shape="circle-sm" ariaLabel="Add" title="Circle Small">
+                  <IconPlus />
+               </Button>
+               <Button variant="primary" shape="circle-lg" ariaLabel="Settings" title="Circle Large">
+                  <IconSettings />
+               </Button>
+               <Button disabled>Disabled</Button>
+               <span
+                  className="ui-badge ui-badge--highlight"
+                  {...richTooltipAttrs({
+                     title: 'Fluent Rich Tooltip',
+                     badge: 'Meow',
+                     description: 'Supports warm-up delay, smooth gliding between targets, and edge clamping.',
+                  })}
+               >
+                  Hover for Rich Tooltip
+               </span>
+            </div>
+            <div className="showcase-row">
+               <FluentToggle checked={toggleA} ariaLabel="Demo Toggle A" onToggle={() => setToggleA((v) => !v)} />
+            </div>
+         </section>
+
+         <SliderExamples />
+
+         <TimelineExamples />
+
+         <PaletteLibrary />
+
+         <WorkspacePreview />
+
+         <CollapsibleCardChooser
+            title="Surface Material Chooser"
+            items={DEMO_CARDS}
+            selectedId={selectedMaterial}
+            collapsed={cardCollapsed}
+            onToggleCollapse={() => setCardCollapsed((c) => !c)}
+            onSelect={setSelectedMaterial}
+         />
+
+         <WindowPositionDock value={demoDock} onChange={setDemoDock} />
+      </div>
+   )
+}

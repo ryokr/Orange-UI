@@ -1,0 +1,26 @@
+.ui-disclosure {
+   min-width: 0;
+}
+
+.ui-disclosure-summary {
+   list-style: none;
+   min-height: 28px;
+   height: auto;
+   gap: 6px;
+}
+
+.ui-disclosure-summary::-webkit-details-marker {
+   display: none;
+}
+
+.ui-disclosure-label {
+   overflow-wrap: anywhere;
+}
+
+.ui-disclosure-chevron {
+   flex: none;
+}
+
+.ui-disclosure-content {
+   margin-top: 6px;
+}

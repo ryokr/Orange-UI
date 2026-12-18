@@ -1,0 +1,42 @@
+{
+  "name": "@ryokr/ui",
+  "version": "0.2.0",
+  "type": "module",
+  "files": [
+    "dist",
+    "fluent-LICENSE.txt"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "node": "./dist/server.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./unstyled": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/server.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build && tsc && node styles.mjs",
+    "dev": "pnpm build && vite demo",
+    "test": "pnpm build && tsc -p demo && vite build demo && node standalone.mjs && node bundle-test.mjs",
+    "prepack": "pnpm build",
+    "smoke": "pnpm test && node smoke.mjs"
+  },
+  "peerDependencies": {
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "preact": "11.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "@preact/preset-vite": "2.10.6",
+    "playwright-core": "1.57.0"
+  }
+}

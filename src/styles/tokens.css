@@ -1,0 +1,292 @@
+@property --primary-color {
+   syntax: "<color>";
+   inherits: true;
+   initial-value: #ea580c;
+}
+
+@property --palette-tone {
+   syntax: "<color>";
+   inherits: true;
+   initial-value: #f59e0b;
+}
+
+@property --palette-deep {
+   syntax: "<color>";
+   inherits: true;
+   initial-value: #b83b08;
+}
+
+@property --fill-start {
+   syntax: "<color>";
+   inherits: true;
+   initial-value: #b83b08;
+}
+
+@property --fill-mid {
+   syntax: "<color>";
+   inherits: true;
+   initial-value: #ea580c;
+}
+
+@property --fill-extra {
+   syntax: "<color>";
+   inherits: true;
+   initial-value: #ea580c;
+}
+
+@property --fill-end {
+   syntax: "<color>";
+   inherits: true;
+   initial-value: #f59e0b;
+}
+
+/* ============================================================================
+   Orange Bone — Design Tokens
+   ============================================================================ */
+
+:root,
+.theme-reveal {
+   color-scheme: dark;
+   /* Dark controls use their individual fallback fills, including in the outgoing reveal layer. */
+   --input-fill: initial;
+   --input-focus-stroke: initial;
+
+   /* Tier 1: Palette Ramps & Neutrals */
+   --control-white: #ffffff;
+   --palette-ink: #111115;
+   --danger: #ef4444;
+
+   --orange-light: #f59e0b;
+   --orange-mid: #ea580c;
+   --orange-deep: #b83b08;
+   --orange-fill: linear-gradient(to top right, var(--orange-deep), var(--orange-mid) 50%, var(--orange-light));
+   --orange-fill-vertical: linear-gradient(to bottom right, var(--orange-deep), var(--orange-mid) 50%, var(--orange-light));
+
+   --aurora-primary: #6ece43;
+   --aurora-deep: #16a34a;
+   --aurora-light: #2dd4bf;
+   --aurora-fill: linear-gradient(to top right, var(--aurora-deep) 0%, var(--aurora-primary) 52%, var(--aurora-light) 100%);
+   --aurora-fill-vertical: linear-gradient(to bottom right, var(--aurora-deep) 0%, var(--aurora-primary) 52%, var(--aurora-light) 100%);
+
+   --pastel-primary: #a88beb;
+   --pastel-deep: #7c83fd;
+   --pastel-mid: #f48fb1;
+   --pastel-light: #64d2ff;
+   --pastel-fill: linear-gradient(to top right, var(--pastel-deep) 0%, var(--pastel-primary) 36%, var(--pastel-mid) 70%, var(--pastel-light) 100%);
+   --pastel-fill-vertical: linear-gradient(
+      to bottom right,
+      var(--pastel-deep) 0%,
+      var(--pastel-primary) 36%,
+      var(--pastel-mid) 70%,
+      var(--pastel-light) 100%
+   );
+
+   --cherry-primary: #e11d48;
+   --cherry-deep: #be123c;
+   --cherry-light: #fb7185;
+   --cherry-fill: linear-gradient(to top right, var(--cherry-deep) 0%, var(--cherry-primary) 48%, var(--cherry-light) 100%);
+   --cherry-fill-vertical: linear-gradient(to bottom right, var(--cherry-deep) 0%, var(--cherry-primary) 48%, var(--cherry-light) 100%);
+
+   /* Tier 2: Dark Surface, Border & Text Tokens */
+   --solid-surface: #121218;
+   --bg-base: rgba(12, 12, 18, 0.62);
+   --bg-surface: rgba(20, 20, 28, 0.56);
+   --bg-surface-active: rgba(255, 255, 255, 0.12);
+   --bg-card: rgba(255, 255, 255, 0.08);
+   --bg-item-subtle: rgba(255, 255, 255, 0.03);
+   --bg-preview-well: rgba(0, 0, 0, 0.18);
+   --bg-hover: rgba(255, 255, 255, 0.16);
+   --bg-flyout: rgba(18, 18, 24, 0.92);
+
+   --border-subtle: rgba(255, 255, 255, 0.14);
+   --border-strong: rgba(255, 255, 255, 0.28);
+
+   --text-main: #f8f8fa;
+   --text-muted: #c2c2cc;
+   --text-dim: #8e8e9a;
+
+   --surface-rim: rgba(255, 255, 255, 0.35);
+   --swatch-rim: rgba(255, 255, 255, 0.3);
+   --swatch-shine: rgba(255, 255, 255, 0.75);
+   --shadow-soft: rgba(0, 0, 0, 0.2);
+   --shadow-thumb: rgba(0, 0, 0, 0.25);
+   --shadow-thumb-active: rgba(0, 0, 0, 0.35);
+   --shadow-label: rgba(0, 0, 0, 0.28);
+
+   /* Tier 2b: Pill & Dock Tokens (Dark) */
+   --pill-inset: 4px;
+   --pill-track-bg: rgba(255, 255, 255, 0.12);
+   --pill-track-border: rgba(255, 255, 255, 0.18);
+   --pill-fill-rim: inset 0 1px 2px rgba(255, 255, 255, 0.38);
+   --pill-glow-blur: 14px;
+   --pill-text-base: #f8f8fa;
+   --pill-text-muted: #d0d0da;
+   --pill-text-over-fill: var(--control-white);
+   --pill-handle-bg: var(--control-white);
+   --pill-handle-shadow: 0 0 8px rgba(0, 0, 0, 0.6), 0 0 2px rgba(255, 255, 255, 0.7);
+
+   --dock-well-bg: linear-gradient(180deg, rgba(10, 12, 20, 0.46) 0%, rgba(18, 20, 30, 0.6) 100%);
+   --dock-grid-line: rgba(255, 255, 255, 0.08);
+   --dock-slot-hover: rgba(255, 255, 255, 0.09);
+   --tile-medallion-bg: rgba(255, 255, 255, 0.055);
+   --tile-medallion-hover-bg: rgba(255, 255, 255, 0.12);
+   --tile-item-hover-bg: linear-gradient(90deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.075) 100%);
+   --tile-item-selected-bg: rgba(255, 255, 255, 0.125);
+   --tile-item-selected-hover-bg: rgba(255, 255, 255, 0.16);
+   --tile-item-selected-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+
+   /* WinUI 3 Elevation Shadows (Dark) */
+   --card-outer-shadow: 0 2px 4px rgba(0, 0, 0, 0.26), 0 0 2px rgba(0, 0, 0, 0.16);
+   --shadow-card: var(--card-outer-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+   --shadow-card-hover: 0 4px 10px rgba(0, 0, 0, 0.34), 0 1px 3px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+   --shadow-control: 0 2px 4px rgba(0, 0, 0, 0.22), 0 0 1px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+   --shadow-active-pill: 0 2px 6px rgba(0, 0, 0, 0.26), 0 0 2px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+   --shadow-well: inset 0 1px 3px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.18);
+   --shadow-flyout: 0 8px 20px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+   /* Default Color Palette: Orange */
+   --primary-color: var(--orange-mid);
+   --palette-tone: var(--orange-light);
+   --palette-deep: var(--orange-deep);
+   --fill-start: var(--orange-deep);
+   --fill-mid: var(--orange-mid);
+   --fill-extra: var(--orange-mid);
+   --fill-end: var(--orange-light);
+   --fill-stops: var(--fill-start), var(--fill-mid) 50%, var(--fill-extra) 50%, var(--fill-end);
+   --theme-gradient: linear-gradient(to top right, var(--fill-stops));
+   --theme-gradient-vertical: linear-gradient(to bottom right, var(--fill-stops));
+   --pill-fill-border: color-mix(in oklab, var(--palette-deep) 55%, transparent);
+
+   /* Geometry & Motion */
+   --radius-sm: 6px;
+   --radius-md: 10px;
+   --acrylic-blur: blur(20px) saturate(180%);
+   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+   --scrollbar-width: 6px;
+   --scrollbar-thumb: rgba(255, 255, 255, 0.54);
+   --scrollbar-thumb-hover: rgba(255, 255, 255, 0.72);
+   --scrollbar-track: transparent;
+   --panel-shadow-space: 10px;
+}
+
+/* Color Palettes */
+:is(:root, .theme-reveal)[data-color-theme="aurora"] {
+   --primary-color: var(--aurora-primary);
+   --palette-tone: var(--aurora-primary);
+   --palette-deep: #178342;
+   --fill-start: var(--aurora-deep);
+   --fill-mid: var(--aurora-primary);
+   --fill-extra: var(--aurora-primary);
+   --fill-end: var(--aurora-light);
+   --fill-stops: var(--fill-start), var(--fill-mid) 52%, var(--fill-extra) 52%, var(--fill-end);
+   --pill-fill-border: rgba(187, 247, 208, 0.48);
+}
+
+:is(:root, .theme-reveal)[data-color-theme="pastel"] {
+   --primary-color: var(--pastel-primary);
+   --palette-tone: #c4b5fd;
+   --palette-deep: #7365c9;
+   --fill-start: var(--pastel-deep);
+   --fill-mid: var(--pastel-primary);
+   --fill-extra: var(--pastel-mid);
+   --fill-end: var(--pastel-light);
+   --fill-stops: var(--fill-start), var(--fill-mid) 36%, var(--fill-extra) 70%, var(--fill-end);
+   --pill-fill-border: rgba(255, 255, 255, 0.55);
+}
+
+:is(:root, .theme-reveal)[data-color-theme="cherry"] {
+   --primary-color: var(--cherry-primary);
+   --palette-tone: var(--cherry-light);
+   --palette-deep: var(--cherry-deep);
+   --fill-start: var(--cherry-deep);
+   --fill-mid: var(--cherry-primary);
+   --fill-extra: var(--cherry-primary);
+   --fill-end: var(--cherry-light);
+   --fill-stops: var(--fill-start), var(--fill-mid) 48%, var(--fill-extra) 48%, var(--fill-end);
+   --pill-fill-border: rgba(254, 205, 211, 0.45);
+}
+
+/* Light Mode Surface & Contrast Overrides */
+:is(:root, .theme-reveal)[data-theme="light"] {
+   color-scheme: light;
+   --input-fill: var(--control-white);
+   --input-focus-stroke: var(--text-muted);
+
+   --solid-surface: #fffdfb;
+   --bg-base: rgba(246, 244, 242, 0.66);
+   --bg-surface: rgba(255, 253, 251, 0.62);
+   --bg-surface-active: rgba(0, 0, 0, 0.08);
+   --bg-card: rgba(255, 255, 255, 0.56);
+   --bg-item-subtle: rgba(0, 0, 0, 0.03);
+   --bg-preview-well: rgba(0, 0, 0, 0.06);
+   --bg-hover: rgba(255, 255, 255, 0.86);
+   --bg-flyout: rgba(255, 255, 255, 0.92);
+
+   --border-subtle: rgba(0, 0, 0, 0.12);
+   --border-strong: rgba(0, 0, 0, 0.28);
+
+   --text-main: #111115;
+   --text-muted: #46464f;
+   --text-dim: #6e6e77;
+
+   --scrollbar-thumb: rgba(0, 0, 0, 0.48);
+   --scrollbar-thumb-hover: rgba(0, 0, 0, 0.66);
+   --scrollbar-track: transparent;
+
+   --pill-track-bg: rgba(255, 255, 255, 0.72);
+   --pill-track-border: rgba(0, 0, 0, 0.13);
+   --pill-fill-border: rgba(255, 255, 255, 0.65);
+   --pill-fill-rim: inset 0 1px 2px rgba(255, 255, 255, 0.75);
+   --pill-glow-blur: 12px;
+   --pill-text-base: #141418;
+   --pill-text-muted: #46464f;
+   --pill-handle-bg: #141418;
+   --pill-handle-shadow: 0 0 8px rgba(255, 255, 255, 0.85), 0 1px 4px rgba(0, 0, 0, 0.4);
+
+   --card-outer-shadow: 0 2px 4px rgba(0, 0, 0, 0.06), 0 0 2px rgba(0, 0, 0, 0.04);
+   --shadow-card: var(--card-outer-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+   --shadow-card-hover: 0 4px 10px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+   --shadow-control: 0 1px 3px rgba(0, 0, 0, 0.07), 0 0 1px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+   --shadow-active-pill: 0 2px 5px rgba(0, 0, 0, 0.08), 0 0 2px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+   --shadow-well: inset 0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+   --shadow-flyout: 0 8px 20px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+
+   --dock-well-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(232, 236, 244, 0.72) 100%);
+   --dock-grid-line: rgba(0, 0, 0, 0.085);
+   --dock-slot-hover: rgba(0, 0, 0, 0.065);
+   --tile-medallion-bg: rgba(0, 0, 0, 0.045);
+   --tile-medallion-hover-bg: rgba(0, 0, 0, 0.09);
+   --tile-item-hover-bg: linear-gradient(90deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.66) 100%);
+   --tile-item-selected-bg: rgba(255, 255, 255, 0.92);
+   --tile-item-selected-hover-bg: rgba(255, 255, 255, 0.98);
+   --tile-item-selected-shadow: 0 4px 12px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+/* Tier 3: Derived Semantic Palette Tokens */
+body,
+.theme-reveal > div {
+   --primary-fill: var(--theme-gradient);
+   --pill-fill-bg: var(--theme-gradient);
+   --pill-fill-bg-vertical: var(--theme-gradient-vertical);
+   --palette-glow: color-mix(in oklab, var(--primary-color) 28%, transparent);
+   --pill-glow-color: color-mix(in oklab, var(--primary-color) 32%, transparent);
+   --pill-fill-shadow: var(--pill-fill-rim), 0 2px var(--pill-glow-blur) var(--pill-glow-color);
+   --slider-fill-shadow: 0 0 3px var(--shadow-soft), 0 0 var(--pill-glow-blur) var(--pill-glow-color);
+   --palette-edge: color-mix(in oklab, var(--palette-deep) 55%, var(--border-subtle));
+   --palette-detail: var(--palette-tone);
+   --active-icon-color: var(--primary-color);
+   --highlight-text: var(--pill-text-over-fill);
+   --glow-color: color-mix(in oklab, var(--palette-glow) calc(65% * var(--glow-strength, 1)), transparent);
+   --destructive-tone: color-mix(in oklab, var(--danger) 90%, var(--palette-tone));
+   --destructive-hover: color-mix(in oklab, var(--destructive-tone) 14%, var(--bg-hover));
+   --destructive-edge: color-mix(in oklab, var(--destructive-tone) 34%, var(--border-strong));
+   --destructive-text: color-mix(in oklab, var(--destructive-tone) 55%, var(--text-main));
+}
+
+:root[data-theme="light"] body,
+.theme-reveal[data-theme="light"] > div {
+   --palette-glow: color-mix(in oklab, var(--primary-color) 24%, transparent);
+   --pill-glow-color: color-mix(in oklab, var(--primary-color) 28%, transparent);
+   --active-icon-color: color-mix(in oklab, var(--primary-color) 64%, var(--palette-deep));
+   --palette-detail: color-mix(in oklab, var(--palette-deep) 80%, var(--palette-ink));
+}

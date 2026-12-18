@@ -1,0 +1,138 @@
+.ui-dropdown,
+.ui-dropdown-control {
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+}
+.ui-dropdown-label {
+   color: var(--text-muted);
+   white-space: nowrap;
+}
+.ui-dropdown-control {
+   position: relative;
+}
+.ui-dropdown-select {
+   appearance: none;
+   font: inherit;
+   cursor: pointer;
+   padding: 0 32px 0 10px;
+   height: 38px;
+   border: 1px solid var(--border-subtle);
+   border-radius: var(--radius-sm);
+   box-shadow: var(--shadow-control);
+   color: var(--text-main);
+   background: var(--input-fill, var(--bg-card));
+   transition:
+      background 0.15s var(--ease),
+      border-color 0.15s var(--ease),
+      box-shadow 0.15s var(--ease);
+}
+.ui-dropdown-select:focus-visible {
+   outline: 2px solid var(--palette-detail);
+}
+.ui-dropdown-select:disabled {
+   opacity: 0.45;
+   cursor: default;
+}
+.ui-dropdown-select:hover:not(:disabled) {
+   background: var(--input-fill, var(--bg-hover));
+   border-color: var(--border-strong);
+   box-shadow: var(--shadow-card-hover);
+}
+.ui-dropdown-arrow {
+   position: absolute;
+   right: 9px;
+   display: flex;
+   pointer-events: none;
+}
+.ui-dropdown-option {
+   color: CanvasText;
+   background: Canvas;
+}
+
+@supports (appearance: base-select) {
+   .ui-dropdown-select,
+   .ui-dropdown-select::picker(select) {
+      appearance: base-select;
+   }
+   .ui-dropdown-select {
+      align-items: center;
+   }
+   .ui-dropdown-select::picker-icon {
+      display: none;
+   }
+   .ui-dropdown-select::picker(select) {
+      margin-block: 4px;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-flyout);
+      backdrop-filter: var(--acrylic-blur);
+      box-shadow: var(--shadow-flyout);
+   }
+   .ui-dropdown-option {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-main);
+   }
+   .ui-dropdown-option:disabled {
+      opacity: 0.45;
+   }
+   .ui-dropdown-option:checked,
+   .ui-dropdown-option:checked:hover {
+      background: var(--primary-fill);
+      color: var(--highlight-text);
+   }
+   .ui-dropdown-option:not(:checked):hover,
+   .ui-dropdown-option:not(:checked):focus-visible {
+      background: var(--bg-hover);
+   }
+}
+
+.ui-sort-control {
+   anchor-name: --library-sort;
+}
+
+.titlebar-btn.ui-sort-control:hover {
+   box-shadow: none;
+   border-color: transparent;
+}
+
+.ui-sort-menu {
+   position: fixed;
+   position-anchor: --library-sort;
+   position-area: block-end span-inline-start;
+   justify-self: end;
+   position-try-fallbacks: flip-inline, flip-block;
+   inline-size: 11rem;
+   max-inline-size: calc(100vi - 8px);
+   margin: 4px 0;
+   padding: 4px;
+   border: 1px solid var(--border-strong);
+   border-radius: var(--radius-md);
+   background: var(--bg-flyout);
+   backdrop-filter: var(--acrylic-blur);
+   box-shadow: var(--shadow-flyout);
+}
+
+.ui-sort-menu button {
+   display: block;
+   width: 100%;
+   padding: 6px 10px;
+   border: 0;
+   border-radius: var(--radius-sm);
+   background: transparent;
+   color: var(--text-main);
+   text-align: start;
+   cursor: pointer;
+}
+
+.ui-sort-menu button:is(:hover, :focus-visible) {
+   background: var(--bg-hover);
+}
+
+.ui-sort-menu button[aria-checked="true"] {
+   background: var(--primary-fill);
+   color: var(--highlight-text);
+}

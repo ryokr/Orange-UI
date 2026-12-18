@@ -1,0 +1,2 @@
+:where([class^="ui-"],[class*=" ui-"],[class^="ui-"] *) { box-sizing:border-box }
+:where(button,input,textarea,select):where([class^="ui-"],[class^="ui-"] *) {font:inherit;color:inherit}

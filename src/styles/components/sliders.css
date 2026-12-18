@@ -1,0 +1,180 @@
+.ui-pill {
+   --pill-size: 40px;
+   --pill-handle-w: max(3px, calc(var(--pill-size) * 0.135));
+   --pill-handle-h: 68%;
+   --pill-handle-pad: calc(var(--pill-size) * 0.19);
+   --pill-content-pad: calc(var(--pill-size) * 0.34);
+   --pill-content-gap: calc(var(--pill-size) * 0.24);
+   --pill-font-size: clamp(10.5px, calc(var(--pill-size) * 0.33), 13.5px);
+   --pill-motion: 80ms linear;
+   --pill-clip: inset(0 calc(100% - var(--fill-pct)) 0 0);
+   box-sizing: border-box;
+   position: relative;
+   flex-shrink: 0;
+   width: 100%;
+   height: var(--pill-size);
+   min-height: var(--pill-size);
+   padding: 0;
+   border: 1px solid var(--border-strong);
+   border-radius: 999px;
+   background: var(--pill-track-bg);
+   backdrop-filter: var(--control-backdrop, blur(12px) saturate(150%));
+   box-shadow: var(--card-outer-shadow);
+   touch-action: none;
+   cursor: pointer;
+}
+.ui-pill--progress {
+   --pill-size: 42px;
+}
+.ui-seg--compact {
+   --pill-size: 30px;
+}
+.ui-pill--setting {
+   flex: 1;
+   min-width: 0;
+}
+.ui-pill--disabled {
+   opacity: 0.45;
+   pointer-events: none;
+}
+.ui-pill--dragging:not(.ui-seg) {
+   --pill-motion: 0s;
+}
+
+.ui-pill-track {
+   position: absolute;
+   inset: calc(var(--pill-size) / 10 - 1px);
+   overflow: hidden;
+   border-radius: inherit;
+   pointer-events: none;
+}
+.ui-pill-fill {
+   position: absolute;
+   inset: 0;
+   border-radius: inherit;
+   background: var(--pill-fill-bg);
+   transform: translateX(calc(var(--fill-pct) - 100%));
+   transition: transform var(--pill-motion);
+}
+.ui-pill--empty .ui-pill-fill {
+   visibility: hidden;
+}
+
+.ui-pill-content {
+   position: absolute;
+   inset: 0;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding-inline: var(--pill-content-pad);
+   gap: var(--pill-content-gap);
+   color: var(--pill-text-base);
+   font-size: var(--pill-font-size);
+   font-weight: 500;
+   line-height: 1.25;
+   white-space: nowrap;
+}
+.ui-pill-content--centered {
+   justify-content: center;
+   gap: var(--pill-content-gap);
+}
+.ui-pill-left {
+   flex: 1;
+   min-width: 0;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+.ui-pill-right {
+   flex-shrink: 0;
+   color: var(--pill-text-muted);
+   font-variant-numeric: tabular-nums;
+   font-size: 0.94em;
+}
+.ui-pill-content--fill {
+   color: var(--pill-text-over-fill);
+   text-shadow: 0 1px 2px var(--shadow-label);
+   clip-path: var(--pill-clip);
+   transition: clip-path var(--pill-motion);
+}
+.ui-pill-content--fill .ui-pill-right {
+   color: inherit;
+}
+
+.ui-pill-handle {
+   --handle-position: clamp(var(--pill-handle-pad), var(--fill-pct), calc(100% - var(--pill-handle-pad)));
+   position: absolute;
+   top: 50%;
+   left: var(--handle-position);
+   width: var(--pill-handle-w);
+   height: var(--pill-handle-h);
+   translate: -50% -50%;
+   border-radius: 999px;
+   background: var(--pill-handle-bg);
+   box-shadow: var(--pill-handle-shadow);
+   opacity: 0;
+   transition:
+      opacity 150ms var(--ease),
+      left var(--pill-motion),
+      top var(--pill-motion);
+}
+.ui-pill:where(:hover, .ui-pill--dragging) .ui-pill-handle {
+   opacity: 1;
+}
+
+.ui-pill--vertical {
+   --pill-clip: inset(0 0 calc(100% - var(--fill-pct)) 0);
+   width: var(--pill-size);
+   height: 100%;
+   min-height: 8rem;
+}
+.ui-pill--vertical .ui-pill-fill {
+   background: var(--pill-fill-bg-vertical);
+   transform: translateY(calc(var(--fill-pct) - 100%));
+}
+.ui-pill--vertical .ui-pill-content {
+   flex-direction: column;
+   padding: var(--pill-content-pad) 0;
+}
+.ui-pill--vertical :is(.ui-pill-left, .ui-pill-right) {
+   min-height: 0;
+   writing-mode: vertical-rl;
+}
+.ui-pill--vertical .ui-pill-handle {
+   top: var(--handle-position);
+   left: 50%;
+   width: var(--pill-handle-h);
+   height: var(--pill-handle-w);
+}
+
+.ui-seg {
+   --pill-motion: 320ms var(--ease);
+   --segment-size: calc(100% / var(--seg-count));
+   --pill-clip: inset(0 calc(100% - (var(--seg-idx) + 1) * var(--segment-size)) 0 calc(var(--seg-idx) * var(--segment-size)));
+}
+.ui-seg .ui-pill-fill {
+   width: var(--segment-size);
+   transform: translateX(calc(var(--seg-idx) * 100%));
+}
+
+/* Sliding selection backgrounds in navigation and settings tabs. */
+.nav-pill,
+.settings-tab-pill {
+   position: absolute;
+   z-index: 1;
+   pointer-events: none;
+   background: var(--pill-track-bg);
+}
+
+.ui-pill--has-default .ui-pill-track::after {
+   content: "";
+   position: absolute;
+   top: 18%;
+   bottom: 18%;
+   left: var(--default-pct);
+   width: max(1.5px, calc(var(--pill-size) * 0.048));
+   transform: translateX(-50%);
+   border-radius: 999px;
+   background: var(--border-strong);
+   opacity: 0.65;
+   pointer-events: none;
+}

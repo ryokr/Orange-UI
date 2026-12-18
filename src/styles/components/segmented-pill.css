@@ -1,0 +1,57 @@
+.ui-seg-layer {
+   display: grid;
+   grid-template-columns: repeat(var(--seg-count, 3), minmax(0, 1fr));
+   align-items: center;
+   padding: 0;
+   gap: 0;
+}
+
+.ui-seg-option {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: calc(var(--pill-size) * 0.14);
+   padding-inline: calc(var(--pill-size) * 0.22);
+   height: 100%;
+   min-width: 0;
+}
+
+.ui-seg-swatch {
+   width: clamp(6px, calc(var(--pill-size) * 0.2), 9px);
+   height: clamp(6px, calc(var(--pill-size) * 0.2), 9px);
+   border-radius: 50%;
+   flex-shrink: 0;
+   box-shadow:
+      0 0 0 1px var(--swatch-rim),
+      0 1px 3px var(--shadow-thumb);
+}
+
+.ui-pill-content--fill .ui-seg-swatch {
+   background: var(--control-white);
+   box-shadow: 0 0 6px var(--swatch-shine);
+}
+
+.ui-seg-label {
+   font-size: clamp(10.5px, calc(var(--pill-size) * 0.31), 13px);
+   font-weight: 600;
+   line-height: 1.2;
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+.ui-pill-content--fill .ui-seg-label {
+   color: var(--pill-text-over-fill);
+}
+
+.ui-seg-radio {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   overflow: hidden;
+   clip-path: inset(50%);
+}
+.ui-seg:has(:focus-visible) {
+   outline: 2px solid var(--palette-detail);
+   outline-offset: -2px;
+}

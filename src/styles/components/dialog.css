@@ -1,0 +1,37 @@
+.ui-dialog {
+   margin: auto;
+   width: min(340px, calc(100% - 32px));
+   max-height: calc(100% - 32px);
+   overflow: auto;
+   padding: 16px;
+   border: 1px solid var(--border-strong);
+   border-radius: var(--radius-md);
+   background: var(--bg-flyout);
+   backdrop-filter: var(--acrylic-blur);
+   color: var(--text-main);
+   box-shadow: var(--shadow-flyout);
+}
+.ui-dialog[open] {
+   animation: orangeDropdownFadeIn 0.12s var(--ease);
+}
+.ui-dialog::backdrop {
+   background: var(--bg-preview-well);
+}
+.ui-dialog-header {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 12px;
+   margin-bottom: 12px;
+}
+.ui-dialog-title {
+   font-size: 16px;
+}
+.ui-dialog-close {
+   padding: 0;
+   width: 32px;
+}
+.ui-dialog-body {
+   display: grid;
+   gap: 12px;
+}

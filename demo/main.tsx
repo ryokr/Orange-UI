@@ -1,0 +1,43 @@
+import {render} from 'preact'
+import {useEffect,useState} from 'preact/hooks'
+import {IconGradientDefs, Tooltip, Toast, FluentIcon, PATHS, Button} from '@ryokr/ui'
+import './showcase.css'
+import './app.css'
+import {UiShowcase} from './UiShowcase'
+import {showToast} from './theme'
+
+function Icons(){
+ const [query,search]=useState('')
+ const [filled,toggle]=useState(false)
+ const items=Object.entries(PATHS).filter(([name,path])=>(name+' '+path).toLowerCase().includes(query.toLowerCase()))
+ return <section className="showcase-section">
+   <div className="showcase-row"><h2>Fluent icons</h2>
+   <input type="search" aria-label="Filter icons" placeholder="Find an icon…" value={query} onInput={e=>search(e.currentTarget.value)}/>
+   <Button ariaPressed={filled} onClick={()=>toggle(!filled)}>{filled?'Filled':'Regular'}</Button></div>
+   <p>{items.length} icons · Select an icon to copy its JSX.</p>
+   <div className="glyphs">{items.map(([name,path])=><button key={name} onClick={async()=>{
+      const code='<FluentIcon path={PATHS.'+name+'}'+(filled?' active':'')+' />'
+      try{await navigator.clipboard.writeText(code);showToast('Copied '+name)}catch{window.prompt('Copy JSX',code)}
+   }}><FluentIcon path={path} width={26} height={26} active={filled}/>{name}</button>)}</div>
+ </section>
+}
+function App(){
+ const [icons,setIcons]=useState(location.hash==='#icons')
+ const [message,setMessage]=useState('')
+ useEffect(()=>{
+   let timer:number
+   function notify(event:Event){
+      clearTimeout(timer)
+      setMessage((event as CustomEvent).detail)
+      timer=window.setTimeout(()=>setMessage(''),2400)
+   }
+   function route(){setIcons(location.hash==='#icons');window.scrollTo(0,0)}
+   window.addEventListener('notice',notify)
+   window.addEventListener('hashchange',route)
+   return ()=>{clearTimeout(timer);window.removeEventListener('notice',notify);window.removeEventListener('hashchange',route)}
+ },[])
+ return <><IconGradientDefs/><header><strong><FluentIcon path={PATHS.sparkle} active width={24} height={24}/>Orange UI</strong>
+ <nav>{['Components','Icons'].map((name,i)=><a href={'#'+name.toLowerCase()} aria-current={icons===Boolean(i)?'page':undefined}><FluentIcon path={i?PATHS.color:PATHS.settings}/>{name}</a>)}</nav></header>
+ <main>{icons?<Icons/>:<UiShowcase/>}</main><Toast message={message}/><Tooltip/></>
+}
+render(<App/>,document.getElementById('app')!)
