@@ -238,7 +238,8 @@ export function Example() {
                      Example.tsx
                      <Copy text={snippet} />
                   </div>
-                  <pre>
+                  {/* biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users scroll long lines here. */}
+                  <pre tabIndex={0}>
                      <code>{snippet}</code>
                   </pre>
                </div>
@@ -288,7 +289,14 @@ export function Example() {
          <footer className="row">
             <a href="https://github.com/ryokr/Orange-UI">GitHub ↗</a>
             <a href="https://www.npmjs.com/package/@ryokr/ui">npm ↗</a>
-            <a href="#home">Back to top ↑</a>
+            <Button
+               onClick={() => {
+                  window.scrollTo(0, 0)
+                  document.querySelector<HTMLElement>('.brand')?.focus()
+               }}
+            >
+               Back to top ↑
+            </Button>
          </footer>
       </div>
    )

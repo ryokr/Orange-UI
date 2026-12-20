@@ -98,7 +98,7 @@ function PaletteLibrary(): JSX.Element {
    if (order !== 'default') matches.sort((a, b) => (order === 'ascending' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name)))
    return (
       <section className="showcase-section">
-         <h3 className="showcase-section-title">Palette library</h3>
+         <h2 className="showcase-section-title">Palette library</h2>
          <div className="showcase-library-tools">
             <SearchField label="Search palettes" value={query} onChange={setQuery} resultCount={matches.length} />
             <DropdownMenu label="Sort by" value={order} options={PALETTE_ORDERS} onChange={setOrder} />
@@ -243,7 +243,7 @@ function TimelineExamples(): JSX.Element {
    const [channels, setChannels] = useState<(typeof PREVIEW_CHANNELS)[number]['id'][]>([])
    return (
       <section className="showcase-section">
-         <h3 className="showcase-section-title">Timeline and channel selection</h3>
+         <h2 className="showcase-section-title">Timeline and channel selection</h2>
          <div className="showcase-player">
             <PlaybackControls
                label="Timeline preview controls"
@@ -334,7 +334,7 @@ export const UiShowcase = (): JSX.Element => {
       <div className="showcase">
          <section className="showcase-hero">
             <div className="showcase-hero-text">
-               <h2 className="showcase-hero-title">Component playground</h2>
+               <h1 className="showcase-hero-title">Component playground</h1>
                <p className="showcase-hero-desc">Try the controls, switch palettes and preview motion.</p>
             </div>
             <div className="showcase-row">

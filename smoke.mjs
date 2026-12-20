@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module'
 import { preview } from 'vite'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
@@ -68,6 +69,36 @@ try {
    await page.getByText('Loading preview').click()
    await page.locator('.ui-spin').waitFor()
    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390)
+   await page.addScriptTag({ path: createRequire(import.meta.url).resolve('axe-core/axe.min.js') })
+   const issues = []
+   for (const [theme, width] of [
+      ['light', 390],
+      ['dark', 1280],
+   ]) {
+      await page.setViewportSize({ width, height: 870 })
+      await page.evaluate((theme) => {
+         document.documentElement.dataset.theme = theme
+         document.documentElement.dataset.colorTheme = 'orange'
+      }, theme)
+      for (const [hash, title] of Object.entries({
+         home: 'Orange UI',
+         components: 'Component playground',
+         icons: 'Fluent icons',
+         api: 'API reference',
+         patterns: 'Workspace',
+      })) {
+         await page.evaluate((hash) => {
+            location.hash = hash
+         }, hash)
+         await page.getByRole('heading', { level: 1, name: title }).waitFor()
+         const result = await page.evaluate(async () =>
+            (await window.axe.run()).violations.map((v) => [v.id, v.nodes[0].target.join(''), v.nodes[0].failureSummary]),
+         )
+         if (result.length) issues.push([theme, hash, result])
+      }
+   }
+   console.log(JSON.stringify(issues))
+   assert.deepEqual(issues, [])
    assert.deepEqual(errors, [])
 } finally {
    await browser.close()

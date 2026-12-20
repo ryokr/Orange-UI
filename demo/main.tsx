@@ -15,7 +15,7 @@ function Icons() {
    return (
       <section className="showcase-section">
          <div className="showcase-row">
-            <h2>Fluent icons</h2>
+            <h1>Fluent icons</h1>
             <input
                type="search"
                aria-label="Filter icons"

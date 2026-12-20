@@ -30,7 +30,8 @@ export function Reference() {
                      <h2>{shown[0]}</h2>
                      <Copy label="Copy declarations" text={shown[1].source} />
                   </div>
-                  <pre>
+                  {/* biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users scroll long lines here. */}
+                  <pre tabIndex={0}>
                      <code>{shown[1].source}</code>
                   </pre>
                </article>

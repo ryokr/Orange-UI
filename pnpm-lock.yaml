@@ -191,6 +191,9 @@ importers:
       '@fontsource/barlow':
         specifier: 5.3.1
         version: 5.3.1
+      axe-core:
+        specifier: 4.14.1
+        version: 4.14.1
       gsap:
         specifier: 3.15.1
         version: 3.15.1
@@ -510,6 +513,10 @@ packages:
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
+
+  axe-core@4.14.1:
+    resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
+    engines: {node: '>=4'}
 
   detect-libc@2.1.2:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
@@ -867,6 +874,8 @@ snapshots:
 
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
+
+  axe-core@4.14.1: {}
 
   detect-libc@2.1.2: {}
 
