@@ -33,7 +33,7 @@
     "lint": "biome lint src demo tests scripts --diagnostic-level=error",
     "format": "biome format --write src demo tests scripts",
     "typecheck": "pnpm build && tsc -p demo",
-    "unit": "node --test tests/ui.test.mjs",
+    "unit": "node --test tests/ui.test.mjs tests/examples.test.mjs",
     "check": "node tests/version.mjs && pnpm lint && pnpm smoke && pnpm unit && node tests/pack.mjs",
     "version:next": "node tests/version.mjs bump"
   },

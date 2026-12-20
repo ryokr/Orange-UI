@@ -112,18 +112,18 @@
    overflow-wrap: anywhere;
    padding-top: 6px;
 }
-.api-doc h2 {
+.api-doc > .api-heading h2 {
    font-size: clamp(34px, 4vw, 54px);
    letter-spacing: -0.04em;
    line-height: 1.1;
    margin: 12px 0 24px;
 }
-.api-doc h3 {
+.api-doc > section > h3 {
    font-size: 23px;
    margin: 30px 0 12px;
    letter-spacing: -0.02em;
 }
-.api-doc small {
+.api-doc h3 small {
    vertical-align: middle;
 }
 .api-doc .copy {
@@ -173,7 +173,7 @@
 .api-code .op {
    color: #bcbdd4;
 }
-.api-doc table {
+.api-props table {
    width: 100%;
    table-layout: fixed;
    background: var(--panel);
@@ -182,41 +182,41 @@
    border-radius: 14px;
    text-align: left;
 }
-.api-doc th,
-.api-doc td {
+.api-props th,
+.api-props td {
    padding: 11px 16px;
    vertical-align: top;
 }
-.api-doc tbody :is(th, td) {
+.api-props tbody :is(th, td) {
    border-top: 1px solid var(--line);
 }
-.api-doc thead,
-.api-doc td:last-child {
+.api-props thead,
+.api-props td:last-child {
    font-size: 13px;
    color: var(--text-muted);
 }
-.api-doc th:first-child {
+.api-props th:first-child {
    width: 28%;
 }
-.api-doc th:last-child {
+.api-props th:last-child {
    width: 100px;
 }
-.api-doc th code {
+.api-props th code {
    font-weight: 700;
 }
-.api-doc td strong {
+.api-props td strong {
    color: var(--text-main);
 }
-.api-doc td .typ {
+.api-props td .typ {
    color: color-mix(in srgb, #ae73ff 45%, var(--text-main));
 }
-.api-doc td .str {
+.api-props td .str {
    color: color-mix(in srgb, #28b584 45%, var(--text-main));
 }
-.api-doc details {
+.api-doc > details {
    margin-top: 18px;
 }
-.api-doc summary {
+.api-doc > details summary {
    cursor: pointer;
    font-weight: 600;
    padding: 12px 0;
@@ -224,7 +224,7 @@
 .api-picker {
    display: none;
 }
-.api-doc td a {
+.api-props td a {
    text-decoration: underline;
    text-underline-offset: 3px;
 }
@@ -257,11 +257,11 @@
       white-space: pre-wrap;
       overflow-wrap: anywhere;
    }
-   .api-doc th,
-   .api-doc td {
+   .api-props th,
+   .api-props td {
       padding: 9px 7px;
    }
-   .api-doc th:last-child {
+   .api-props th:last-child {
       width: 74px;
    }
    .api-doc code {
@@ -273,4 +273,93 @@
    .api-search kbd {
       display: none;
    }
+}
+.api-summary {
+   color: var(--text-muted);
+   font-size: 16px;
+   margin: -10px 0 24px;
+}
+.api-modes,
+.api-related {
+   display: flex;
+   align-items: center;
+   gap: 16px;
+}
+.api-modes {
+   border: 0;
+   margin-bottom: 12px;
+}
+.api-modes .copy {
+   margin-left: auto;
+}
+.api-modes button[aria-pressed] {
+   cursor: pointer;
+   font-weight: 600;
+   color: var(--text-muted);
+   background: none;
+   border: 0;
+   border-bottom: 2px solid transparent;
+   padding: 8px 2px;
+}
+.api-modes button[aria-pressed="true"] {
+   color: var(--text-main);
+   border-color: var(--primary-color);
+}
+.api-preview {
+   position: relative;
+   isolation: isolate;
+   display: grid;
+   grid-template-columns: minmax(0, 1fr);
+   place-items: center;
+   background: var(--panel);
+   border: 1px solid var(--line);
+   border-radius: 16px;
+   min-height: 185px;
+   padding: clamp(12px, 3vw, 32px);
+   margin-bottom: 18px;
+   --dot-color: color-mix(in srgb, var(--text-main) 15%, transparent);
+}
+.api-example {
+   display: grid;
+   grid-template-columns: minmax(0, 1fr);
+   width: fit-content;
+   max-width: 100%;
+   background: var(--panel);
+   border-radius: 8px;
+}
+.api-example:has(> :not(button, svg, .ui-avatar, .ui-badge, .ui-chip, .ui-spin, .ui-stat, .ui-check, .ui-choice)) {
+   width: min(100%, 380px);
+}
+.api-related {
+   border-top: 1px solid var(--line);
+   padding-top: 20px;
+   margin-top: 28px;
+   flex-wrap: wrap;
+}
+.api-related a {
+   color: var(--text-muted);
+   text-decoration: underline;
+   text-underline-offset: 4px;
+}
+.api-related a:hover {
+   color: var(--text-main);
+}
+
+.api-import {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 8px;
+}
+.api-import > div {
+   order: 1;
+   border: 0;
+   padding: 8px 12px 8px 0;
+}
+.api-import > div > span {
+   display: none;
+}
+.api-import pre {
+   padding: 16px 0 16px 18px;
+   min-width: 0;
 }

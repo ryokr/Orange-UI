@@ -1,6 +1,28 @@
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { basename, resolve, sep } from 'node:path'
 import ts from 'typescript-parser'
+
+// Extract the exact TSX that runs in the preview with only its own imports.
+const path = 'demo/examples.tsx'
+const source = ts.createSourceFile(path, readFileSync(path, 'utf8'), ts.ScriptTarget.Latest, true)
+const imports = source.statements.filter(ts.isImportDeclaration)
+const demos = new Map()
+for (const fn of source.statements.filter(ts.isFunctionDeclaration)) {
+   const used = new Set()
+   function visit(node) {
+      if (ts.isIdentifier(node)) used.add(node.text)
+      ts.forEachChild(node, visit)
+   }
+   visit(fn)
+   const lines = imports.flatMap((statement) => {
+      const names = statement.importClause.namedBindings.elements.filter((e) => used.has(e.name.text)).map((e) => e.getText())
+      return names.length ? ['import { ' + names.join(', ') + ' } from ' + statement.moduleSpecifier.getText()] : []
+   })
+   demos.set(fn.name.text.replace(/Demo$/, ''), {
+      description: ts.getJSDocCommentsAndTags(fn)[0]?.comment,
+      code: [...lines, '', fn.getText()].join('\n'),
+   })
+}
 
 // Use the public barrel as the authority, including aliases and re-exports.
 const program = ts.createProgram(['dist/index.d.ts'], {
@@ -52,6 +74,8 @@ const entries = checker.getExportsOfModule(barrel).map((entry) => {
               })
          : []
    const statement = ts.isVariableDeclaration(node) ? node.parent.parent : node
-   return { name, group, kind, props, signature: statement.getText() }
+   const demo = demos.get(name)
+   if (kind === 'Components' && !demo?.description) throw Error('Missing documented preview for ' + name)
+   return { name, group, kind, props, signature: statement.getText(), demo }
 })
 writeFileSync('demo/api.generated.json', JSON.stringify({ modules, entries }))

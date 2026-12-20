@@ -116,7 +116,7 @@
    min-width: 0;
 }
 
-.showcase .ui-playback-button {
+:is(.showcase, .api-preview) .ui-playback-button {
    display: grid;
    place-items: center;
    cursor: pointer;
@@ -126,17 +126,17 @@
    width: 32px;
    height: 32px;
 }
-.showcase .ui-playback-button:enabled:not(.ui-playback-button--primary):hover {
+:is(.showcase, .api-preview) .ui-playback-button:enabled:not(.ui-playback-button--primary):hover {
    background: var(--bg-hover);
 }
 .showcase .ui-badge--highlight {
    cursor: pointer;
 }
-.showcase .ui-playback-button--primary:enabled {
+:is(.showcase, .api-preview) .ui-playback-button--primary:enabled {
    background: var(--primary-fill);
    color: var(--highlight-text);
 }
-.showcase .ui-playback-button--primary:enabled:hover {
+:is(.showcase, .api-preview) .ui-playback-button--primary:enabled:hover {
    box-shadow: var(--shadow-card-hover);
 }
 @media (max-width: 480px) {

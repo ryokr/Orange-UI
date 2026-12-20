@@ -1,3 +1,4 @@
+import * as examples from './examples'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { Button, FluentIcon, PATHS } from '@ryokr/ui'
 import { version } from '@ryokr/ui/package.json'
@@ -8,27 +9,6 @@ import './reference.css'
 const groups = ['Components', 'Hooks', 'Utilities', 'Constants', 'Types', 'Icons']
 const entries = [...api.entries].sort((a, b) => groups.indexOf(a.kind) - groups.indexOf(b.kind) || a.name.localeCompare(b.name))
 type Entry = (typeof entries)[number]
-const examples: Record<string, string> = {
-   Button: '<Button variant="primary" type="submit">Save changes</Button>',
-   CheckboxRow: `import { useState } from 'preact/hooks'
-
-export function Preferences() {
-  const [enabled, setEnabled] = useState(false)
-  return (
-    <CheckboxRow
-      label="Email updates"
-      checked={enabled}
-      onChange={setEnabled}
-    />
-  )
-}`,
-   Input: '<Input label="Display name" placeholder="Your name" />',
-   Badge: '<Badge>New</Badge>',
-   Card: '<Card title="Workspace">Your projects</Card>',
-   Progress: '<Progress label="Upload" value={65} max={100} />',
-   DataTable:
-      '<DataTable\n  caption="Projects"\n  rows={[{ id: 1, name: "Orange UI" }]}\n  rowKey={(row) => row.id}\n  columns={[{ id: "name", label: "Project", cell: (row) => row.name }]}\n/>',
-}
 const types = new Set(entries.filter((e) => e.kind === 'Types').map((e) => e.name))
 function Syntax({ text, links }: { text: string; links?: boolean }) {
    return (
@@ -61,7 +41,7 @@ function Syntax({ text, links }: { text: string; links?: boolean }) {
 }
 function Code({ label, text }: { label: string; text: string }) {
    return (
-      <div className="api-code">
+      <div className={label.startsWith('Import') ? 'api-code api-import' : 'api-code'}>
          <div>
             <span>{label}</span>
             <Copy text={text} label={'Copy ' + label} />
@@ -76,21 +56,53 @@ function Code({ label, text }: { label: string; text: string }) {
 function Article({ entry }: { entry: Entry }) {
    const { name, kind, group, props, signature } = entry
    const [expanded, expand] = useState(false)
-   const usage =
-      'import ' + (kind === 'Types' ? 'type ' : '') + '{ ' + name + " } from '@ryokr/ui'" + (examples[name] ? '\n\n' + examples[name] : '')
+   const [showCode, setCode] = useState(false)
+   const Demo = examples[(name + 'Demo') as keyof typeof examples]
+   const demo = 'demo' in entry ? entry.demo : undefined
+   const related = entries.filter((e) => e.name !== name && (e.group === group || e.name === name + 'Props')).slice(0, 4)
+   const usage = 'import ' + (kind === 'Types' ? 'type ' : '') + '{ ' + name + " } from '@ryokr/ui'"
    const module = api.modules[group as keyof typeof api.modules]
    return (
       <article className="api-doc">
          <div className="api-path">
-            {kind} <span>/</span> {group}
+            {kind}{' '}
+            {group !== name && (
+               <>
+                  <span>/</span> {group}
+               </>
+            )}
          </div>
          <div className="api-heading">
             <h2>{name}</h2>
             <Copy label="Copy permalink" text={location.href.split('#')[0] + '#api/' + name} />
          </div>
-         <Code label={examples[name] ? 'Usage · TSX' : 'Import · TypeScript'} text={usage} />
+         {Demo && demo && (
+            <>
+               <p className="api-summary">{demo.description}</p>
+               <fieldset className="api-modes" aria-label="Example view">
+                  <button type="button" aria-pressed={!showCode} onClick={() => setCode(false)}>
+                     Preview
+                  </button>
+                  <button type="button" aria-pressed={showCode} onClick={() => setCode(true)}>
+                     Code
+                  </button>
+                  {!showCode && <Copy label="Copy example" text={demo.code} />}
+               </fieldset>
+               {showCode ? (
+                  <Code label="Example · TSX" text={demo.code} />
+               ) : (
+                  <div className="api-preview">
+                     <span className="dot-grid" aria-hidden="true" />
+                     <div className="api-example">
+                        <Demo />
+                     </div>
+                  </div>
+               )}
+            </>
+         )}
+         {!showCode && <Code label="Import · TypeScript" text={usage} />}
          {props.length > 0 && (
-            <section>
+            <section className="api-props">
                <h3>
                   Props <small>{props.length}</small>
                </h3>
@@ -127,6 +139,16 @@ function Article({ entry }: { entry: Entry }) {
                <summary>Full module · {group}.d.ts</summary>
                {expanded && <Code label="declarations" text={module} />}
             </details>
+         )}
+         {related.length > 0 && (
+            <nav className="api-related" aria-label="Related exports">
+               <b>Related</b>
+               {related.map((e) => (
+                  <a key={e.name} href={'#api/' + e.name}>
+                     {e.name}
+                  </a>
+               ))}
+            </nav>
          )}
       </article>
    )
