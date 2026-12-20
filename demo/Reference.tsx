@@ -228,7 +228,7 @@ export function Reference({ selected }: { selected: string }) {
                   value={shown.name}
                   onChange={(e) => {
                      location.hash = 'api/' + e.currentTarget.value
-                     pick(e.currentTarget.value)
+                     if (selected === e.currentTarget.value) pick(selected)
                   }}
                >
                   {!matches.includes(shown) && <option value={shown.name}>{shown.name}</option>}
@@ -267,7 +267,9 @@ export function Reference({ selected }: { selected: string }) {
                                     description: 'demo' in e ? e.demo?.description : e.group,
                                     badge: e.kind,
                                  })}
-                                 onClick={() => pick(e.name)}
+                                 onClick={() => {
+                                    if (selected === e.name) pick(selected)
+                                 }}
                               >
                                  {e.name}
                               </a>
