@@ -1,3 +1,4 @@
+import { COLOR_THEMES, THEME_MODES, useTheme } from './theme'
 import { PageHeader } from './PageHeader'
 import { useState } from 'preact/hooks'
 import {
@@ -15,31 +16,91 @@ import {
    MultiSelect,
    PasswordInput,
    Popover,
-   Progress,
+   SearchField,
+   SegmentedPillChooser,
+   SliderSettingCard,
+   SwitchRow,
+   FavoriteButton,
+   FluentIcon,
+   PATHS,
    Rating,
-   Select,
+   DropdownMenu,
    Skeleton,
    Spinner,
    Stack,
    Stat,
-   Steps,
+   InlineNotice,
    Tabs,
 } from '@ryokr/ui'
 const files = ['Aurora', 'Cherry', 'Amber', 'Forest', 'Stone', 'Lilac'].map((name, i) => ({ name, size: [26, 18, 35, 12, 8, 16][i] }))
 const options = ['Design', 'Engineering', 'Support'].map((label) => ({ value: label, label }))
+const used = files.reduce((sum, file) => sum + file.size, 0)
+const filters = [
+   { id: 'all', name: 'All files' },
+   { id: 'starred', name: 'Favorites' },
+] as const
+function WorkspaceSettings({ sync, setSync }: { sync: boolean; setSync: (value: boolean) => void }) {
+   const { palette, mode, setPalette, setMode } = useTheme()
+   const [limit, setLimit] = useState(250)
+   const [enabled, enable] = useState(true)
+
+   return (
+      <Stack gap={18}>
+         <Card>
+            <h2>Appearance</h2>
+            <SegmentedPillChooser ariaLabel="Workspace theme" options={THEME_MODES} value={mode.value} onChange={setMode} />
+            <SegmentedPillChooser ariaLabel="Workspace palette" options={COLOR_THEMES} value={palette.value} onChange={setPalette} />
+         </Card>
+         <Card>
+            <h2>Storage and sync</h2>
+            <div className="workspace-stats">
+               <Stat label="Files" value={files.length} />
+               <Stat label="Used" value={used + ' MB'} />
+               <Stat label="Available" value={enabled ? limit - used + ' MB' : 'Unlimited'} />
+            </div>
+            <SliderSettingCard
+               label="Limit"
+               min={used}
+               max={500}
+               step={5}
+               defaultValue={250}
+               unit="MB"
+               value={limit}
+               enabled={enabled}
+               onToggle={() => enable(!enabled)}
+               onChange={setLimit}
+            />
+            <SwitchRow
+               label="Auto sync"
+               description={sync ? 'Sync changes automatically' : 'Sync is paused'}
+               checked={sync}
+               onChange={setSync}
+               icon={<FluentIcon path={PATHS.refresh} />}
+            />
+         </Card>
+      </Stack>
+   )
+}
 export function Patterns() {
+   const [sync, setSync] = useState(true)
+   const [filter, setFilter] = useState<'all' | 'starred'>('all')
+   const [favorites, setFavorites] = useState(['Aurora', 'Stone'])
+   const [team, setTeam] = useState('Design')
    const [drawer, open] = useState(false),
       [tags, setTags] = useState(['Design', 'Support']),
       [stars, rate] = useState(4),
       [alert, show] = useState(true),
       [query, search] = useState('')
+   const matching = files.filter(
+      (f) => (filter === 'all' || favorites.includes(f.name)) && f.name.toLowerCase().includes(query.trim().toLowerCase()),
+   )
    return (
       <Stack gap={16}>
-         <PageHeader section="Patterns" title="Workspace" description="Try sorting, filtering and team preferences with sample files.">
+         <PageHeader section="Patterns" title="Workspace" description="Organize sample files, adjust storage and customize the workspace.">
             <Button variant="primary" onClick={() => open(true)}>
                Edit profile
             </Button>
-            <Popover label="Storage details">Usage includes all six design files.</Popover>
+            <Popover label="Storage details">Storage is calculated from all six sample files, including files hidden by filters.</Popover>
          </PageHeader>
          {drawer && (
             <Drawer title="Edit profile" onDismiss={() => open(false)}>
@@ -53,8 +114,8 @@ export function Patterns() {
             </Drawer>
          )}
          {alert ? (
-            <Alert tone="success" onDismiss={() => show(false)}>
-               All six files are synced.
+            <Alert tone={sync ? 'success' : 'warning'} onDismiss={() => show(false)}>
+               {sync ? 'All six sample files are synced.' : 'Sync paused. Changes stay in this preview.'}
             </Alert>
          ) : (
             <Button onClick={() => show(true)}>Show status</Button>
@@ -66,28 +127,46 @@ export function Patterns() {
                   id: 'files',
                   label: 'Files',
                   content: (
-                     <Stack>
+                     <div className="workspace-files">
                         <Card>
-                           <Stack row gap={40}>
-                              <Stat label="Files" value={6} detail="Design library" />
-                              <Stat label="Storage used" value="115 MB" detail="250 MB total" />
-                           </Stack>
-                           <Progress label="46% used" value={46} />
-                        </Card>
-                        <Card>
-                           <Input label="Filter files" type="search" value={query} onInput={(e) => search(e.currentTarget.value)} />
+                           <SegmentedPillChooser ariaLabel="File group" options={[...filters]} value={filter} onChange={setFilter} />
+                           <SearchField label="Filter files" value={query} onChange={search} resultCount={matching.length} />
                            <DataTable
                               caption="Design files"
                               pageSize={3}
                               rowKey={(f) => f.name}
-                              rows={files.filter((f) => f.name.toLowerCase().includes(query.toLowerCase()))}
+                              rows={matching}
                               columns={[
-                                 { id: 'name', label: 'Name', cell: (f) => f.name, compare: (a, b) => a.name.localeCompare(b.name) },
+                                 {
+                                    id: 'name',
+                                    label: 'Name',
+                                    cell: (f) => (
+                                       <Stack row gap={8}>
+                                          <FluentIcon path={PATHS.folderOpen} />
+                                          {f.name}
+                                       </Stack>
+                                    ),
+                                    compare: (a, b) => a.name.localeCompare(b.name),
+                                 },
                                  { id: 'size', label: 'Size', cell: (f) => f.size + ' MB', compare: (a, b) => a.size - b.size },
+                                 {
+                                    id: 'favorite',
+                                    label: 'Favorite',
+                                    cell: (f) => (
+                                       <FavoriteButton
+                                          item={f.name}
+                                          selected={favorites.includes(f.name)}
+                                          onChange={(selected) =>
+                                             setFavorites((prev) => (selected ? [...prev, f.name] : prev.filter((name) => name !== f.name)))
+                                          }
+                                       />
+                                    ),
+                                 },
                               ]}
                            />
                         </Card>
-                     </Stack>
+                        <WorkspaceSettings sync={sync} setSync={setSync} />
+                     </div>
                   ),
                },
                {
@@ -95,9 +174,9 @@ export function Patterns() {
                   label: 'Preferences',
                   content: (
                      <div className="pattern-grid">
-                        <Card title="Team access">
-                           <Steps items={['Profile', 'Teams', 'Review']} current={1} />
-                           <Select label="Primary team" options={options} />
+                        <Card>
+                           <h2>Team access</h2>
+                           <DropdownMenu label="Primary team" options={options} value={team} onChange={setTeam} />
                            <MultiSelect label="Shared with" options={options} value={tags} onChange={setTags} />
                            <Stack row>
                               {tags.map((t) => (
@@ -107,9 +186,10 @@ export function Patterns() {
                            <Autocomplete label="City" suggestions={['Bangkok', 'Chiang Mai', 'Tokyo']} />
                            <Rating label="Experience" value={stars} onChange={rate} />
                         </Card>
-                        <Card title="Schedule">
+                        <Card>
+                           <h2>Schedule</h2>
                            <Input label="Start time" type="time" />
-                           <Input label="Accent" type="color" defaultValue="#ee7200" />
+                           <InlineNotice>Reminders use your selected local time.</InlineNotice>
                            <Input label="Email" type="email" hint="Used for reminders" />
                            <Divider />
                            <Accordion

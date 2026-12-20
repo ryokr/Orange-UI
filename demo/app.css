@@ -322,22 +322,6 @@ main > .ui-stack .ui-surface {
       gap: 8px;
    }
 }
-/* Keep both halves of clipped slider labels legible on solid surfaces. */
-body {
-   --demo-accent: var(--palette-deep);
-   --demo-ink: color-mix(in srgb, var(--demo-accent) 80%, black);
-   --primary-fill: linear-gradient(115deg, var(--demo-ink), color-mix(in srgb, var(--demo-ink) 92%, white));
-   --pill-fill-bg: var(--demo-ink);
-   --pill-fill-bg-vertical: var(--demo-ink);
-   --pill-fill-shadow: 0 2px 5px #0001;
-}
-main .ui-pill-content--fill {
-   background: var(--demo-ink);
-   text-shadow: none;
-}
-main .ui-seg .ui-pill-content--fill {
-   clip-path: inset(0 calc(100% - (var(--seg-idx) + 1) * var(--segment-size)) 0 calc(var(--seg-idx) * var(--segment-size)) round 100px);
-}
 main .ui-tiles-item[aria-pressed="true"] {
    color: var(--text-main);
    font-weight: 600;
@@ -352,15 +336,56 @@ main .ui-avatar {
    color: var(--text-main);
    background: color-mix(in srgb, var(--palette-tone) 12%, var(--panel));
 }
-:root[data-color-theme="orange"] body {
-   --demo-ink: #c34206;
-}
+
 main .ui-dock-badge {
    color: var(--text-main);
 }
-main .ui-pill:not(.ui-seg, .ui-pill--vertical) {
-   --pill-clip: inset(0 calc(100% - var(--fill-pct)) 0 0 round 100px);
+
+.workspace-files {
+   display: grid;
+   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+   align-items: start;
+   gap: 18px;
 }
-main .ui-pill--vertical {
-   --pill-clip: inset(0 0 calc(100% - var(--fill-pct)) 0 round 100px);
+.workspace-files > * {
+   min-width: 0;
+}
+.workspace-files .ui-data :is(td, th) {
+   padding: 10px 6px;
+}
+.workspace-files .ui-data :is(td, th):last-child {
+   text-align: right;
+   width: 50px;
+}
+.workspace-files .ui-data td:first-child {
+   font-weight: 600;
+}
+@media (max-width: 900px) {
+   .workspace-files {
+      grid-template-columns: minmax(0, 1fr);
+   }
+}
+@media (max-width: 420px) {
+   .workspace-files .ui-seg,
+   .pattern-grid .ui-seg {
+      --pill-size: 34px;
+   }
+   .workspace-files .ui-seg-layer,
+   .pattern-grid .ui-seg-layer {
+      padding: 0;
+   }
+}
+main .ui-pill-content--fill {
+   text-shadow:
+      0 1px 1px #000c,
+      0 0 1px #000;
+}
+.workspace-stats {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: space-between;
+   gap: 12px;
+}
+.workspace-stats .ui-stat b {
+   font-size: clamp(20px, 5vw, 26px);
 }

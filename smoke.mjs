@@ -53,6 +53,23 @@ try {
    await page.getByLabel('Filter icons').fill('settings')
    await page.locator('.glyphs .ui-icon-filled').first().waitFor()
    await page.getByText('Patterns', { exact: true }).click()
+   for (const selector of ['.ui-btn--primary', '.ui-seg .ui-pill-fill', '.ui-pill--setting .ui-pill-fill']) {
+      const image = await page
+         .locator(selector)
+         .first()
+         .evaluate((el) => getComputedStyle(el).backgroundImage)
+      assert.match(image, /linear-gradient/)
+   }
+   await page.getByRole('switch', { name: 'Auto sync' }).click()
+   await page.getByText('Sync paused.', { exact: false }).waitFor()
+   const limit = page.getByRole('slider', { name: 'Limit' })
+   await limit.press('ArrowRight')
+   await page.getByText('140 MB', { exact: true }).waitFor()
+   await page.getByRole('button', { name: 'Favorite Amber' }).click()
+   await page.getByRole('radio', { name: 'All files' }).press('ArrowRight')
+   await page.waitForFunction(() => document.querySelector('input[aria-label=Favorites]')?.checked)
+   assert.equal(await page.locator('tbody tr').count(), 3)
+   await page.getByRole('radio', { name: 'Favorites' }).press('ArrowLeft')
    await page.getByRole('button', { name: 'Size' }).click()
    assert.equal(await page.locator('tbody td').first().textContent(), 'Stone')
    await page.getByText('Next', { exact: true }).click()
