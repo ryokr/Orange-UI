@@ -36,7 +36,9 @@
 .ui-pages button {
    background: var(--bg-card);
    padding: 7px 12px;
-   border-radius: 8px;
+   border-radius: var(--radius-sm);
+   border: 1px solid var(--border-subtle);
+   box-shadow: var(--shadow-control);
 }
 .ui-pages button:disabled,
 .ui-tabs [role="tab"]:disabled {
@@ -72,8 +74,8 @@
 }
 .ui-steps [aria-current]:before,
 .ui-steps [data-complete="true"]:before {
-   background: var(--palette-tone);
-   color: #151515;
+   background: var(--primary-fill);
+   color: var(--highlight-text);
 }
 .ui-steps [data-complete="true"]:before {
    content: "✓";
@@ -103,4 +105,29 @@
 }
 .ui-data th button {
    padding: 0;
+}
+
+.ui-tabs [role="tab"] {
+   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+.ui-tabs [role="tab"]:enabled:hover,
+.ui-pages button:enabled:hover,
+.ui-data tbody tr:hover {
+   background: var(--bg-hover);
+}
+.ui-crumbs a:hover,
+.ui-data th button:hover {
+   color: var(--text-main);
+   text-decoration: underline;
+}
+.ui-data > div {
+   border: 1px solid var(--border-subtle);
+   border-radius: var(--radius-md);
+   background: var(--bg-card);
+}
+.ui-data caption {
+   padding: 12px;
+}
+.ui-data tbody tr:last-child td {
+   border-bottom: 0;
 }

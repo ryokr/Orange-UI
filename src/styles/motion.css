@@ -41,3 +41,33 @@ body.reduce-motion :where([class^="ui-"], [class*=" ui-"], .settings-card, .sett
    animation: none !important;
    transition: none !important;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+   :where(body:not(.reduce-motion))
+      :where(
+         .ui-control input,
+         .ui-control select,
+         .ui-check input,
+         .ui-password button,
+         .ui-rating label,
+         .ui-tabs button,
+         .ui-pages button,
+         .ui-crumbs a,
+         .ui-data button,
+         .ui-data tr,
+         .ui-accordion summary,
+         .ui-drawer button,
+         .ui-alert button,
+         .ui-chip button
+      ) {
+      transition:
+         background-color 0.16s var(--ease),
+         border-color 0.16s var(--ease),
+         color 0.16s var(--ease),
+         box-shadow 0.16s var(--ease),
+         transform 0.16s var(--ease);
+   }
+   :where(.ui-pages, .ui-tabs, .ui-password, .ui-data, .ui-chip, .ui-alert) button:enabled:active {
+      transform: scale(0.97);
+   }
+}

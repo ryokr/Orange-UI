@@ -22,3 +22,5 @@ CI type-checks tests/consumer.tsx against an installed archive and separately bu
 Barlow is a showcase-only font. Its Latin 700 WOFF2 is bundled locally. The site distributes the Barlow and Fluent notices from demo/public/.
 Vite uses its built-in Oxc JSX transform with the Preact runtime for both builds. No prerender plugin is required.
 The read-only verify.yml workflow is shared between CI and Release. Pages write permissions exist only on the deployment job in ci.yml.
+
+Progress shares PillTrack with the interactive pill controls. Its progressbar role exposes bounded numeric values and omits aria-valuenow during indeterminate work.

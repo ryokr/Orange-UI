@@ -11,9 +11,10 @@
    font: inherit;
    font-weight: 400;
    min-width: 0;
-   border: 1px solid var(--border-strong);
-   border-radius: 8px;
-   background: var(--bg-card);
+   border: 1px solid var(--border-subtle);
+   border-bottom-color: var(--border-strong);
+   border-radius: var(--radius-sm);
+   background: var(--input-fill, var(--bg-card));
    padding: 8px 10px;
    color: var(--text-main);
    accent-color: var(--palette-tone);
@@ -95,4 +96,65 @@
 }
 .ui-rating [data-on="true"] {
    color: var(--palette-tone);
+}
+
+.ui-control :is(input, select):enabled:hover {
+   border-color: var(--border-strong);
+}
+.ui-control :is(input, select):focus-visible {
+   outline: none;
+   border-bottom-color: var(--primary-color);
+   box-shadow: inset 0 -1px var(--primary-color);
+}
+.ui-control :is(input, select):disabled {
+   opacity: 0.55;
+   cursor: not-allowed;
+}
+.ui-check {
+   cursor: pointer;
+   color: var(--text-main);
+}
+.ui-check input {
+   appearance: none;
+   display: grid;
+   place-content: center;
+   flex: none;
+   width: 18px;
+   height: 18px;
+   margin: 0;
+   border-radius: var(--radius-sm);
+   border: 1px solid var(--border-strong);
+   background: var(--input-fill);
+   cursor: inherit;
+}
+.ui-check input:checked {
+   background: var(--primary-fill);
+   color: var(--highlight-text);
+   border-color: var(--pill-fill-border);
+}
+.ui-check input:checked::before {
+   content: "";
+   width: 9px;
+   height: 5px;
+   border: solid currentColor;
+   border-width: 0 0 2px 2px;
+   transform: translateY(-1px) rotate(-45deg);
+}
+.ui-check:has(:disabled) {
+   opacity: 0.55;
+   cursor: default;
+}
+.ui-check:hover input:enabled {
+   border-color: var(--primary-color);
+}
+@media (forced-colors: active) {
+   .ui-check input {
+      appearance: auto;
+   }
+   .ui-check input:checked::before {
+      display: none;
+   }
+}
+.ui-rating label:hover {
+   color: var(--primary-color);
 }

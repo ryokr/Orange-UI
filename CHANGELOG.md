@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Render Progress with the shared pill track and accessible progressbar semantics. Updated field, checkbox, navigation and interaction styles.
+
 - Preserve nested button styles in drawers and alerts. Theme password and file picker hover states.
 
 ## 4.0.0 (2026-12-20)

@@ -1,3 +1,4 @@
+import { PillTrack } from './PillTrack.js'
 import type { ComponentChildren as Content } from 'preact'
 import { useId, useLayoutEffect, useRef } from 'preact/hooks'
 type Box = { children: Content }
@@ -64,11 +65,30 @@ export function Alert({
    )
 }
 export function Progress({ label, value, max = 100 }: { label: string; value?: number; max?: number }) {
+   const trackRef = useRef<HTMLDivElement>(null)
+   const limit = Number.isFinite(max) && max > 0 ? max : 100
+   const current = value !== undefined && Number.isFinite(value) ? Math.min(limit, Math.max(0, value)) : undefined
+   const percent = current === undefined ? undefined : (current / limit) * 100
    return (
-      <label className="ui-progress">
-         {label}
-         <progress value={Number.isFinite(value) ? value : undefined} max={Number.isFinite(max) && max > 0 ? max : 100} />
-      </label>
+      <div
+         className="ui-pill ui-pill--progress ui-progress"
+         role="progressbar"
+         aria-label={label}
+         aria-valuemin={0}
+         aria-valuemax={limit}
+         aria-valuenow={current}
+         style={{ '--fill-pct': (percent ?? 35) + '%' }}
+      >
+         <PillTrack
+            trackRef={trackRef}
+            renderContent={() => (
+               <>
+                  <span className="ui-pill-left">{label}</span>
+                  <span className="ui-pill-right">{percent === undefined ? '…' : Math.round(percent) + '%'}</span>
+               </>
+            )}
+         />
+      </div>
    )
 }
 export function Spinner({ label = 'Loading' }: { label?: string }) {

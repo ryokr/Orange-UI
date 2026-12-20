@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { h } from 'preact'
 import render from 'preact-render-to-string'
-import { Button, Input, DataTable, Tabs, Pagination, Rating, PATHS, FluentIcon, isAdjustmentWheel } from '@ryokr/ui'
+import { Progress, Button, Input, DataTable, Tabs, Pagination, Rating, PATHS, FluentIcon, isAdjustmentWheel } from '@ryokr/ui'
 import { formatDuration, formatTimecode } from '../dist/utils/formatDuration.js'
 test('server rendering preserves native button attributes and field descriptions', () => {
    const button = render(h(Button, { id: 'save', 'aria-label': 'Save', children: 'Save' }))
@@ -40,4 +40,13 @@ test('time labels and wheel guards', () => {
    assert.equal(formatTimecode(NaN), '00:00:00.000')
    assert.equal(formatTimecode(59.9999), '00:01:00.000')
    assert.equal(isAdjustmentWheel({ ctrlKey: true, cancelable: true, deltaY: 3 }), false)
+})
+
+test('progress uses a noninteractive pill with bounded values', () => {
+   const bar = (value, max) => render(h(Progress, { label: 'Upload', value, max }))
+   assert.match(bar(60, 40), /aria-valuenow="40"/)
+   assert.match(bar(-2, 0), /aria-valuenow="0"/)
+   assert.match(bar(1, 4), /25%/)
+   assert.match(bar(1, 4), /ui-pill-fill/)
+   assert.doesNotMatch(bar(NaN), /aria-valuenow|tabindex|NaN/i)
 })

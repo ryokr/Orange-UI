@@ -1,7 +1,6 @@
 .ui-stack,
 .ui-surface,
-.ui-stat,
-.ui-progress {
+.ui-stat {
    display: flex;
    flex-direction: column;
    gap: 10px;
@@ -72,9 +71,28 @@
 .ui-alert[data-tone="error"] {
    border-left-color: var(--danger);
 }
-.ui-progress progress {
-   accent-color: var(--palette-tone);
-   width: 100%;
+.ui-pill.ui-progress {
+   cursor: default;
+   touch-action: auto;
+   --pill-motion: 240ms var(--ease);
+}
+.ui-progress:not([aria-valuenow]) .ui-pill-content--fill {
+   display: none;
+}
+.ui-progress:not([aria-valuenow]) .ui-pill-fill {
+   width: 35%;
+   transform: none;
+   opacity: 0.28;
+}
+@media (prefers-reduced-motion: no-preference) {
+   body:not(.reduce-motion) .ui-progress:not([aria-valuenow]) .ui-pill-fill {
+      animation: ui-progress-sweep 1.6s var(--ease) infinite alternate;
+   }
+}
+@keyframes ui-progress-sweep {
+   to {
+      transform: translateX(185%);
+   }
 }
 .ui-spin {
    width: fit-content;
