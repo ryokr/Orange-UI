@@ -33,7 +33,8 @@ export function Pagination({
    onChange: (page: number) => void
    label?: string
 }) {
-   if (pages < 1) return null
+   if (!Number.isSafeInteger(pages) || pages < 1) return null
+   page = Math.min(pages, Math.max(1, Number.isFinite(page) ? Math.floor(page) : 1))
    return (
       <nav className="ui-pages" aria-label={label}>
          <button type="button" disabled={page <= 1} onClick={() => onChange(page - 1)}>
@@ -85,11 +86,13 @@ export function Tabs({
                   onKeyDown={(e) => {
                      const pos = enabled.indexOf(t),
                         n = enabled.length
-                     const next = ({ ArrowRight: (pos + 1) % n, ArrowLeft: (pos + n - 1) % n, Home: 0, End: n - 1 } as Record<string, number>)[e.key]
+                     const next = (
+                        { ArrowRight: (pos + 1) % n, ArrowLeft: (pos + n - 1) % n, Home: 0, End: n - 1 } as Record<string, number>
+                     )[e.key]
                      if (typeof next !== 'number') return
                      e.preventDefault()
                      const target = enabled[next]
-                     document.getElementById(id + 't' + items.indexOf(target))?.focus()
+                     e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role=tab]')[items.indexOf(target)]?.focus()
                      select(target)
                   }}
                >
@@ -98,6 +101,7 @@ export function Tabs({
             ))}
          </div>
          {items.map((t, i) => (
+            // biome-ignore lint/a11y/noNoninteractiveTabindex: Panels can contain only text and must remain reachable from the tab list.
             <div key={t.id} role="tabpanel" tabIndex={0} hidden={active !== t} id={id + 'p' + i} aria-labelledby={id + 't' + i}>
                {t.content}
             </div>
@@ -125,9 +129,9 @@ export function DataTable<T>({
       [page, setPage] = useState(1)
    const compare = columns.find((c) => c.id === sort.id)?.compare
    const ordered = compare ? [...rows].sort((a, b) => compare(a, b) * (sort.desc ? -1 : 1)) : rows
-   const size = Math.max(1, Math.floor(pageSize || rows.length)),
+   const size = pageSize && Number.isFinite(pageSize) && pageSize >= 1 ? Math.floor(pageSize) : Math.max(1, rows.length),
       pages = Math.ceil(rows.length / size),
-      current = Math.min(page, pages)
+      current = Math.max(1, Math.min(page, pages))
    return (
       <div className="ui-data">
          <div>

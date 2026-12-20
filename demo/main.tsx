@@ -14,7 +14,13 @@ function Icons() {
       <section className="showcase-section">
          <div className="showcase-row">
             <h2>Fluent icons</h2>
-            <input type="search" aria-label="Filter icons" placeholder="Find an icon…" value={query} onInput={(e) => search(e.currentTarget.value)} />
+            <input
+               type="search"
+               aria-label="Filter icons"
+               placeholder="Find an icon…"
+               value={query}
+               onInput={(e) => search(e.currentTarget.value)}
+            />
             <Button ariaPressed={filled} onClick={() => toggle(!filled)}>
                {filled ? 'Filled' : 'Regular'}
             </Button>
@@ -23,6 +29,7 @@ function Icons() {
          <div className="glyphs">
             {items.map(([name, path]) => (
                <button
+                  type="button"
                   key={name}
                   onClick={async () => {
                      const code = '<FluentIcon path={PATHS.' + name + '}' + (filled ? ' active' : '') + ' />'
@@ -74,7 +81,10 @@ function App() {
             </strong>
             <nav>
                {['Components', 'Patterns', 'Icons'].map((name, i) => (
-                  <a href={'#' + name.toLowerCase()} aria-current={(routeName || '#components') === '#' + name.toLowerCase() ? 'page' : undefined}>
+                  <a
+                     href={'#' + name.toLowerCase()}
+                     aria-current={(routeName || '#components') === '#' + name.toLowerCase() ? 'page' : undefined}
+                  >
                      <FluentIcon path={i === 2 ? PATHS.color : i ? PATHS.folderOpen : PATHS.settings} />
                      {name}
                   </a>

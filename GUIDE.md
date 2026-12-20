@@ -1,0 +1,18 @@
+# Contributor guide
+
+Use Node 24 and pnpm 12.23.0. Run these commands from the repository root.
+
+    pnpm install --frozen-lockfile
+    pnpm dev
+
+The demo runs through Vite. Changes in demo/ reload directly. After changing src/, run pnpm build again to regenerate package exports.
+
+## Add a component
+
+1. Create a typed TSX module in src/components/ui/. Prefer native controls, descriptive accessible names and controlled values with explicit callbacks. Keep browser globals out of server rendering.
+2. Export its public names in the UI barrel. Add the module to the matching group in styles.mjs. Import new CSS groups in src/styles/styles.css too. Use existing palette, surface and focus tokens.
+3. Add a working example under demo/ and exercise it with mouse, keyboard, both themes and reduced motion. Use tests/ui.test.mjs for SSR and deterministic edge cases and smoke.mjs for Edge interactions.
+4. Run pnpm format on a clean branch and review the diff. Run pnpm check with Edge installed or set BROWSER_CHANNEL=chrome for installed Chrome. The check includes lint, build, type checks, browser tests, bundle isolation, unit tests and a package dry run.
+5. Review the generated declaration in dist/components/ui/. Keep the public examples and API guide in sync. Never edit dist directly.
+
+See [BONE.md](BONE.md) for module boundaries.

@@ -1,8 +1,8 @@
 import type { JSX } from 'preact'
 import { useId, useState } from 'preact/hooks'
 type Field = { label: string; error?: string; hint?: string }
-type Input = Field & Omit<JSX.IntrinsicElements['input'], 'class' | 'className' | 'children' | 'role'> & { list?: string }
-export function Input({ label, error, hint, ...props }: Input) {
+export type InputProps = Field & Omit<JSX.IntrinsicElements['input'], 'class' | 'className' | 'children' | 'role'> & { list?: string }
+export function Input({ label, error, hint, ...props }: InputProps) {
    const id = useId()
    return (
       <label className="ui-control">
@@ -20,7 +20,7 @@ export function Input({ label, error, hint, ...props }: Input) {
       </label>
    )
 }
-export function PasswordInput(props: Omit<Input, 'type'>) {
+export function PasswordInput(props: Omit<InputProps, 'type'>) {
    const [visible, set] = useState(false)
    return (
       <div className="ui-password">
@@ -31,7 +31,7 @@ export function PasswordInput(props: Omit<Input, 'type'>) {
       </div>
    )
 }
-export function Autocomplete({ suggestions, ...props }: Omit<Input, 'list' | 'type'> & { suggestions: readonly string[] }) {
+export function Autocomplete({ suggestions, ...props }: Omit<InputProps, 'list' | 'type'> & { suggestions: readonly string[] }) {
    const id = useId()
    return (
       <>
@@ -71,7 +71,7 @@ export function Select({
       </label>
    )
 }
-export function Checkbox({ label, ...props }: Omit<Input, 'type' | 'hint' | 'error'>) {
+export function Checkbox({ label, ...props }: Omit<InputProps, 'type' | 'hint' | 'error'>) {
    return (
       <label className="ui-check">
          <input {...props} type="checkbox" />
@@ -109,14 +109,30 @@ export function MultiSelect({
       </fieldset>
    )
 }
-export function Rating({ label, value, onChange, max = 5 }: { label: string; value: number; onChange: (rating: number) => void; max?: number }) {
+export function Rating({
+   label,
+   value,
+   onChange,
+   max = 5,
+}: {
+   label: string
+   value: number
+   onChange: (rating: number) => void
+   max?: number
+}) {
    const name = useId()
    return (
       <fieldset className="ui-rating">
          <legend>{label}</legend>
-         {Array.from({ length: max }, (_, i) => (
+         {Array.from({ length: Number.isFinite(max) ? Math.min(100, Math.max(0, Math.floor(max))) : 5 }, (_, i) => (
             <label key={i} data-on={i < value}>
-               <input type="radio" name={name} aria-label={String(i + 1) + ' of ' + max} checked={value === i + 1} onChange={() => onChange(i + 1)} />
+               <input
+                  type="radio"
+                  name={name}
+                  aria-label={String(i + 1) + ' of ' + max}
+                  checked={value === i + 1}
+                  onChange={() => onChange(i + 1)}
+               />
                ★
             </label>
          ))}

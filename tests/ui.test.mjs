@@ -1,0 +1,43 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { h } from 'preact'
+import render from 'preact-render-to-string'
+import { Button, Input, DataTable, Tabs, Pagination, Rating, PATHS, FluentIcon, isAdjustmentWheel } from '@ryokr/ui'
+import { formatDuration, formatTimecode } from '../dist/utils/formatDuration.js'
+test('server rendering preserves native button attributes and field descriptions', () => {
+   const button = render(h(Button, { id: 'save', 'aria-label': 'Save', children: 'Save' }))
+   assert.match(button, /id="save"/)
+   assert.match(button, /type="button"/)
+   assert.match(button, /aria-label="Save"/)
+   const field = render(h(Input, { label: 'Email', error: 'Required' }))
+   assert.ok(field.includes('id="' + field.match(/aria-describedby="([^"]+)"/)[1] + '"'))
+})
+test('all public icon keys render both paths', () => {
+   for (const path of Object.values(PATHS)) assert.equal(render(h(FluentIcon, { path })).match(/<path /g)?.length, 2)
+})
+test('invalid pagination, empty tables, disabled tabs and rating limits', () => {
+   assert.equal(render(h(Pagination, { page: 1, pages: Infinity, onChange() {} })), '')
+   assert.match(
+      render(h(DataTable, { caption: 'Files', columns: [{ id: 'name', label: 'Name', cell: String }], rowKey: String, rows: [] })),
+      /No results/,
+   )
+   assert.match(
+      render(
+         h(Tabs, {
+            label: 'Views',
+            items: [
+               { id: 'a', label: 'A', disabled: true },
+               { id: 'b', label: 'B' },
+            ],
+         }),
+      ),
+      /aria-selected="true"/,
+   )
+   assert.equal(render(h(Rating, { max: Infinity, label: 'Score', value: 1, onChange() {} })).match(/type="radio"/g)?.length, 5)
+})
+test('time labels and wheel guards', () => {
+   assert.equal(formatDuration(-1), '0:00')
+   assert.equal(formatTimecode(NaN), '00:00:00.000')
+   assert.equal(formatTimecode(59.9999), '00:01:00.000')
+   assert.equal(isAdjustmentWheel({ ctrlKey: true, cancelable: true, deltaY: 3 }), false)
+})

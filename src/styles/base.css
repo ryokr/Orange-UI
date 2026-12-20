@@ -1,2 +1,12 @@
-:where([class^="ui-"],[class*=" ui-"],[class^="ui-"] *) { box-sizing:border-box }
-:where(button,input,textarea,select):where([class^="ui-"],[class^="ui-"] *) {font:inherit;color:inherit}
+:where([class^="ui-"], [class*=" ui-"], [class^="ui-"] *) {
+   box-sizing: border-box;
+}
+:where(button, input, textarea, select):where([class^="ui-"], [class^="ui-"] *) {
+   font: inherit;
+   color: inherit;
+}
+
+:where([class^="ui-"], [class*=" ui-"], [class^="ui-"] :is(button, input, select, textarea, a)):focus-visible {
+   outline: 2px solid var(--palette-tone);
+   outline-offset: 3px;
+}

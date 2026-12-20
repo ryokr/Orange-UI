@@ -47,7 +47,11 @@ export function Stat({ label, value, detail }: { label: string; value: Content; 
       </div>
    )
 }
-export function Alert({ children, tone = 'info', onDismiss }: Box & { tone?: 'info' | 'success' | 'error' | 'warning'; onDismiss?: () => void }) {
+export function Alert({
+   children,
+   tone = 'info',
+   onDismiss,
+}: Box & { tone?: 'info' | 'success' | 'error' | 'warning'; onDismiss?: () => void }) {
    return (
       <div className="ui-alert" data-tone={tone} role={tone === 'error' ? 'alert' : 'status'}>
          <div>{children}</div>
@@ -63,7 +67,7 @@ export function Progress({ label, value, max = 100 }: { label: string; value?: n
    return (
       <label className="ui-progress">
          {label}
-         <progress value={value} max={max} />
+         <progress value={Number.isFinite(value) ? value : undefined} max={Number.isFinite(max) && max > 0 ? max : 100} />
       </label>
    )
 }
@@ -77,7 +81,13 @@ export function Spinner({ label = 'Loading' }: { label?: string }) {
 export function Skeleton({ width = '100%', height = 16 }: { width?: string; height?: number }) {
    return <div aria-hidden="true" className="ui-skeleton" style={{ width, height }} />
 }
-export function Accordion({ items, multiple = false }: { items: readonly { id: string; title: string; content: Content }[]; multiple?: boolean }) {
+export function Accordion({
+   items,
+   multiple = false,
+}: {
+   items: readonly { id: string; title: string; content: Content }[]
+   multiple?: boolean
+}) {
    const group = useId()
    return (
       <div className="ui-accordion">
@@ -90,7 +100,12 @@ export function Accordion({ items, multiple = false }: { items: readonly { id: s
       </div>
    )
 }
-export function Drawer({ title, children, onDismiss, side = 'right' }: Box & { title: string; onDismiss: () => void; side?: 'left' | 'right' }) {
+export function Drawer({
+   title,
+   children,
+   onDismiss,
+   side = 'right',
+}: Box & { title: string; onDismiss: () => void; side?: 'left' | 'right' }) {
    const ref = useRef<HTMLDialogElement>(null),
       id = useId()
    useLayoutEffect(() => {

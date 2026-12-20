@@ -20,24 +20,33 @@
     "./unstyled": {
       "types": "./dist/index.d.ts",
       "default": "./dist/server.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "scripts": {
     "build": "vite build && tsc && node styles.mjs",
     "dev": "pnpm build && vite demo",
     "test": "pnpm build && tsc -p demo && vite build demo && node standalone.mjs && node bundle-test.mjs",
     "prepack": "pnpm build",
-    "smoke": "pnpm test && node smoke.mjs"
+    "smoke": "pnpm test && node smoke.mjs",
+    "lint": "biome lint src demo tests bundle-test.mjs styles.mjs smoke.mjs standalone.mjs --diagnostic-level=error",
+    "format": "biome format --write src demo tests bundle-test.mjs styles.mjs smoke.mjs standalone.mjs",
+    "typecheck": "pnpm build && tsc -p demo",
+    "unit": "node --test tests/ui.test.mjs",
+    "check": "pnpm lint && pnpm smoke && pnpm unit && npm pack --dry-run --ignore-scripts"
   },
   "peerDependencies": {
     "preact": "^11.3.0"
   },
   "devDependencies": {
-    "preact": "11.3.0",
-    "typescript": "7.0.2",
-    "vite": "8.4.2",
+    "@biomejs/biome": "2.6.10",
     "@preact/preset-vite": "2.10.6",
-    "playwright-core": "1.57.0"
+    "gsap": "3.15.1",
+    "playwright-core": "1.57.0",
+    "preact": "11.3.0",
+    "preact-render-to-string": "6.8.4",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
   },
   "description": "Orange UI components, themed controls and Fluent icons for Preact",
   "repository": {
@@ -45,9 +54,26 @@
     "url": "git+https://github.com/ryokr/Orange-UI.git"
   },
   "packageManager": "pnpm@12.23.0",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
-  }
+  },
+  "homepage": "https://ryokr.github.io/Orange-UI/",
+  "bugs": {
+    "url": "https://github.com/ryokr/Orange-UI/issues"
+  },
+  "keywords": [
+    "preact",
+    "ui",
+    "components",
+    "typescript",
+    "design-system",
+    "fluent",
+    "accessible",
+    "css"
+  ],
+  "types": "./dist/index.d.ts",
+  "main": "./dist/server.js",
+  "module": "./dist/index.js"
 }

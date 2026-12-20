@@ -3,7 +3,7 @@ import type { ComponentChildren, JSX, TargetedMouseEvent } from 'preact'
 export type ButtonVariant = 'default' | 'primary' | 'highlight' | 'danger'
 export type ButtonShape = 'default' | 'circle-sm' | 'circle-lg'
 
-export interface ButtonProps {
+export interface ButtonProps extends Omit<JSX.IntrinsicElements['button'], 'class' | 'shape'> {
    variant?: ButtonVariant
    shape?: ButtonShape
    disabled?: boolean
@@ -27,6 +27,7 @@ export const Button = ({
    className = '',
    onClick,
    children,
+   ...props
 }: ButtonProps): JSX.Element => {
    const classes = [
       'ui-btn',
@@ -39,7 +40,16 @@ export const Button = ({
       .join(' ')
 
    return (
-      <button type={type} className={classes} disabled={disabled} aria-pressed={ariaPressed} title={title} aria-label={ariaLabel} onClick={onClick}>
+      <button
+         {...props}
+         type={type}
+         className={classes}
+         disabled={disabled}
+         aria-pressed={ariaPressed ?? props['aria-pressed']}
+         title={title}
+         aria-label={ariaLabel ?? props['aria-label']}
+         onClick={onClick}
+      >
          {children}
       </button>
    )
