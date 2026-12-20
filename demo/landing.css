@@ -498,7 +498,7 @@
    }
 }
 @media (prefers-reduced-motion: no-preference) {
-   .orb {
+   .orb[data-animated] {
       animation: bloom-turn 24s linear infinite paused;
    }
 }
@@ -549,4 +549,9 @@ main.looping::after {
    content: "";
    display: block;
    height: calc(110vh + 64px);
+}
+
+.console .ui-pill-right {
+   width: 4ch;
+   text-align: right;
 }

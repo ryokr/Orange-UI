@@ -1,3 +1,4 @@
+import type { RefObject } from 'preact'
 import { continuousScroll } from './continuousScroll'
 import { Copy } from './Copy'
 import { MotionStudy, PaletteStudy, IconStudy } from './Exhibits'
@@ -12,11 +13,14 @@ gsap.registerPlugin(ScrollTrigger)
 
 const install = 'pnpm add @ryokr/ui'
 const blades = Array.from({ length: 24 }, (_, i) => i)
-function Sculpture({ amount, spin }: { amount: number; spin: boolean }) {
-   const rotor = useRef<HTMLDivElement>(null)
+const initialSpread = 46
+const petalTransform = (i: number, amount: number) => 'rotate(' + i * 15 + 'deg) translateY(-' + amount * 0.23 + '%)'
+type Rotor = RefObject<HTMLDivElement | null>
+function Sculpture({ rotor, spin }: { rotor: Rotor; spin: boolean }) {
    useEffect(() => {
       const node = rotor.current
       if (!node || !spin) return
+      node.dataset.animated = 'true'
       const observer = new IntersectionObserver(([entry]) => {
          node.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused'
       })
@@ -25,13 +29,13 @@ function Sculpture({ amount, spin }: { amount: number; spin: boolean }) {
          observer.disconnect()
          node.style.animationPlayState = 'paused'
       }
-   }, [spin])
+   }, [spin, rotor])
    return (
       <div className="art" aria-hidden="true">
          <div className="bloom">
             <div ref={rotor} className="orb">
                {blades.map((i) => (
-                  <div key={i} style={{ transform: 'rotate(' + i * 15 + 'deg) translateY(-' + amount * 0.23 + '%)' }}>
+                  <div key={i} style={{ transform: petalTransform(i, initialSpread) }}>
                      <i />
                   </div>
                ))}
@@ -58,6 +62,7 @@ export function Landing() {
             if (trigger.progress === 1) trigger.animation?.progress(0)
          }
          gsap.to(q('.bloom'), {
+            force3D: true,
             rotation: 24,
             scale: 0.84,
             ease: 'none',
@@ -237,10 +242,32 @@ export function Example() {
    )
 }
 
+// Keep pointer updates local to the slider. Update only petal transforms, without diffing the studio.
+function SpreadControl({ rotor }: { rotor: Rotor }) {
+   const [amount, setAmount] = useState(initialSpread)
+   useLayoutEffect(() => {
+      const petals = rotor.current?.children
+      if (!petals) return
+      for (let i = 0; i < petals.length; i++) (petals[i] as HTMLElement).style.transform = petalTransform(i, amount)
+   }, [amount, rotor])
+   return (
+      <PillSlider
+         min={0}
+         max={100}
+         step={1}
+         value={amount}
+         ariaLabel="Bloom spread"
+         leftContent="Spread"
+         rightContent={amount + '%'}
+         onInput={setAmount}
+         onChange={setAmount}
+      />
+   )
+}
 function Studio() {
    const { palette, setPalette } = useTheme()
-   const [amount, adjust] = useState(46),
-      [spin, toggle] = useState(false)
+   const rotor = useRef<HTMLDivElement>(null)
+   const [spin, toggle] = useState(false)
    const [reduce, reduceMotion] = useState(matchMedia('(prefers-reduced-motion: reduce)').matches)
    useEffect(() => {
       const media = matchMedia('(prefers-reduced-motion: reduce)')
@@ -254,7 +281,7 @@ function Studio() {
    return (
       <div className="studio">
          <div className="orbit" aria-hidden="true" />
-         <Sculpture amount={amount} spin={spin} />
+         <Sculpture rotor={rotor} spin={spin} />
          <div className="console">
             <div className="row">
                <b>
@@ -275,17 +302,7 @@ function Studio() {
                </div>
             </div>
             <div className="row">
-               <PillSlider
-                  min={0}
-                  max={100}
-                  step={1}
-                  value={amount}
-                  ariaLabel="Bloom spread"
-                  leftContent="Spread"
-                  rightContent={amount + '%'}
-                  onInput={adjust}
-                  onChange={adjust}
-               />
+               <SpreadControl rotor={rotor} />
                <Button
                   disabled={reduce}
                   title={reduce ? 'Rotation off for reduced motion' : undefined}
