@@ -105,7 +105,7 @@ export function Example() {
                </h1>
                <p className="lead">A Preact toolkit for interfaces you can feel. Try the sliders, switch palettes and copy the code.</p>
                <div className="actions">
-                  <a href="#components">
+                  <a className="explore" href="#components">
                      Explore components <span>↗</span>
                   </a>
                   <a href="#api">API reference →</a>

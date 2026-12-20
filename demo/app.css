@@ -111,7 +111,7 @@ main {
 }
 .topbar nav a:hover,
 .landing footer a:hover,
-.actions a:hover,
+.actions a:not(.explore):hover,
 .api-list button:hover {
    background: var(--bg-hover);
    color: var(--text-main);

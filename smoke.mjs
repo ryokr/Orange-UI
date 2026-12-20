@@ -15,6 +15,18 @@ try {
    await page.goto(new URL('./Orange-UI.html', import.meta.url).href)
    await page.getByRole('heading', { name: 'Orange UI' }).waitFor()
    await page.goto(server.resolvedUrls.local[0])
+   const explore = page.getByRole('link', { name: /Explore components/ })
+   const colors = (el) => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor]
+   for (const theme of ['light', 'dark']) {
+      await page.mouse.move(0, 0)
+      await page.evaluate((mode) => {
+         document.documentElement.dataset.theme = mode
+      }, theme)
+      const normal = await explore.evaluate(colors)
+      assert.notEqual(normal[0], normal[1])
+      await explore.hover()
+      assert.deepEqual(await explore.evaluate(colors), normal, theme + ' explore hover')
+   }
    await page.getByLabel('Aurora palette').click()
    assert.equal(await page.locator('html').getAttribute('data-color-theme'), 'aurora')
    const spread = page.getByRole('slider', { name: 'Bloom spread' })
