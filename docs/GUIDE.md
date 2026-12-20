@@ -23,3 +23,5 @@ Edit demo/Landing.tsx and demo/landing.css for the hero and playground. The moti
 See [RELEASE.md](RELEASE.md) for the fixed 4.0.x version sequence. The version command never creates a commit or tag.
 The spread slider controls the artwork. Rotation is opt-in and pauses when the artwork leaves the viewport. Keep pointer movement free of layout reads and animation writes. Test mobile width, reduced motion, dark mode, tab focus and palette changes after visual edits.
 The browser suite runs axe-core across all five showcase routes at mobile and desktop sizes. It also checks real keyboard, pointer, focus and reduced-motion behavior. Pair these checks with manual accessibility review.
+
+Verify that choosing an API export keeps the current search. The Pill variants group includes horizontal, vertical, compact, setting, timeline and read-only progress examples.

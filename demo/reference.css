@@ -45,23 +45,7 @@
    padding: 3px 6px;
 }
 .api-search {
-   background: var(--panel);
-   border: 1px solid var(--border-strong);
-   border-radius: 10px;
-   padding: 10px 12px;
-}
-.api-search:focus-within {
-   outline: 2px solid var(--primary-color);
-}
-.api-search input {
-   min-width: 0;
-   flex: 1;
-   background: none;
-   border: 0;
-   outline: none;
-}
-.api-search input::placeholder {
-   color: var(--text-muted);
+   flex: none;
 }
 .api-list {
    position: relative;
@@ -292,18 +276,8 @@
 .api-modes .copy {
    margin-left: auto;
 }
-.api-modes button[aria-pressed] {
-   cursor: pointer;
-   font-weight: 600;
-   color: var(--text-muted);
-   background: none;
-   border: 0;
-   border-bottom: 2px solid transparent;
-   padding: 8px 2px;
-}
-.api-modes button[aria-pressed="true"] {
-   color: var(--text-main);
-   border-color: var(--primary-color);
+.api-modes {
+   gap: 8px;
 }
 .api-preview {
    position: relative;

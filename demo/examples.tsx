@@ -221,7 +221,34 @@ export function MultiSelectTilesDemo() {
 /** Adjust a numeric value by dragging or using the arrow keys. */
 export function PillSliderDemo() {
    const [value, set] = useState(60)
-   return <PillSlider ariaLabel="Volume" value={value} min={0} max={100} onInput={set} centerContent={value + '%'} />
+   return (
+      <Stack>
+         <PillSlider ariaLabel="Volume" value={value} min={0} max={100} onInput={set} centerContent={value + '%'} />
+         <PillSlider
+            className="ui-pill--progress"
+            ariaLabel="Level"
+            leftContent="Level"
+            rightContent={value + '%'}
+            value={value}
+            min={0}
+            max={100}
+            defaultValue={50}
+            onInput={set}
+         />
+         <div style={{ height: 160, margin: 'auto' }}>
+            <PillSlider
+               orientation="vertical"
+               ariaLabel="Vertical level"
+               value={value}
+               min={0}
+               max={100}
+               defaultValue={50}
+               wheelStep={5}
+               onInput={set}
+            />
+         </div>
+      </Stack>
+   )
 }
 /** Toggle playback and optionally provide track navigation. */
 export function PlaybackControlsDemo() {
@@ -256,16 +283,15 @@ export function SearchFieldDemo() {
 /** Switch between a small set of mutually exclusive options. */
 export function SegmentedPillChooserDemo() {
    const [value, set] = useState('day')
+   const options = [
+      { id: 'day', name: 'Day' },
+      { id: 'week', name: 'Week' },
+   ]
    return (
-      <SegmentedPillChooser
-         ariaLabel="View"
-         options={[
-            { id: 'day', name: 'Day' },
-            { id: 'week', name: 'Week' },
-         ]}
-         value={value}
-         onChange={set}
-      />
+      <Stack>
+         <SegmentedPillChooser ariaLabel="View" options={options} value={value} onChange={set} />
+         <SegmentedPillChooser className="ui-seg--compact" ariaLabel="Compact view" options={options} value={value} onChange={set} />
+      </Stack>
    )
 }
 /** Combine an adjustable value with an enable switch. */

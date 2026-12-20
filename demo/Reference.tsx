@@ -1,13 +1,16 @@
 import * as examples from './examples'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
-import { Button, FluentIcon, PATHS } from '@ryokr/ui'
+import { Button, SearchField, Tooltip, richTooltipAttrs } from '@ryokr/ui'
 import { version } from '@ryokr/ui/package.json'
 import api from './api.generated.json'
 import { Copy } from './Copy'
 import './reference.css'
 
-const groups = ['Components', 'Hooks', 'Utilities', 'Constants', 'Types', 'Icons']
-const entries = [...api.entries].sort((a, b) => groups.indexOf(a.kind) - groups.indexOf(b.kind) || a.name.localeCompare(b.name))
+const pills = ['PillSlider', 'SegmentedPillChooser', 'SliderSettingCard', 'TimelinePill', 'Progress']
+const groups = ['Components', 'Pill variants', 'Hooks', 'Utilities', 'Constants', 'Types', 'Icons']
+const entries = api.entries
+   .map((entry) => (pills.includes(entry.name) ? { ...entry, kind: 'Pill variants' } : entry))
+   .sort((a, b) => groups.indexOf(a.kind) - groups.indexOf(b.kind) || a.name.localeCompare(b.name))
 type Entry = (typeof entries)[number]
 const types = new Set(entries.filter((e) => e.kind === 'Types').map((e) => e.name))
 function Syntax({ text, links }: { text: string; links?: boolean }) {
@@ -59,7 +62,10 @@ function Article({ entry }: { entry: Entry }) {
    const [showCode, setCode] = useState(false)
    const Demo = examples[(name + 'Demo') as keyof typeof examples]
    const demo = 'demo' in entry ? entry.demo : undefined
-   const related = entries.filter((e) => e.name !== name && (e.group === group || e.name === name + 'Props')).slice(0, 4)
+   const related =
+      kind === 'Pill variants'
+         ? entries.filter((e) => e.kind === kind && e.name !== name)
+         : entries.filter((e) => e.name !== name && (e.group === group || e.name === name + 'Props')).slice(0, 4)
    const usage = 'import ' + (kind === 'Types' ? 'type ' : '') + '{ ' + name + " } from '@ryokr/ui'"
    const module = api.modules[group as keyof typeof api.modules]
    return (
@@ -80,12 +86,12 @@ function Article({ entry }: { entry: Entry }) {
             <>
                <p className="api-summary">{demo.description}</p>
                <fieldset className="api-modes" aria-label="Example view">
-                  <button type="button" aria-pressed={!showCode} onClick={() => setCode(false)}>
+                  <Button variant={!showCode ? 'primary' : 'default'} ariaPressed={!showCode} onClick={() => setCode(false)}>
                      Preview
-                  </button>
-                  <button type="button" aria-pressed={showCode} onClick={() => setCode(true)}>
+                  </Button>
+                  <Button variant={showCode ? 'primary' : 'default'} ariaPressed={showCode} onClick={() => setCode(true)}>
                      Code
-                  </button>
+                  </Button>
                   {!showCode && <Copy label="Copy example" text={demo.code} />}
                </fieldset>
                {showCode ? (
@@ -155,27 +161,31 @@ function Article({ entry }: { entry: Entry }) {
 }
 export function Reference({ selected }: { selected: string }) {
    const [query, search] = useState('')
-   useLayoutEffect(() => {
-      search('')
-   }, [selected])
-   const input = useRef<HTMLInputElement>(null)
+   const [picked, pick] = useState(selected)
+   useLayoutEffect(() => pick(selected), [selected])
+   const field = useRef<HTMLDivElement>(null)
    const term = query.trim().toLowerCase()
-   const matches = entries.filter((e) => [e.name, e.group, e.kind].some((s) => s.toLowerCase().includes(term)))
+   const matches = entries.filter((e) =>
+      [e.name, e.group, e.kind, 'demo' in e ? (e.demo?.description ?? '') : ''].some((s) => s.toLowerCase().includes(term)),
+   )
    const shown =
-      matches.find((e) => e.name.toLowerCase() === term) || matches.find((e) => e.name === selected) || (term ? matches[0] : undefined)
+      entries.find((e) => e.name === picked) ??
+      matches.find((e) => e.name.toLowerCase() === term) ??
+      matches.find((e) => e.name === selected) ??
+      matches[0]
    useEffect(() => {
       const shortcut = (e: KeyboardEvent) => {
          if (
             e.key === '/' &&
-            !(e.target instanceof HTMLSelectElement) &&
+            !(e.target instanceof Element && e.target.closest('input,select,textarea,[contenteditable]')) &&
             !e.metaKey &&
             !e.ctrlKey &&
-            !e.altKey &&
-            document.activeElement !== input.current
+            !e.altKey
          ) {
             e.preventDefault()
-            input.current?.focus()
-            input.current?.select()
+            const input = field.current?.querySelector('input')
+            input?.focus()
+            input?.select()
          }
       }
       window.addEventListener('keydown', shortcut)
@@ -193,23 +203,24 @@ export function Reference({ selected }: { selected: string }) {
    }, [shown?.name, term])
    return (
       <section className="reference">
+         {shown?.name !== 'Tooltip' && <Tooltip />}
          <aside>
             <div className="api-heading">
                <h1>API reference</h1>
                <small>v{version}</small>
             </div>
-            <label className="api-search">
-               <FluentIcon path={PATHS.search} width={18} height={18} />
-               <input
-                  ref={input}
-                  type="search"
-                  placeholder="Find an export"
-                  aria-label="Find an export"
+            <div ref={field} className="api-search">
+               <SearchField
+                  label="Find an export"
                   value={query}
-                  onInput={(e) => search(e.currentTarget.value)}
+                  resultCount={term ? matches.length : undefined}
+                  onChange={(value) => {
+                     search(value)
+                     pick(value.trim() ? '' : selected)
+                  }}
                />
-               <kbd>/</kbd>
-            </label>
+               {!query && <kbd>/</kbd>}
+            </div>
             {shown && (
                <select
                   className="api-picker"
@@ -217,9 +228,10 @@ export function Reference({ selected }: { selected: string }) {
                   value={shown.name}
                   onChange={(e) => {
                      location.hash = 'api/' + e.currentTarget.value
-                     search('')
+                     pick(e.currentTarget.value)
                   }}
                >
+                  {!matches.includes(shown) && <option value={shown.name}>{shown.name}</option>}
                   {groups.map((kind) => {
                      const items = matches.filter((e) => e.kind === kind)
                      return (
@@ -250,7 +262,12 @@ export function Reference({ selected }: { selected: string }) {
                                  key={e.name}
                                  href={'#api/' + e.name}
                                  aria-current={shown === e ? 'page' : undefined}
-                                 onClick={() => search('')}
+                                 {...richTooltipAttrs({
+                                    title: e.name,
+                                    description: 'demo' in e ? e.demo?.description : e.group,
+                                    badge: e.kind,
+                                 })}
+                                 onClick={() => pick(e.name)}
                               >
                                  {e.name}
                               </a>
@@ -269,6 +286,7 @@ export function Reference({ selected }: { selected: string }) {
                <Button
                   onClick={() => {
                      search('')
+                     pick('Button')
                      location.hash = 'api'
                   }}
                >
