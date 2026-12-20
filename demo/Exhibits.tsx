@@ -82,6 +82,7 @@ function MotionStudy() {
             <p>Switch shapes to see the same 33 bars move in sequence.</p>
          </div>
          <div className="stage">
+            <span className="dot-grid" aria-hidden="true" />
             <div className="score" aria-hidden="true" ref={stage}>
                {lines.map((i) => (
                   <i key={i} />
@@ -149,6 +150,7 @@ function IconStudy() {
          </div>
          <div className="glyph-lab">
             <div className="glyph-preview">
+               <span className="dot-grid" aria-hidden="true" />
                <div key={glyph}>
                   <FluentIcon path={PATHS[glyph]} width={size} height={size} active={filled} />
                </div>

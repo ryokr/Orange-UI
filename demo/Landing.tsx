@@ -146,9 +146,12 @@ export function Example() {
             <div className="workbench">
                <div className="settings-panel">
                   <div className="sample">
-                     <Button variant={variant} disabled={disabled} onClick={() => showToast('Changes saved')}>
-                        Save changes
-                     </Button>
+                     <span className="dot-grid" aria-hidden="true" />
+                     <div className="sample-surface">
+                        <Button variant={variant} disabled={disabled} onClick={() => showToast('Changes saved')}>
+                           Save changes
+                        </Button>
+                     </div>
                   </div>
                   <b>Appearance</b>
                   <SegmentedPillChooser ariaLabel="Appearance" options={THEME_MODES} value={mode.value} onChange={setMode} />

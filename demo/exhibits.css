@@ -23,6 +23,7 @@
    isolation: isolate;
    overflow: hidden;
    padding: clamp(16px, 4vw, 52px);
+   --dot-color: #ffffff24;
    background: #151519;
    border-radius: 24px;
    border: 1px solid var(--line);
@@ -32,9 +33,7 @@
    position: absolute;
    inset: 0;
    z-index: -1;
-   background:
-      radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--primary-color) 19%, transparent), transparent 69%),
-      radial-gradient(#ffffff24 1px, transparent 1px) 0 0 / 24px 24px;
+   background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--primary-color) 19%, transparent), transparent 69%);
 }
 .score {
    display: flex;
@@ -184,14 +183,14 @@
    place-items: center;
    position: relative;
    min-height: 260px;
-   background: radial-gradient(var(--border-strong) 1px, transparent 1px) 0 0 / 16px 16px;
+   isolation: isolate;
    color: var(--text-main);
 }
 .glyph-preview:before,
 .glyph-preview:after {
    content: "";
    position: absolute;
-   width: 216px;
+   width: 224px;
    aspect-ratio: 1;
    border: 1px solid var(--border-strong);
    pointer-events: none;

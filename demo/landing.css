@@ -200,7 +200,26 @@
    place-items: center;
    min-height: 140px;
    border-radius: 16px;
-   background: radial-gradient(var(--border-strong) 1px, transparent 1px) 0 0 / 14px 14px;
+   position: relative;
+   isolation: isolate;
+}
+.sample-surface {
+   display: flex;
+   background: var(--panel);
+   border-radius: var(--radius-sm);
+}
+.dot-grid {
+   /* Fit whole pairs of tiles so the center always falls between four dots. */
+   --pitch: 16px;
+   --pair: calc(2 * var(--pitch));
+   position: absolute;
+   inset: 0;
+   margin: auto;
+   width: round(down, 100%, var(--pair));
+   height: round(down, 100%, var(--pair));
+   z-index: -1;
+   pointer-events: none;
+   background: radial-gradient(circle, var(--dot-color, var(--border-strong)) 1px, transparent 1px) 0 0 / var(--pitch) var(--pitch);
 }
 .source {
    border-radius: 16px;
