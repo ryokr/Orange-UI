@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <title>Orange UI bloom</title>
+  <defs>
+    <linearGradient id="fill" x1="0" y1="0" x2=".6" y2="1">
+      <stop stop-color="#ffca54"/><stop offset=".5" stop-color="#ff7415"/><stop offset="1" stop-color="#be3900"/>
+    </linearGradient>
+    <path id="petal" d="M0 -17C-13 -22 -15 -46 1 -54C11 -57 16 -46 9 -34Z" fill="url(#fill)" stroke="#ffb43a" stroke-width=".65"/>
+  </defs>
+  <g transform="translate(60 60)">
+    <use href="#petal" transform="rotate(0)"/>
+    <use href="#petal" transform="rotate(15)"/>
+    <use href="#petal" transform="rotate(30)"/>
+    <use href="#petal" transform="rotate(45)"/>
+    <use href="#petal" transform="rotate(60)"/>
+    <use href="#petal" transform="rotate(75)"/>
+    <use href="#petal" transform="rotate(90)"/>
+    <use href="#petal" transform="rotate(105)"/>
+    <use href="#petal" transform="rotate(120)"/>
+    <use href="#petal" transform="rotate(135)"/>
+    <use href="#petal" transform="rotate(150)"/>
+    <use href="#petal" transform="rotate(165)"/>
+    <use href="#petal" transform="rotate(180)"/>
+    <use href="#petal" transform="rotate(195)"/>
+    <use href="#petal" transform="rotate(210)"/>
+    <use href="#petal" transform="rotate(225)"/>
+    <use href="#petal" transform="rotate(240)"/>
+    <use href="#petal" transform="rotate(255)"/>
+    <use href="#petal" transform="rotate(270)"/>
+    <use href="#petal" transform="rotate(285)"/>
+    <use href="#petal" transform="rotate(300)"/>
+    <use href="#petal" transform="rotate(315)"/>
+    <use href="#petal" transform="rotate(330)"/>
+    <use href="#petal" transform="rotate(345)"/>
+  </g>
+</svg>

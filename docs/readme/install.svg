@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="162" height="48" viewBox="0 0 162 48">
+  <title>Install</title>
+  <defs>
+    <linearGradient id="orange" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#aa3400"/><stop offset="1" stop-color="#d64a00"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="160" height="46" rx="23" fill="url(#orange)" stroke="#dc590f"/>
+  <path transform="translate(17 13) scale(.91)" d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="94" y="29" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="15" font-weight="700">Install</text>
+</svg>
