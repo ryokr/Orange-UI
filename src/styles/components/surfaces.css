@@ -41,7 +41,8 @@
    padding: 3px 10px;
    border-radius: 30px;
 }
-:is(.ui-chip, .ui-alert, .ui-drawer) button:not([class]) {
+:is(.ui-chip, .ui-alert) > button:not([class]),
+.ui-drawer > div:first-child > button:not([class]) {
    border: none;
    background: transparent;
    font-size: 18px;

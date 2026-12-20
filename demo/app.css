@@ -389,3 +389,38 @@ main .ui-pill-content--fill {
 .workspace-stats .ui-stat b {
    font-size: clamp(20px, 5vw, 26px);
 }
+.profile-editor {
+   display: grid;
+   gap: 18px;
+   grid-template-columns: minmax(0, 1fr);
+}
+.profile-editor small {
+   color: var(--text-muted);
+}
+.profile-preview {
+   display: flex;
+   align-items: center;
+   gap: 14px;
+   border-radius: 16px;
+   background: color-mix(in srgb, var(--primary-color) 10%, var(--panel));
+   padding: 18px;
+   overflow-wrap: anywhere;
+}
+.profile-preview :is(img, b) {
+   width: 60px;
+   height: 60px;
+   flex: none;
+   border-radius: 50%;
+   display: grid;
+   place-items: center;
+   background: var(--primary-fill);
+   color: var(--highlight-text);
+   font:
+      700 28px Barlow,
+      sans-serif;
+}
+.profile-editor .row {
+   justify-content: flex-end;
+   border-top: 1px solid var(--line);
+   padding-top: 16px;
+}

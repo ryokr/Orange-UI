@@ -82,6 +82,35 @@ function WorkspaceSettings({ sync, setSync }: { sync: boolean; setSync: (value: 
    )
 }
 export function Patterns() {
+   const [profile, save] = useState({ name: '', updates: false, photo: '' })
+   const [draft, change] = useState(profile)
+   const [error, report] = useState('')
+   const [loading, pending] = useState(false)
+   async function preview(file?: File) {
+      if (!file) return
+      report('')
+      if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 2097152) {
+         report('Choose a PNG, JPEG or WebP up to 2 MB.')
+         return
+      }
+      pending(true)
+      const url = URL.createObjectURL(file)
+      try {
+         const image = new Image()
+         image.src = url
+         await image.decode()
+         const canvas = document.createElement('canvas')
+         canvas.width = canvas.height = 160
+         const size = Math.min(image.width, image.height)
+         canvas.getContext('2d')?.drawImage(image, (image.width - size) / 2, (image.height - size) / 2, size, size, 0, 0, 160, 160)
+         change((previous) => ({ ...previous, photo: canvas.toDataURL() }))
+      } catch {
+         report('Unable to preview this image.')
+      } finally {
+         URL.revokeObjectURL(url)
+         pending(false)
+      }
+   }
    const [sync, setSync] = useState(true)
    const [filter, setFilter] = useState<'all' | 'starred'>('all')
    const [favorites, setFavorites] = useState(['Aurora', 'Stone'])
@@ -97,20 +126,66 @@ export function Patterns() {
    return (
       <Stack gap={16}>
          <PageHeader section="Patterns" title="Workspace" description="Organize sample files, adjust storage and customize the workspace.">
-            <Button variant="primary" onClick={() => open(true)}>
+            <Button
+               variant="primary"
+               onClick={() => {
+                  change(profile)
+                  report('')
+                  open(true)
+               }}
+            >
                Edit profile
             </Button>
             <Popover label="Storage details">Storage is calculated from all six sample files, including files hidden by filters.</Popover>
          </PageHeader>
          {drawer && (
             <Drawer title="Edit profile" onDismiss={() => open(false)}>
-               <Stack>
-                  <Input label="Display name" placeholder="Your name" />
-                  <PasswordInput label="Password" />
-                  <Input type="file" label="Profile picture" accept="image/*" />
-                  <Checkbox label="Email updates" />
-                  <Button onClick={() => open(false)}>Close</Button>
-               </Stack>
+               <div className="profile-editor">
+                  <div className="profile-preview">
+                     {draft.photo ? (
+                        <img src={draft.photo} alt="Profile preview" />
+                     ) : (
+                        <b>{Array.from(draft.name.trim())[0]?.toUpperCase() || 'O'}</b>
+                     )}
+                     <strong>{draft.name.trim() || 'Your profile'}</strong>
+                  </div>
+                  <Input
+                     type="file"
+                     label="Profile picture"
+                     disabled={loading}
+                     accept="image/png,image/jpeg,image/webp"
+                     error={error}
+                     onChange={(e) => preview(e.currentTarget.files?.[0])}
+                  />
+                  <Input
+                     label="Display name"
+                     placeholder="Your name"
+                     value={draft.name}
+                     maxLength={60}
+                     onInput={(e) => change({ ...draft, name: e.currentTarget.value })}
+                  />
+                  <PasswordInput label="Password" value="Example only" readOnly autoComplete="off" />
+                  <SwitchRow
+                     label="Email updates"
+                     description="Weekly workspace summary"
+                     checked={draft.updates}
+                     onChange={(updates) => change({ ...draft, updates })}
+                  />
+                  <small>Preview only. Changes reset when you leave Patterns.</small>
+                  <div className="row">
+                     <Button onClick={() => open(false)}>Cancel</Button>
+                     <Button
+                        variant="primary"
+                        disabled={loading}
+                        onClick={() => {
+                           save(draft)
+                           open(false)
+                        }}
+                     >
+                        Save changes
+                     </Button>
+                  </div>
+               </div>
             </Drawer>
          )}
          {alert ? (

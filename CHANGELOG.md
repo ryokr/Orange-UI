@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Preserve nested button styles in drawers and alerts. Theme password and file picker hover states.
+
 ## 4.0.0 (2026-12-20)
 
 - Improved native button attribute forwarding, tab focus targeting, invalid input handling and keyboard focus indicators.
