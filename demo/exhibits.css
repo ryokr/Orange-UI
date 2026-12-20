@@ -87,6 +87,7 @@
    border-radius: 18px;
 }
 .sheet {
+   contain: paint;
    display: grid;
    place-items: center;
    position: relative;
@@ -233,12 +234,6 @@
    }
    .finishes button:is(:hover, :focus-visible) .sheet {
       transform: translateY(-7px);
-   }
-   .fold i {
-      transition: translate 0.65s var(--ease);
-   }
-   .finishes button:is(:hover, :focus-visible) i {
-      translate: 0 calc((var(--n) - 2) * 8%);
    }
    .glyph-preview > div {
       animation: stamp 0.37s var(--ease);

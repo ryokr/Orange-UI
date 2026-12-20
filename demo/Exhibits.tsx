@@ -1,11 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Button, FluentIcon, FluentToggle, PATHS, PillSlider, SegmentedPillChooser } from '@ryokr/ui'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { COLOR_THEMES, useTheme } from './theme'
 import { Copy } from './Copy'
 import './exhibits.css'
-gsap.registerPlugin(ScrollTrigger)
 
 const keys = [
    'sparkle',
@@ -39,38 +36,40 @@ function MotionStudy() {
    const [shape, choose] = useState<Shape>('sine')
    const [replay, again] = useState(0)
    const stage = useRef<HTMLDivElement>(null)
-   const initial = useRef(true)
    useLayoutEffect(() => {
       const node = stage.current
       if (!node) return
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)')
       const bars = Array.from(node.children)
-      const first = initial.current
-      initial.current = false
-      const mm = gsap.matchMedia()
-      mm.add({ reduce: '(prefers-reduced-motion: reduce)', motion: '(prefers-reduced-motion: no-preference)' }, (ctx) => {
-         const targets = lines.map((i) => profile(shape, i))
-         const final = {
-            scaleY: (i: number) => targets[i].scaleY,
-            yPercent: (i: number) => targets[i].yPercent,
-            rotation: (i: number) => targets[i].rotation,
-         }
-         if (ctx.conditions?.reduce) {
-            gsap.set(bars, final)
-            return
-         }
-         gsap
-            .timeline({
-               scrollTrigger: first
-                  ? { trigger: node, start: 'top 92%', end: 'bottom 8%', toggleActions: 'restart complete restart complete' }
-                  : undefined,
-            })
-            .fromTo(
-               bars,
-               { scaleY: 0.08, yPercent: 0, rotation: 0 },
-               { ...final, duration: 0.76, stagger: { each: 0.018, from: shape === 'pulse' ? 'center' : 'start' }, ease: 'back.out(1.45)' },
-            )
+      const transforms = lines.map((i) => {
+         const { yPercent, rotation, scaleY } = profile(shape, i)
+         return 'translateY(' + yPercent + '%) rotate(' + rotation + 'deg) scaleY(' + scaleY + ')'
       })
-      return () => mm.revert()
+      for (const [i, bar] of bars.entries()) bar.setAttribute('style', 'transform:' + transforms[i])
+      let running: Animation[] = []
+      function stop() {
+         for (const animation of running) animation.cancel()
+         running = []
+      }
+      const observer = new IntersectionObserver(([entry]) => {
+         stop()
+         if (!entry.isIntersecting || !motion.matches) return
+         running = bars.map((bar, i) =>
+            bar.animate([{ transform: 'translateY(0%) rotate(0deg) scaleY(0.08)' }, { transform: transforms[i] }], {
+               duration: 660,
+               delay: 14 * (shape === 'pulse' ? Math.abs(i - 16) : i),
+               fill: 'backwards',
+               easing: 'cubic-bezier(.22,1.35,.36,1)',
+            }),
+         )
+      })
+      observer.observe(node)
+      motion.addEventListener('change', stop)
+      return () => {
+         observer.disconnect()
+         motion.removeEventListener('change', stop)
+         stop()
+      }
    }, [shape, replay])
    return (
       <section className="chapter rhythm">

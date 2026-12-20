@@ -39,6 +39,7 @@ try {
    await page.waitForFunction(() => document.querySelector('.orb')?.style.animationPlayState === 'paused')
    await page.evaluate(() => window.scrollTo(0, 0))
    await page.getByRole('button', { name: 'Replay motion' }).click()
+   await page.waitForFunction(() => document.querySelector('.score').getAnimations({ subtree: true }).length > 0)
    await page.getByRole('radio', { name: 'Wave' }).press('ArrowRight')
    await page.waitForFunction(() => document.querySelector('input[aria-label=Pulse]')?.checked)
    const bloom = page.locator('.bloom')

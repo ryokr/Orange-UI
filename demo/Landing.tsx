@@ -79,7 +79,7 @@ export function Landing() {
             })
             title.from(heading, { y: 36, opacity: 0.35, rotation: 1.5, transformOrigin: 'left bottom' })
          }
-         for (const selector of ['.fold', '.pick-grid button', '.portals > a', '.workbench > *']) {
+         for (const selector of ['.pick-grid button', '.portals > a', '.workbench > *']) {
             const elements = q(selector)
             gsap.from(elements, {
                scrollTrigger: {
