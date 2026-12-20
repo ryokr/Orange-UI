@@ -5,11 +5,12 @@ try {
       const page = await browser.newPage({
          viewport: { width, height: width === 1280 ? 820 : 960 },
          colorScheme: width === 1280 ? 'light' : 'dark',
-         reducedMotion: 'reduce',
+         reducedMotion: 'no-preference',
       })
       await page.goto(new URL('../Orange-UI.html', import.meta.url).href)
       await page.getByRole('slider', { name: 'Bloom spread' }).waitFor()
       await page.evaluate(() => document.fonts.ready)
+      await page.waitForFunction(() => document.querySelector('.art')?.style.transform === '')
       await page.screenshot({ path: 'docs/' + (width === 1280 ? 'home' : 'mobile') + '.png' })
       await page.close()
    }

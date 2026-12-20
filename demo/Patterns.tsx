@@ -1,10 +1,9 @@
+import { PageHeader } from './PageHeader'
 import { useState } from 'preact/hooks'
 import {
    Accordion,
    Alert,
    Autocomplete,
-   Badge,
-   Breadcrumbs,
    Button,
    Card,
    Checkbox,
@@ -36,15 +35,12 @@ export function Patterns() {
       [query, search] = useState('')
    return (
       <Stack gap={16}>
-         <Breadcrumbs items={[{ label: 'Components', href: '#components' }, { label: 'Patterns' }]} />
-         <Stack row>
-            <h1>Workspace</h1>
-            <Badge>Preview</Badge>
+         <PageHeader section="Patterns" title="Workspace" description="Try sorting, filtering and team preferences with sample files.">
             <Button variant="primary" onClick={() => open(true)}>
                Edit profile
             </Button>
             <Popover label="Storage details">Usage includes all six design files.</Popover>
-         </Stack>
+         </PageHeader>
          {drawer && (
             <Drawer title="Edit profile" onDismiss={() => open(false)}>
                <Stack>
@@ -73,8 +69,8 @@ export function Patterns() {
                      <Stack>
                         <Card>
                            <Stack row gap={40}>
-                              <Stat label="Files" value={6} detail="3 formats" />
-                              <Stat label="Storage used" value="115 MB" detail="250 MB available in plan" />
+                              <Stat label="Files" value={6} detail="Design library" />
+                              <Stat label="Storage used" value="115 MB" detail="250 MB total" />
                            </Stack>
                            <Progress label="46% used" value={46} />
                         </Card>

@@ -21,6 +21,11 @@ try {
    await spread.press('ArrowRight')
    assert.equal(await spread.getAttribute('aria-valuenow'), '47')
    await page.getByLabel('Rotate bloom').click()
+   await page.waitForFunction(() => document.querySelector('.orb')?.style.animationPlayState === 'running')
+   await page.locator('#lab').scrollIntoViewIfNeeded()
+   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+   await page.waitForFunction(() => document.querySelector('.orb')?.style.animationPlayState === 'paused')
+   await page.evaluate(() => window.scrollTo(0, 0))
    await page.emulateMedia({ reducedMotion: 'reduce' })
    await page.waitForFunction(() => document.querySelector('.console button[disabled]'))
    await page.getByRole('switch', { name: 'Disabled' }).click()
@@ -91,6 +96,7 @@ try {
             location.hash = hash
          }, hash)
          await page.getByRole('heading', { level: 1, name: title }).waitFor()
+         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), hash)
          const result = await page.evaluate(async () =>
             (await window.axe.run()).violations.map((v) => [v.id, v.nodes[0].target.join(''), v.nodes[0].failureSummary]),
          )

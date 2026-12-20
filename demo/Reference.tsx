@@ -1,3 +1,4 @@
+import { PageHeader } from './PageHeader'
 import { useState } from 'preact/hooks'
 import { Input } from '@ryokr/ui'
 import api from './api.generated.json'
@@ -11,10 +12,11 @@ export function Reference() {
    const shown = matches.find(([key]) => key === selected) ?? matches[0]
    return (
       <section className="reference">
-         <h1>API reference</h1>
-         <p>
-            Search components, hooks and types. Signatures come from the current TypeScript build. A question mark marks an optional prop.
-         </p>
+         <PageHeader
+            section="API"
+            title="API reference"
+            description="Find a component, hook or type. Optional props are marked with a question mark."
+         />
          <Input label="Find an export" type="search" value={query} onInput={(e) => search(e.currentTarget.value)} />
          <div className="api-layout">
             <nav aria-label="Modules" className="api-list">
@@ -31,7 +33,7 @@ export function Reference() {
                      <Copy label="Copy declarations" text={shown[1].source} />
                   </div>
                   {/* biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users scroll long lines here. */}
-                  <pre tabIndex={0}>
+                  <pre key={shown[0]} tabIndex={0}>
                      <code>{shown[1].source}</code>
                   </pre>
                </article>

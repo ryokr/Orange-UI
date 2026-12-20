@@ -11,7 +11,7 @@
 }
 .hero {
    min-height: min(730px, 86vh);
-   padding: 40px 0 72px;
+   padding: 28px 0 60px;
 }
 .intro,
 .studio,
@@ -41,7 +41,7 @@
 .intro h1 {
    font-size: clamp(68px, 10.1vw, 141px);
    line-height: 1.04;
-   letter-spacing: -0.082em;
+   letter-spacing: -0.045em;
    margin: 20px 0 22px;
    font-weight: 750;
 }
@@ -83,7 +83,7 @@
    padding: 7px 8px 7px 16px;
    border: 1px solid var(--border-subtle);
    border-radius: 14px;
-   background: var(--bg-card);
+   background: var(--panel);
    font-size: 14px;
 }
 .command span {
@@ -156,8 +156,8 @@
    padding: 18px 22px;
    display: grid;
    gap: 12px;
-   backdrop-filter: blur(30px) saturate(145%);
-   background: var(--bg-base);
+
+   background: var(--panel);
    box-shadow: 0 16px 45px #210e001a;
 }
 .console .ui-pill {
@@ -469,5 +469,51 @@
 @media (prefers-reduced-motion: reduce) {
    .landing *:before {
       transition: none !important;
+   }
+}
+
+@keyframes bloom-turn {
+   to {
+      transform: rotate(360deg);
+   }
+}
+@media (prefers-reduced-motion: no-preference) {
+   .orb {
+      animation: bloom-turn 24s linear infinite paused;
+   }
+}
+.art {
+   contain: layout style;
+   pointer-events: none;
+}
+.landing .workbench,
+.landing .portals a,
+.console {
+   background: var(--panel);
+   border-color: var(--line);
+   border-radius: 18px;
+}
+.landing .portals a:hover {
+   border-color: var(--primary-color);
+}
+.landing .actions a:first-child {
+   color: var(--canvas);
+}
+.console .paint {
+   width: 24px;
+   height: 24px;
+}
+@media (max-width: 400px) {
+   .console {
+      padding: 14px;
+   }
+   .console .row {
+      gap: 9px;
+   }
+   .console small {
+      display: none;
+   }
+   .landing .actions a {
+      padding-inline: 10px;
    }
 }

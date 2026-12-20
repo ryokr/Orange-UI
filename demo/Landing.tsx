@@ -38,13 +38,17 @@ export function Copy({ text, label = 'Copy code' }: { text: string; label?: stri
 const blades = Array.from({ length: 24 }, (_, i) => i)
 function Sculpture({ amount, spin }: { amount: number; spin: boolean }) {
    const rotor = useRef<HTMLDivElement>(null)
-   useLayoutEffect(() => {
-      if (!spin) return
-      const mm = gsap.matchMedia()
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-         gsap.to(rotor.current, { rotation: 360, duration: 24, ease: 'none', repeat: -1 })
+   useEffect(() => {
+      const node = rotor.current
+      if (!node || !spin) return
+      const observer = new IntersectionObserver(([entry]) => {
+         node.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused'
       })
-      return () => mm.revert()
+      observer.observe(node)
+      return () => {
+         observer.disconnect()
+         node.style.animationPlayState = 'paused'
+      }
    }, [spin])
    return (
       <div className="art" aria-hidden="true">
@@ -60,70 +64,25 @@ function Sculpture({ amount, spin }: { amount: number; spin: boolean }) {
 }
 const variants: ButtonVariant[] = ['default', 'primary', 'highlight', 'danger']
 export function Landing() {
-   const { mode, palette, setPalette, setMode } = useTheme()
-   const [amount, adjust] = useState(46),
-      [spin, toggle] = useState(false),
-      [variant, choose] = useState<ButtonVariant>('primary'),
-      [disabled, disable] = useState(false)
-   const [reduce, reduceMotion] = useState(matchMedia('(prefers-reduced-motion: reduce)').matches)
-   useEffect(() => {
-      const media = matchMedia('(prefers-reduced-motion: reduce)')
-      const update = () => {
-         reduceMotion(media.matches)
-         if (media.matches) toggle(false)
-      }
-      media.addEventListener('change', update)
-      return () => media.removeEventListener('change', update)
-   }, [])
+   const { mode, setMode } = useTheme()
+   const [variant, choose] = useState<ButtonVariant>('primary')
+   const [disabled, disable] = useState(false)
    const root = useRef<HTMLDivElement>(null)
    useLayoutEffect(() => {
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
          const q = gsap.utils.selector(root.current)
-         const art = q('.art')[0] as HTMLElement
-         gsap.to(art, { rotation: 42, ease: 'none', scrollTrigger: { trigger: art, start: 'top top', end: 'bottom top', scrub: 0.6 } })
-         const x = gsap.quickTo(art, 'x', { duration: 0.6, ease: 'power3.out' })
-         const y = gsap.quickTo(art, 'y', { duration: 0.6, ease: 'power3.out' })
-         const studio = q('.studio')[0] as HTMLElement
-         const move = (e: PointerEvent) => {
-            if (e.pointerType !== 'mouse') return
-            const b = studio.getBoundingClientRect()
-            x(((e.clientX - b.left) / b.width - 0.5) * 30)
-            y(((e.clientY - b.top) / b.height - 0.5) * 24)
-         }
-         const reset = () => {
-            x(0)
-            y(0)
-         }
-         studio.addEventListener('pointermove', move)
-         studio.addEventListener('pointerleave', reset)
-         gsap.from(q('.portals > a'), {
-            scrollTrigger: { trigger: q('.portals')[0], start: 'top 94%', once: true },
-            opacity: 0,
-            y: 30,
-            stagger: 0.1,
-            duration: 0.5,
-            clearProps: 'opacity,transform',
-         })
-
          gsap
-            .timeline({ defaults: { duration: 0.72, ease: 'power3.out' } })
-            .from(q('.intro > *'), { opacity: 0, y: 18, stagger: 0.065 })
-            .from(q('.orb i'), { opacity: 0, scale: 0.2, y: 24, stagger: 0.018, transformOrigin: '50% 95%' }, '<')
-            .from(q('.console'), { opacity: 0, y: 16 }, '-.55')
-         for (const section of q('.chapter'))
-            gsap.from(section, {
-               scrollTrigger: { trigger: section, start: 'top 95%', once: true },
-               y: 26,
-               opacity: 0.15,
-               duration: 0.55,
-               ease: 'power2.out',
-               clearProps: 'transform,opacity',
-            })
-         return () => {
-            studio.removeEventListener('pointermove', move)
-            studio.removeEventListener('pointerleave', reset)
-         }
+            .timeline({ defaults: { duration: 0.38, ease: 'power2.out', clearProps: 'opacity,transform' } })
+            .from(q('.intro h1, .intro .lead'), { opacity: 0, y: 10, stagger: 0.045 })
+            .from(q('.art'), { rotation: -12, scale: 0.96 }, '<')
+         gsap.from(q('.portals > a'), {
+            scrollTrigger: { trigger: q('.portals')[0], start: 'top 98%', once: true },
+            y: 12,
+            stagger: 0.045,
+            duration: 0.32,
+            clearProps: 'transform',
+         })
       })
       return () => mm.revert()
    }, [])
@@ -161,53 +120,7 @@ export function Example() {
                   <Copy text={install} label="Copy install command" />
                </div>
             </div>
-            <div className="studio">
-               <div className="orbit" aria-hidden="true" />
-               <Sculpture amount={amount} spin={spin} />
-               <div className="console">
-                  <div className="row">
-                     <b>
-                        Bloom <small> / {palette.value}</small>
-                     </b>
-                     <div className="row">
-                        {COLOR_THEMES.map((p) => (
-                           <button
-                              type="button"
-                              key={p.id}
-                              aria-label={p.name + ' palette'}
-                              aria-pressed={p.id === palette.value}
-                              className="paint"
-                              style={{ background: p.swatch }}
-                              onClick={() => setPalette(p.id)}
-                           />
-                        ))}
-                     </div>
-                  </div>
-                  <div className="row">
-                     <PillSlider
-                        min={0}
-                        max={100}
-                        step={1}
-                        value={amount}
-                        ariaLabel="Bloom spread"
-                        leftContent="Spread"
-                        rightContent={amount + '%'}
-                        onInput={adjust}
-                        onChange={adjust}
-                     />
-                     <Button
-                        disabled={reduce}
-                        title={reduce ? 'Rotation off for reduced motion' : undefined}
-                        shape="circle-lg"
-                        ariaLabel={spin ? 'Pause rotation' : 'Rotate bloom'}
-                        ariaPressed={spin}
-                        onClick={() => toggle(!spin)}
-                     >
-                        <FluentIcon path={spin ? PATHS.pause : PATHS.play} />
-                     </Button>
-                  </div>
-               </div>
-            </div>
+            <Studio />
          </section>
          <section className="chapter" id="lab">
             <p className="eyebrow">01 / LIVE PLAYGROUND</p>
@@ -298,6 +211,71 @@ export function Example() {
                Back to top ↑
             </Button>
          </footer>
+      </div>
+   )
+}
+
+function Studio() {
+   const { palette, setPalette } = useTheme()
+   const [amount, adjust] = useState(46),
+      [spin, toggle] = useState(false)
+   const [reduce, reduceMotion] = useState(matchMedia('(prefers-reduced-motion: reduce)').matches)
+   useEffect(() => {
+      const media = matchMedia('(prefers-reduced-motion: reduce)')
+      const update = () => {
+         reduceMotion(media.matches)
+         if (media.matches) toggle(false)
+      }
+      media.addEventListener('change', update)
+      return () => media.removeEventListener('change', update)
+   }, [])
+   return (
+      <div className="studio">
+         <div className="orbit" aria-hidden="true" />
+         <Sculpture amount={amount} spin={spin} />
+         <div className="console">
+            <div className="row">
+               <b>
+                  Bloom <small> / {palette.value}</small>
+               </b>
+               <div className="row">
+                  {COLOR_THEMES.map((p) => (
+                     <button
+                        type="button"
+                        key={p.id}
+                        aria-label={p.name + ' palette'}
+                        aria-pressed={p.id === palette.value}
+                        className="paint"
+                        style={{ background: p.swatch }}
+                        onClick={() => setPalette(p.id)}
+                     />
+                  ))}
+               </div>
+            </div>
+            <div className="row">
+               <PillSlider
+                  min={0}
+                  max={100}
+                  step={1}
+                  value={amount}
+                  ariaLabel="Bloom spread"
+                  leftContent="Spread"
+                  rightContent={amount + '%'}
+                  onInput={adjust}
+                  onChange={adjust}
+               />
+               <Button
+                  disabled={reduce}
+                  title={reduce ? 'Rotation off for reduced motion' : undefined}
+                  shape="circle-lg"
+                  ariaLabel={spin ? 'Pause rotation' : 'Rotate bloom'}
+                  ariaPressed={spin}
+                  onClick={() => toggle(!spin)}
+               >
+                  <FluentIcon path={spin ? PATHS.pause : PATHS.play} />
+               </Button>
+            </div>
+         </div>
       </div>
    )
 }

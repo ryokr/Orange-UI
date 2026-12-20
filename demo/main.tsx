@@ -1,8 +1,10 @@
+import { PageHeader } from './PageHeader'
+import { Patterns } from './Patterns'
 import { Landing } from './Landing'
 import { Reference } from './Reference'
 import { render } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
-import { IconGradientDefs, Tooltip, Toast, FluentIcon, PATHS, Button } from '@ryokr/ui'
+import { IconGradientDefs, Tooltip, Toast, FluentIcon, PATHS, Button, Input } from '@ryokr/ui'
 import './showcase.css'
 import './app.css'
 import { UiShowcase } from './UiShowcase'
@@ -13,21 +15,26 @@ function Icons() {
    const [filled, toggle] = useState(false)
    const items = Object.entries(PATHS).filter(([name, path]) => (name + ' ' + path).toLowerCase().includes(query.toLowerCase()))
    return (
-      <section className="showcase-section">
-         <div className="showcase-row">
-            <h1>Fluent icons</h1>
-            <input
+      <section className="library-page">
+         <PageHeader
+            section="Icons"
+            title="Fluent icons"
+            description="Select an icon to copy its JSX. Switch styles to preview its active state."
+         />
+         <div className="icon-tools">
+            <Input
+               label="Filter icons"
                type="search"
-               aria-label="Filter icons"
-               placeholder="Find an icon…"
+               placeholder="Search by name…"
                value={query}
                onInput={(e) => search(e.currentTarget.value)}
             />
+            <span role="status">{items.length} icons</span>
             <Button ariaPressed={filled} onClick={() => toggle(!filled)}>
                {filled ? 'Filled' : 'Regular'}
             </Button>
          </div>
-         <p>{items.length} icons · Select an icon to copy its JSX.</p>
+         {!items.length && <p>No icons found. Try a different name.</p>}
          <div className="glyphs">
             {items.map(([name, path]) => (
                <button
@@ -63,6 +70,7 @@ function App() {
          timer = window.setTimeout(() => setMessage(''), 2400)
       }
       function route() {
+         setMessage('')
          setRoute(location.hash)
          window.scrollTo(0, 0)
          requestAnimationFrame(() => document.querySelector('main')?.focus({ preventScroll: true }))
@@ -113,10 +121,8 @@ function App() {
             )}
          </main>
          <Toast message={message} />
-         <Tooltip />
+         {routeName === '#components' && <Tooltip />}
       </>
    )
 }
 render(<App />, document.getElementById('app')!)
-
-import { Patterns } from './Patterns'

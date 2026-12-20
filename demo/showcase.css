@@ -1,69 +1,23 @@
-/* ============================================================================
-   Removable Single-File UI Showcase (showcase-*)
-   ============================================================================ */
-
-.showcase {
-   display: flex;
-   flex-direction: column;
-   gap: 12px;
-}
-
-.showcase-hero {
-   display: flex;
-   align-items: center;
-   justify-content: space-between;
-   gap: 12px;
-   padding: 14px 16px;
-   background: var(--bg-card);
-   border: 1px solid var(--border-subtle);
-   border-inline-start: 3px solid var(--palette-tone);
-   border-radius: var(--radius-md);
-   box-shadow: var(--shadow-card);
-}
-
-.showcase-hero-text {
-   display: flex;
-   flex-direction: column;
-   gap: 3px;
-}
-
-.showcase-hero-title {
-   font-size: 15px;
-   font-weight: 700;
-   color: var(--text-main);
-}
-
-.showcase-hero-desc {
-   font-size: 12px;
-   color: var(--text-muted);
-}
-
 .showcase-section {
    display: flex;
    flex-direction: column;
-   gap: 10px;
-   padding: 12px 14px;
-   background: var(--bg-card);
-   border: 1px solid var(--border-subtle);
-   border-radius: var(--radius-md);
-   box-shadow: var(--shadow-card);
+   gap: 18px;
+   min-width: 0;
+   padding: clamp(14px, 2vw, 24px);
 }
-
+.showcase-section-title {
+   font:
+      700 22px / 1.2 Barlow,
+      sans-serif;
+   letter-spacing: -0.025em;
+}
 .showcase-section-header {
    display: flex;
    align-items: center;
    justify-content: space-between;
+   flex-wrap: wrap;
    gap: 8px;
 }
-
-.showcase-section-title {
-   font-size: 11px;
-   font-weight: 700;
-   text-transform: uppercase;
-   letter-spacing: 0.6px;
-   color: var(--text-muted);
-}
-
 .showcase-row {
    display: flex;
    flex-wrap: wrap;
@@ -79,7 +33,7 @@
 
 .showcase-split {
    display: grid;
-   grid-template-columns: 1fr auto;
+   grid-template-columns: minmax(0, 1fr) auto;
    align-items: center;
    gap: 12px;
 }
@@ -160,4 +114,35 @@
 .showcase-player > .ui-pill {
    flex: 1 1 12rem;
    min-width: 0;
+}
+
+.showcase .ui-playback-button {
+   display: grid;
+   place-items: center;
+   cursor: pointer;
+   background: var(--bg-card);
+   border: 1px solid var(--line);
+   border-radius: 50%;
+   width: 32px;
+   height: 32px;
+}
+.showcase .ui-playback-button:hover {
+   background: var(--bg-hover);
+}
+.showcase .ui-badge--highlight {
+   cursor: pointer;
+}
+.showcase .ui-playback-button--primary:enabled {
+   background: var(--primary-fill);
+}
+@media (max-width: 480px) {
+   .showcase .ui-seg {
+      --pill-size: 32px;
+   }
+   .showcase-section {
+      gap: 12px;
+   }
+   .showcase-player .ui-pill {
+      flex-basis: 100%;
+   }
 }

@@ -1,3 +1,4 @@
+import { PageHeader } from './PageHeader'
 import type { JSX } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
 import { useTheme, COLOR_THEMES, THEME_MODES, showToast, type ColorTheme, type ThemeMode } from './theme'
@@ -69,8 +70,7 @@ function ThemeExamples(): JSX.Element {
    return (
       <section className="showcase-section">
          <div className="showcase-section-header">
-            <span className="showcase-section-title">Theme &amp; Color Palette Switchers</span>
-            <span className="ui-badge">3-Way + 4 Palettes</span>
+            <h2 className="showcase-section-title">Appearance</h2>
          </div>
          <div className="showcase-stack">
             <SegmentedPillChooser<ThemeMode> options={THEME_MODES} value={mode.value} ariaLabel="Demo Theme Mode" onChange={setMode} />
@@ -170,8 +170,7 @@ function SliderExamples(): JSX.Element {
    return (
       <section className="showcase-section">
          <div className="showcase-section-header">
-            <span className="showcase-section-title">Pill Sliders &amp; Setting Inputs</span>
-            <span className="ui-badge">Dual-Layer Contrast</span>
+            <h2 className="showcase-section-title">Sliders</h2>
          </div>
          <div className="showcase-split">
             <div className="showcase-stack">
@@ -243,7 +242,7 @@ function TimelineExamples(): JSX.Element {
    const [channels, setChannels] = useState<(typeof PREVIEW_CHANNELS)[number]['id'][]>([])
    return (
       <section className="showcase-section">
-         <h2 className="showcase-section-title">Timeline and channel selection</h2>
+         <h2 className="showcase-section-title">Playback</h2>
          <div className="showcase-player">
             <PlaybackControls
                label="Timeline preview controls"
@@ -332,25 +331,22 @@ export const UiShowcase = (): JSX.Element => {
 
    return (
       <div className="showcase">
-         <section className="showcase-hero">
-            <div className="showcase-hero-text">
-               <h1 className="showcase-hero-title">Component playground</h1>
-               <p className="showcase-hero-desc">Try the controls, switch palettes and preview motion.</p>
-            </div>
-            <div className="showcase-row">
-               <Button variant="primary" onClick={() => showToast('Hello from Orange UI!')}>
-                  <IconSparkles width={14} height={14} />
-                  <span>Trigger Toast</span>
-               </Button>
-            </div>
-         </section>
+         <PageHeader
+            section="Components"
+            title="Component playground"
+            description="Switch palettes and test the controls with your mouse or keyboard."
+         >
+            <Button variant="primary" onClick={() => showToast('Hello from Orange UI!')}>
+               <IconSparkles width={14} height={14} />
+               <span>Trigger Toast</span>
+            </Button>
+         </PageHeader>
 
          <ThemeExamples />
 
          <section className="showcase-section">
             <div className="showcase-section-header">
-               <span className="showcase-section-title">Buttons, Toggles &amp; Rich Tooltips</span>
-               <span className="ui-badge">Interactive States</span>
+               <h2 className="showcase-section-title">Buttons &amp; toggles</h2>
             </div>
             <div className="showcase-row">
                <Button variant="primary" onClick={() => showToast('Primary action clicked')}>
@@ -363,26 +359,35 @@ export const UiShowcase = (): JSX.Element => {
                <Button variant="danger" onClick={() => showToast('Danger action clicked')}>
                   Danger
                </Button>
-               <Button shape="circle-sm" ariaLabel="Add" title="Circle Small">
+               <Button shape="circle-sm" ariaLabel="Add" title="Add" onClick={() => showToast('Item added')}>
                   <IconPlus />
                </Button>
-               <Button variant="primary" shape="circle-lg" ariaLabel="Settings" title="Circle Large">
+               <Button
+                  variant="primary"
+                  shape="circle-lg"
+                  ariaLabel="Settings"
+                  title="Appearance"
+                  onClick={() => document.querySelector<HTMLInputElement>('[aria-label="Demo Theme Mode"] input:checked')?.focus()}
+               >
                   <IconSettings />
                </Button>
                <Button disabled>Disabled</Button>
-               <span
+               <button
+                  type="button"
+                  onClick={() => showToast('Tooltip preview')}
                   className="ui-badge ui-badge--highlight"
                   {...richTooltipAttrs({
-                     title: 'Fluent Rich Tooltip',
-                     badge: 'Meow',
+                     title: 'Rich tooltip',
+                     badge: 'Help',
                      description: 'Supports warm-up delay, smooth gliding between targets, and edge clamping.',
                   })}
                >
-                  Hover for Rich Tooltip
-               </span>
+                  Preview tooltip
+               </button>
             </div>
             <div className="showcase-row">
-               <FluentToggle checked={toggleA} ariaLabel="Demo Toggle A" onToggle={() => setToggleA((v) => !v)} />
+               <FluentToggle checked={toggleA} ariaLabel="Enable notifications" onToggle={() => setToggleA((v) => !v)} />{' '}
+               <span>Enable notifications</span>
             </div>
          </section>
 
@@ -394,16 +399,19 @@ export const UiShowcase = (): JSX.Element => {
 
          <WorkspacePreview />
 
-         <CollapsibleCardChooser
-            title="Surface Material Chooser"
-            items={DEMO_CARDS}
-            selectedId={selectedMaterial}
-            collapsed={cardCollapsed}
-            onToggleCollapse={() => setCardCollapsed((c) => !c)}
-            onSelect={setSelectedMaterial}
-         />
+         <section className="showcase-section">
+            <h2 className="showcase-section-title">Surface and position</h2>
+            <CollapsibleCardChooser
+               title="Surface material"
+               items={DEMO_CARDS}
+               selectedId={selectedMaterial}
+               collapsed={cardCollapsed}
+               onToggleCollapse={() => setCardCollapsed((c) => !c)}
+               onSelect={setSelectedMaterial}
+            />
 
-         <WindowPositionDock value={demoDock} onChange={setDemoDock} />
+            <WindowPositionDock value={demoDock} onChange={setDemoDock} />
+         </section>
       </div>
    )
 }
