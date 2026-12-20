@@ -16,3 +16,7 @@ The demo runs through Vite. Changes in demo/ reload directly. After changing src
 5. Review the generated declaration in dist/components/ui/. Keep the public examples and API guide in sync. Never edit dist directly.
 
 See [BONE.md](BONE.md) for module boundaries.
+
+## Showcase changes
+
+Edit demo/Landing.tsx and demo/landing.css for the home page. Use transform and opacity in the GSAP media context. Revert animation state on teardown and keep the reduced-motion experience usable. The API route is generated from declarations on each build. Change component types at their source. Use pnpm screenshots after a build to refresh the README images from the standalone site.

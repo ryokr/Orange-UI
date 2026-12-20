@@ -1,10 +1,12 @@
+import { Landing } from './Landing'
+import { Reference } from './Reference'
 import { render } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
 import { IconGradientDefs, Tooltip, Toast, FluentIcon, PATHS, Button } from '@ryokr/ui'
 import './showcase.css'
 import './app.css'
 import { UiShowcase } from './UiShowcase'
-import { showToast } from './theme'
+import { showToast, useTheme } from './theme'
 
 function Icons() {
    const [query, search] = useState('')
@@ -50,6 +52,7 @@ function Icons() {
    )
 }
 function App() {
+   const { mode, setMode } = useTheme()
    const [routeName, setRoute] = useState(location.hash)
    const [message, setMessage] = useState('')
    useEffect(() => {
@@ -62,6 +65,7 @@ function App() {
       function route() {
          setRoute(location.hash)
          window.scrollTo(0, 0)
+         requestAnimationFrame(() => document.querySelector('main')?.focus({ preventScroll: true }))
       }
       window.addEventListener('notice', notify)
       window.addEventListener('hashchange', route)
@@ -74,24 +78,40 @@ function App() {
    return (
       <>
          <IconGradientDefs />
-         <header>
-            <strong>
-               <FluentIcon path={PATHS.sparkle} active width={24} height={24} />
+         <header className="topbar">
+            <a className="brand" href="#home">
+               <span />
                Orange UI
-            </strong>
-            <nav>
-               {['Components', 'Patterns', 'Icons'].map((name, i) => (
-                  <a
-                     href={'#' + name.toLowerCase()}
-                     aria-current={(routeName || '#components') === '#' + name.toLowerCase() ? 'page' : undefined}
-                  >
-                     <FluentIcon path={i === 2 ? PATHS.color : i ? PATHS.folderOpen : PATHS.settings} />
+            </a>
+            <nav aria-label="Main">
+               {['Components', 'Patterns', 'Icons', 'API'].map((name) => (
+                  <a key={name} href={'#' + name.toLowerCase()} aria-current={routeName === '#' + name.toLowerCase() ? 'page' : undefined}>
                      {name}
                   </a>
                ))}
             </nav>
+            <button
+               type="button"
+               className="copy"
+               aria-label={'Theme: ' + mode.value + '. Change appearance'}
+               onClick={() => setMode(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')}
+            >
+               <FluentIcon path={PATHS.darkTheme} width={22} height={22} />
+            </button>
          </header>
-         <main>{routeName === '#icons' ? <Icons /> : routeName === '#patterns' ? <Patterns /> : <UiShowcase />}</main>
+         <main tabIndex={-1}>
+            {routeName === '#icons' ? (
+               <Icons />
+            ) : routeName === '#patterns' ? (
+               <Patterns />
+            ) : routeName === '#components' ? (
+               <UiShowcase />
+            ) : routeName === '#api' ? (
+               <Reference />
+            ) : (
+               <Landing />
+            )}
+         </main>
          <Toast message={message} />
          <Tooltip />
       </>

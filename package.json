@@ -1,6 +1,6 @@
 {
   "name": "@ryokr/ui",
-  "version": "0.3.1",
+  "version": "4.0.0",
   "type": "module",
   "files": [
     "dist",
@@ -24,12 +24,13 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "vite build && tsc && node styles.mjs",
+    "screenshots": "node tests/screenshots.mjs",
+    "build": "vite build && tsc && node styles.mjs && node api-docs.mjs",
     "dev": "pnpm build && vite demo",
     "test": "pnpm build && tsc -p demo && vite build demo && node standalone.mjs && node bundle-test.mjs",
     "prepack": "pnpm build",
     "smoke": "pnpm test && node smoke.mjs",
-    "lint": "biome lint src demo tests bundle-test.mjs styles.mjs smoke.mjs standalone.mjs --diagnostic-level=error",
+    "lint": "biome lint src demo tests bundle-test.mjs styles.mjs smoke.mjs standalone.mjs --diagnostic-level=error api-docs.mjs",
     "format": "biome format --write src demo tests bundle-test.mjs styles.mjs smoke.mjs standalone.mjs",
     "typecheck": "pnpm build && tsc -p demo",
     "unit": "node --test tests/ui.test.mjs",
@@ -48,7 +49,7 @@
     "typescript": "7.0.2",
     "vite": "8.4.2"
   },
-  "description": "Orange UI components, themed controls and Fluent icons for Preact",
+  "description": "Themeable Preact components with TypeScript, animated Fluent icons, form controls, sliders and data tables.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ryokr/Orange-UI.git"
@@ -65,13 +66,20 @@
   },
   "keywords": [
     "preact",
-    "ui",
-    "components",
     "typescript",
+    "component-library",
+    "ui-components",
     "design-system",
-    "fluent",
-    "accessible",
-    "css"
+    "fluent-icons",
+    "css-variables",
+    "dark-mode",
+    "tree-shaking",
+    "vite",
+    "preact-components",
+    "forms",
+    "data-table",
+    "sliders",
+    "theming"
   ],
   "types": "./dist/index.d.ts",
   "main": "./dist/server.js",

@@ -1,8 +1,7 @@
-
 import type { JSX } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
 import { useTheme, COLOR_THEMES, THEME_MODES, showToast, type ColorTheme, type ThemeMode } from './theme'
-import type {DockPosition} from '@ryokr/ui'
+import type { DockPosition } from '@ryokr/ui'
 import {
    Avatar,
    Button,
@@ -75,7 +74,12 @@ function ThemeExamples(): JSX.Element {
          </div>
          <div className="showcase-stack">
             <SegmentedPillChooser<ThemeMode> options={THEME_MODES} value={mode.value} ariaLabel="Demo Theme Mode" onChange={setMode} />
-            <SegmentedPillChooser<ColorTheme> options={COLOR_THEMES} value={palette.value} ariaLabel="Demo Color Theme" onChange={setPalette} />
+            <SegmentedPillChooser<ColorTheme>
+               options={COLOR_THEMES}
+               value={palette.value}
+               ariaLabel="Demo Color Theme"
+               onChange={setPalette}
+            />
          </div>
       </section>
    )
@@ -99,7 +103,12 @@ function PaletteLibrary(): JSX.Element {
             <SearchField label="Search palettes" value={query} onChange={setQuery} resultCount={matches.length} />
             <DropdownMenu label="Sort by" value={order} options={PALETTE_ORDERS} onChange={setOrder} />
          </div>
-         <SwitchRow label="Favorites only" description="Show palettes marked with a heart" checked={onlyFavorites} onChange={setOnlyFavorites} />
+         <SwitchRow
+            label="Favorites only"
+            description="Show palettes marked with a heart"
+            checked={onlyFavorites}
+            onChange={setOnlyFavorites}
+         />
          {matches.length ? (
             <ul className="showcase-palette-list">
                {matches.map((palette) => (
@@ -321,8 +330,6 @@ export const UiShowcase = (): JSX.Element => {
    const [selectedMaterial, setSelectedMaterial] = useState<'acrylic' | 'mica' | 'solid'>('acrylic')
    const [demoDock, setDemoDock] = useState<DockPosition>('center')
 
-
-
    return (
       <div className="showcase">
          <section className="showcase-hero">
@@ -331,7 +338,6 @@ export const UiShowcase = (): JSX.Element => {
                <p className="showcase-hero-desc">Try the controls, switch palettes and preview motion.</p>
             </div>
             <div className="showcase-row">
-               
                <Button variant="primary" onClick={() => showToast('Hello from Orange UI!')}>
                   <IconSparkles width={14} height={14} />
                   <span>Trigger Toast</span>

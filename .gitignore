@@ -4,3 +4,4 @@ dist/
 *.tgz
 preview-*.png
 Orange-UI.html
+demo/api.generated.json

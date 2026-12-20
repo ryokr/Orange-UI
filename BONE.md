@@ -15,3 +15,6 @@ Orange UI is a Preact 11 library. The application under demo/ consumes the same 
 Preact is a peer. No Tauri APIs, desktop state, CSS injection, animation framework or application router are required by the library. DOM work belongs in effects and events. The tooltip host listens globally and should be mounted once. SVG paths are bundled for Fluent icons and covered by fluent-LICENSE.txt.
 
 See [GUIDE.md](GUIDE.md) for extension and [RELEASE.md](RELEASE.md) for distribution.
+## Showcase
+
+The home route uses GSAP matchMedia for motion preferences and component-scoped cleanup. ScrollTrigger animates the chapter entrances once. The preview controls and examples are live Preact components. Hash routes select the component gallery, patterns, icons and API reference without server rewrites. The build walks the declaration barrel in api-docs.mjs to create a searchable module index in demo/api.generated.json. The file is generated and excluded from Git and npm.
