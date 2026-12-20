@@ -1,0 +1,52 @@
+name: Verify package
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm install --global pnpm@12.23.0
+      - run: pnpm install --frozen-lockfile
+      - name: Build, type-check, test tree shaking and run browser tests
+        run: pnpm check
+        env:
+          BROWSER_CHANNEL: chrome
+      - name: Check installed package in a clean project
+        run: |
+          pnpm pack --pack-destination "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/ryokr-ui-$(node -p 'require("./package.json").version').tgz"
+          mkdir release
+          cp "$archive" release/
+          mkdir "$RUNNER_TEMP/consumer"
+          cp tests/consumer.tsx bundle-test.mjs "$RUNNER_TEMP/consumer/"
+          cd "$RUNNER_TEMP/consumer"
+          echo '{"private":true,"type":"module"}' > package.json
+          pnpm add --prefer-offline "$archive" preact@11.3.0 vite@8.4.2 typescript@7.0.2
+          pnpm exec tsc --noEmit --strict --jsx react-jsx --module nodenext --target es2022 consumer.tsx
+          node --input-type=module -e "import {Button,DataTable} from '@ryokr/ui'; import {Drawer} from '@ryokr/ui/unstyled'; console.log(Button.name,DataTable.name,Drawer.name)"
+          node bundle-test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-package
+          path: release/*.tgz
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: showcase
+          path: |
+            Orange-UI.html
+            preview-*.png
+      - uses: actions/upload-pages-artifact@v3
+        if: github.workflow == 'CI' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+        with:
+          path: demo/dist

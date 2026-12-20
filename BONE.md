@@ -21,3 +21,4 @@ The home route uses GSAP matchMedia for motion preferences and component-scoped 
 CI type-checks tests/consumer.tsx against an installed archive and separately bundles a virtual Button-only entry. Pages receives only demo/dist from successful main pushes. Release reuses CI and has a separate publishing job.
 Barlow is a showcase-only font. Its Latin 700 WOFF2 is bundled locally. The site distributes the Barlow and Fluent notices from demo/public/.
 Vite uses its built-in Oxc JSX transform with the Preact runtime for both builds. No prerender plugin is required.
+The read-only verify.yml workflow is shared between CI and Release. Pages write permissions exist only on the deployment job in ci.yml.
