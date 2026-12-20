@@ -15,6 +15,12 @@ try {
    await page.goto(new URL('../artifacts/Orange-UI.html', import.meta.url).href)
    await page.getByRole('heading', { name: 'Orange UI' }).waitFor()
    await page.goto(server.resolvedUrls.local[0])
+   for (const width of [320, 390, 750, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 800 })
+      const bar = page.locator('.topbar')
+      assert.equal(await bar.locator('.topbar-tools a').count(), 2)
+      assert.ok(await bar.evaluate((el) => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().right <= innerWidth))
+   }
    const explore = page.getByRole('link', { name: /Explore components/ })
    const colors = (el) => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor]
    for (const theme of ['light', 'dark']) {

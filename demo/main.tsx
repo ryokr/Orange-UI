@@ -105,14 +105,21 @@ function App() {
                   </a>
                ))}
             </nav>
-            <button
-               type="button"
-               className="copy"
-               aria-label={'Theme: ' + mode.value + '. Change appearance'}
-               onClick={() => setMode(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')}
-            >
-               <FluentIcon path={PATHS.darkTheme} width={22} height={22} />
-            </button>
+            <div className="topbar-tools">
+               <a href="https://github.com/ryokr/Orange-UI" target="_blank" rel="noopener noreferrer">
+                  GitHub <FluentIcon path={PATHS.openExternal} width={14} height={14} />
+               </a>
+               <a href="https://www.npmjs.com/package/@ryokr/ui" target="_blank" rel="noopener noreferrer">
+                  npm <FluentIcon path={PATHS.openExternal} width={14} height={14} />
+               </a>
+               <Button
+                  shape="circle-lg"
+                  ariaLabel={'Theme: ' + mode.value + '. Change appearance'}
+                  onClick={() => setMode(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')}
+               >
+                  <FluentIcon path={PATHS.darkTheme} width={20} height={20} />
+               </Button>
+            </div>
          </header>
          <main tabIndex={-1}>
             {routeName === '#icons' ? (

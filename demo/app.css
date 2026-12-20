@@ -70,12 +70,38 @@ main {
 }
 .topbar {
    position: sticky;
-   top: 0;
+   top: 12px;
    z-index: 10;
+   width: min(1120px, calc(100% - 48px));
+   margin: 12px auto 0;
    justify-content: space-between;
-   background: var(--canvas);
-   border-bottom: 1px solid var(--line);
-   padding: 14px max(24px, calc((100% - 1120px) / 2));
+   padding: 8px 10px 8px 20px;
+   background: color-mix(in srgb, var(--panel) 95%, transparent);
+   border: 1px solid var(--line);
+   border-radius: 999px;
+   box-shadow:
+      0 4px 16px #0000000a,
+      0 1px 3px #0000000a;
+}
+.topbar-tools,
+.topbar-tools a {
+   display: flex;
+   align-items: center;
+   gap: 4px;
+}
+.topbar-tools a {
+   font-size: 13px;
+   font-weight: 600;
+   color: var(--text-muted);
+   padding: 10px;
+   border-radius: 24px;
+}
+.topbar-tools a:hover {
+   color: var(--text-main);
+   background: var(--bg-hover);
+}
+.topbar-tools button {
+   margin-left: 4px;
 }
 .brand {
    font-size: 22px;
@@ -118,12 +144,6 @@ main {
 .topbar nav a[aria-current] {
    background: color-mix(in srgb, var(--primary-color) 14%, var(--canvas));
    color: var(--text-main);
-}
-.topbar .copy {
-   height: 38px;
-   width: 38px;
-   border: 1px solid var(--line);
-   border-radius: 50%;
 }
 .page-heading {
    justify-content: space-between;
@@ -227,20 +247,6 @@ main > .ui-stack .ui-surface {
    }
    main {
       padding: 10px 16px 50px;
-   }
-   .topbar {
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 8px 16px;
-   }
-   .topbar nav {
-      order: 3;
-      width: 100%;
-      justify-content: space-between;
-      font-size: 13px;
-   }
-   .topbar nav a {
-      padding: 8px;
    }
    .page-heading {
       padding: 20px 0 6px;
@@ -393,5 +399,84 @@ main .ui-pill-content--fill {
          opacity: 0.6;
          translate: 0 4px;
       }
+   }
+}
+
+@media (max-width: 860px) {
+   .topbar {
+      width: calc(100% - 24px);
+      padding: 7px 10px 7px 14px;
+      gap: 4px;
+   }
+   .topbar nav a {
+      padding: 9px 10px;
+   }
+   .topbar-tools a {
+      padding: 9px 7px;
+   }
+}
+@media (max-width: 750px) {
+   html {
+      scroll-padding-top: 128px;
+   }
+   .topbar {
+      top: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+      border-radius: 24px;
+      padding: 6px 8px;
+   }
+   .brand {
+      font-size: 19px;
+      gap: 6px;
+      margin-left: 6px;
+   }
+   .brand span {
+      width: 21px;
+      height: 21px;
+   }
+   .topbar nav {
+      width: 100%;
+      order: 3;
+      justify-content: space-between;
+      gap: 2px;
+   }
+   .topbar nav a {
+      flex: auto;
+      justify-content: center;
+      padding: 8px 4px;
+      font-size: 13px;
+   }
+   .topbar-tools button {
+      width: 36px;
+      height: 36px;
+   }
+}
+@media (max-width: 400px) {
+   .topbar-tools a svg {
+      display: none;
+   }
+   .topbar-tools a {
+      padding-inline: 5px;
+   }
+   .topbar-tools {
+      gap: 1px;
+   }
+}
+@media (max-width: 340px) {
+   .topbar {
+      width: calc(100% - 12px);
+   }
+   .topbar nav a {
+      font-size: 12px;
+   }
+   .brand {
+      font-size: 17px;
+   }
+}
+@media (max-height: 480px) {
+   .topbar {
+      position: relative;
+      top: 0;
    }
 }
