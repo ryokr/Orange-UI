@@ -10,7 +10,7 @@
    align-items: center;
 }
 .hero {
-   min-height: min(730px, 83vh);
+   min-height: min(730px, 86vh);
    padding: 40px 0 72px;
 }
 .intro,
@@ -39,7 +39,7 @@
    border-radius: 50%;
 }
 .intro h1 {
-   font-size: clamp(68px, 8vw, 116px);
+   font-size: clamp(68px, 10.1vw, 141px);
    line-height: 1.04;
    letter-spacing: -0.082em;
    margin: 20px 0 22px;
@@ -114,7 +114,7 @@
    background: radial-gradient(circle, color-mix(in srgb, var(--palette-tone) 22%, transparent), transparent 68%);
 }
 .orb {
-   width: 79%;
+   width: 83%;
    aspect-ratio: 1;
    position: relative;
 }
@@ -179,7 +179,7 @@
    border-top: 1px solid var(--border-subtle);
 }
 .chapter h2 {
-   font-size: clamp(34px, 4.2vw, 62px);
+   font-size: clamp(34px, 5.4vw, 78px);
    letter-spacing: -0.055em;
    line-height: 1.1;
    margin: 12px 0 32px;
@@ -272,7 +272,7 @@
       padding: 11px 14px;
    }
    .intro h1 {
-      font-size: clamp(58px, 16vw, 94px);
+      font-size: clamp(58px, 18vw, 108px);
    }
    .workbench {
       gap: 16px;
@@ -315,5 +315,159 @@
    }
    .settings-panel .ui-seg {
       font-size: 11px;
+   }
+}
+.hero .intro h1 {
+   font-weight: 700;
+   white-space: nowrap;
+}
+.intro {
+   z-index: 1;
+}
+.studio {
+   isolation: isolate;
+}
+.orbit {
+   position: absolute;
+   inset: 0 0 auto;
+   aspect-ratio: 1;
+   border: 1px dashed var(--border-strong);
+   border-radius: 50%;
+   pointer-events: none;
+   transform: scale(1.04);
+}
+.orbit:after,
+.orbit:before {
+   content: "";
+   position: absolute;
+   left: 49%;
+   top: -4px;
+   width: 7px;
+   height: 7px;
+   border-radius: 50%;
+   background: var(--primary-color);
+}
+.orbit:after {
+   top: 49%;
+   left: calc(100% - 3px);
+}
+.console small {
+   font:
+      12px Consolas,
+      monospace;
+   text-transform: uppercase;
+   color: var(--text-muted);
+}
+.console {
+   z-index: 1;
+}
+.chapter h2 {
+   letter-spacing: -0.045em;
+}
+.portals a {
+   overflow: hidden;
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+}
+.poster {
+   height: 166px;
+   width: 100%;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 9px;
+   transition: transform 0.6s var(--ease);
+   color: var(--text-main);
+}
+.poster-0 {
+   transform: rotate(24deg);
+}
+.poster-0 span {
+   width: 30px;
+   height: 110px;
+   background: var(--bg-hover);
+   border-radius: 30px;
+   position: relative;
+   border: 1px solid var(--border-strong);
+   overflow: hidden;
+}
+.poster-0 span:before {
+   content: "";
+   position: absolute;
+   inset: 32% 0 0;
+   border-radius: 30px;
+   background: var(--theme-gradient);
+   transition: transform 0.55s var(--ease);
+}
+.poster-0 span:nth-child(2n):before {
+   top: 58%;
+}
+.poster-0 span:nth-child(3):before {
+   top: 6%;
+}
+.portals a:is(:hover, :focus-visible) .poster-0 span:before {
+   transform: translateY(-14px);
+}
+.poster-1 {
+   position: relative;
+   transform: rotate(-14deg);
+}
+.poster-1 span {
+   width: 42%;
+   height: 56%;
+   border-radius: 15px;
+   background: var(--theme-gradient);
+   position: absolute;
+   border: 1px solid #ffffff70;
+   box-shadow: 0 10px 24px #24120029;
+   transition: transform 0.55s var(--ease);
+}
+.poster-1 span:first-child {
+   transform: translate(-16%, 28%);
+}
+.poster-1 span:last-child {
+   transform: translate(16%, -28%);
+}
+.portals a:is(:hover, :focus-visible) .poster-1 span:last-child {
+   transform: translate(36%, -40%) rotate(16deg);
+}
+.poster-2 {
+   display: grid;
+   grid-template-columns: repeat(3, 42px);
+   align-content: center;
+   transform: rotate(12deg);
+}
+.poster-2 span {
+   display: grid;
+   place-items: center;
+   background: var(--bg-hover);
+   border-radius: 12px;
+   aspect-ratio: 1;
+}
+.portals a:is(:hover, :focus-visible) .poster-2 {
+   transform: rotate(0deg) scale(1.1);
+}
+@media (max-width: 800px) {
+   .orbit {
+      transform: scale(0.91);
+      top: -5%;
+   }
+   .hero .intro h1 {
+      font-size: min(19vw, 118px);
+   }
+   .studio {
+      margin-top: 18px;
+   }
+   .art {
+      aspect-ratio: 1.12;
+   }
+   .portals a {
+      gap: 5px;
+   }
+}
+@media (prefers-reduced-motion: reduce) {
+   .landing *:before {
+      transition: none !important;
    }
 }

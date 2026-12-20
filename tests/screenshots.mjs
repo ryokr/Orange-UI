@@ -9,6 +9,7 @@ try {
       })
       await page.goto(new URL('../Orange-UI.html', import.meta.url).href)
       await page.getByRole('slider', { name: 'Bloom spread' }).waitFor()
+      await page.evaluate(() => document.fonts.ready)
       await page.screenshot({ path: 'docs/' + (width === 1280 ? 'home' : 'mobile') + '.png' })
       await page.close()
    }

@@ -19,3 +19,4 @@ See [GUIDE.md](GUIDE.md) for extension and [RELEASE.md](RELEASE.md) for distribu
 
 The home route uses GSAP matchMedia for motion preferences and component-scoped cleanup. ScrollTrigger animates the chapter entrances once. The preview controls and examples are live Preact components. Hash routes select the component gallery, patterns, icons and API reference without server rewrites. The build walks the declaration barrel in api-docs.mjs to create a searchable module index in demo/api.generated.json. The file is generated and excluded from Git and npm.
 CI type-checks tests/consumer.tsx against an installed archive and separately bundles a virtual Button-only entry. Pages receives only demo/dist from successful main pushes. Release reuses CI and has a separate publishing job.
+Barlow is a showcase-only font. Its Latin 700 WOFF2 is bundled locally. The site distributes the Barlow and Fluent notices from demo/public/.

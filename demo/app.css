@@ -210,3 +210,47 @@ main:focus {
       font-size: 16px;
    }
 }
+@font-face {
+   font-family: Barlow;
+   font-weight: 700;
+   font-display: swap;
+   src: url("@fontsource/barlow/files/barlow-latin-700-normal.woff2") format("woff2");
+}
+h1,
+h2,
+h3,
+.portals b,
+.topbar .brand,
+.ui-stat b {
+   font-family: Barlow, "Segoe UI", sans-serif;
+   font-weight: 700;
+}
+body {
+   overflow-x: clip;
+}
+.topbar .brand {
+   font-size: 22px;
+   letter-spacing: -0.035em;
+}
+.topbar .brand span {
+   border: 0;
+   background: repeating-conic-gradient(
+      from 20deg,
+      var(--palette-tone) 0deg,
+      var(--primary-color) 12deg,
+      var(--palette-deep) 23deg,
+      var(--palette-tone) 24deg
+   );
+   mask: radial-gradient(circle, transparent 22%, black 24%);
+}
+.topbar .brand:hover span {
+   transform: rotate(80deg);
+}
+.topbar .brand span {
+   transition: transform 0.55s var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+   .topbar .brand span {
+      transition: none;
+   }
+}

@@ -21,3 +21,4 @@ See [BONE.md](BONE.md) for module boundaries.
 
 Edit demo/Landing.tsx and demo/landing.css for the home page. Use transform and opacity in the GSAP media context. Revert animation state on teardown and keep the reduced-motion experience usable. The API route is generated from declarations on each build. Change component types at their source. Use pnpm screenshots after a build to refresh the README images from the standalone site.
 See [RELEASE.md](RELEASE.md) for the fixed 4.0.x version sequence. The version command never creates a commit or tag.
+The hero responds to pointer movement and the spread slider. Test mobile width, reduced motion, dark mode, tab focus and palette changes after visual edits.

@@ -80,6 +80,32 @@ export function Landing() {
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
          const q = gsap.utils.selector(root.current)
+         const art = q('.art')[0] as HTMLElement
+         gsap.to(art, { rotation: 42, ease: 'none', scrollTrigger: { trigger: art, start: 'top top', end: 'bottom top', scrub: 0.6 } })
+         const x = gsap.quickTo(art, 'x', { duration: 0.6, ease: 'power3.out' })
+         const y = gsap.quickTo(art, 'y', { duration: 0.6, ease: 'power3.out' })
+         const studio = q('.studio')[0] as HTMLElement
+         const move = (e: PointerEvent) => {
+            if (e.pointerType !== 'mouse') return
+            const b = studio.getBoundingClientRect()
+            x(((e.clientX - b.left) / b.width - 0.5) * 30)
+            y(((e.clientY - b.top) / b.height - 0.5) * 24)
+         }
+         const reset = () => {
+            x(0)
+            y(0)
+         }
+         studio.addEventListener('pointermove', move)
+         studio.addEventListener('pointerleave', reset)
+         gsap.from(q('.portals > a'), {
+            scrollTrigger: { trigger: q('.portals')[0], start: 'top 94%', once: true },
+            opacity: 0,
+            y: 30,
+            stagger: 0.1,
+            duration: 0.5,
+            clearProps: 'opacity,transform',
+         })
+
          gsap
             .timeline({ defaults: { duration: 0.72, ease: 'power3.out' } })
             .from(q('.intro > *'), { opacity: 0, y: 18, stagger: 0.065 })
@@ -94,6 +120,10 @@ export function Landing() {
                ease: 'power2.out',
                clearProps: 'transform,opacity',
             })
+         return () => {
+            studio.removeEventListener('pointermove', move)
+            studio.removeEventListener('pointerleave', reset)
+         }
       })
       return () => mm.revert()
    }, [])
@@ -111,12 +141,12 @@ export function Example() {
          <section className="hero">
             <div className="intro">
                <p className="eyebrow">
-                  <span /> PREACT 11 · v{version} PREVIEW
+                  <span /> PREACT 11 / v{version} PREVIEW
                </p>
                <h1>
                   Orange<span> UI</span>
                </h1>
-               <p className="lead">Tactile controls for Preact. Build with fluid sliders, layered surfaces and animated Fluent icons.</p>
+               <p className="lead">A Preact toolkit for interfaces you can feel. Try the sliders, switch palettes and copy the code.</p>
                <div className="actions">
                   <a href="#components">
                      Explore components <span>↗</span>
@@ -132,10 +162,13 @@ export function Example() {
                </div>
             </div>
             <div className="studio">
+               <div className="orbit" aria-hidden="true" />
                <Sculpture amount={amount} spin={spin} />
                <div className="console">
                   <div className="row">
-                     <b>Bloom</b>
+                     <b>
+                        Bloom <small> / {palette.value}</small>
+                     </b>
                      <div className="row">
                         {COLOR_THEMES.map((p) => (
                            <button
@@ -176,8 +209,8 @@ export function Example() {
                </div>
             </div>
          </section>
-         <section className="chapter">
-            <p className="eyebrow">01 / PLAYGROUND</p>
+         <section className="chapter" id="lab">
+            <p className="eyebrow">01 / LIVE PLAYGROUND</p>
             <h2>Make it yours.</h2>
             <div className="workbench">
                <div className="settings-panel">
@@ -221,7 +254,31 @@ export function Example() {
                   ['icons', 'Fluent icons', 'Search glyphs and copy their JSX.'],
                ].map(([route, label, desc], i) => (
                   <a key={route} href={'#' + route}>
-                     <FluentIcon path={[PATHS.settings, PATHS.folderOpen, PATHS.sparkle][i]} width={32} height={32} />
+                     <div className={'poster poster-' + i} aria-hidden="true">
+                        {Array.from({ length: i === 2 ? 9 : 5 }, (_, k) => (
+                           <span key={k}>
+                              {i === 2 && (
+                                 <FluentIcon
+                                    path={
+                                       [
+                                          PATHS.play,
+                                          PATHS.sparkle,
+                                          PATHS.folderOpen,
+                                          PATHS.settings,
+                                          PATHS.color,
+                                          PATHS.copy,
+                                          PATHS.undo,
+                                          PATHS.shuffle,
+                                          PATHS.download,
+                                       ][k]
+                                    }
+                                    width={26}
+                                    height={26}
+                                 />
+                              )}
+                           </span>
+                        ))}
+                     </div>
                      <b>{label} ↗</b>
                      {desc}
                   </a>
@@ -231,7 +288,7 @@ export function Example() {
          <footer className="row">
             <a href="https://github.com/ryokr/Orange-UI">GitHub ↗</a>
             <a href="https://www.npmjs.com/package/@ryokr/ui">npm ↗</a>
-            <a href="#api">API reference →</a>
+            <a href="#home">Back to top ↑</a>
          </footer>
       </div>
    )
