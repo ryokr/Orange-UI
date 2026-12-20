@@ -19,7 +19,7 @@ See [BONE.md](BONE.md) for module boundaries.
 
 ## Showcase changes
 
-Edit demo/Landing.tsx and demo/landing.css for the home page. Use transform and opacity in the GSAP media context. Revert animation state on teardown and keep the reduced-motion experience usable. The API route is generated from declarations on each build. Change component types at their source. Use pnpm screenshots after a build to refresh the README images from the standalone site.
+Edit demo/Landing.tsx and demo/landing.css for the hero and playground. The motion, color and icon chapters live in demo/Exhibits.tsx and demo/exhibits.css. Use transform and opacity in the GSAP media context. Revert animation state on teardown and keep the reduced-motion experience usable. The API route is generated from declarations on each build. Change component types at their source. Use pnpm screenshots after a build to refresh the README images from the standalone site.
 See [RELEASE.md](RELEASE.md) for the fixed 4.0.x version sequence. The version command never creates a commit or tag.
 The spread slider controls the artwork. Rotation is opt-in and pauses when the artwork leaves the viewport. Keep pointer movement free of layout reads and animation writes. Test mobile width, reduced motion, dark mode, tab focus and palette changes after visual edits.
 The browser suite runs axe-core across all five showcase routes at mobile and desktop sizes. It also checks real keyboard, pointer, focus and reduced-motion behavior. Pair these checks with manual accessibility review.

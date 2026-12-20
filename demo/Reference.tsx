@@ -2,7 +2,7 @@ import { PageHeader } from './PageHeader'
 import { useState } from 'preact/hooks'
 import { Input } from '@ryokr/ui'
 import api from './api.generated.json'
-import { Copy } from './Landing'
+import { Copy } from './Copy'
 
 export function Reference() {
    const [query, search] = useState('')

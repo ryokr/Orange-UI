@@ -1,3 +1,5 @@
+import { Copy } from './Copy'
+import { MotionStudy, PaletteStudy, IconStudy } from './Exhibits'
 import { version } from '@ryokr/ui/package.json'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Button, FluentIcon, PATHS, PillSlider, SegmentedPillChooser, FluentToggle, type ButtonVariant } from '@ryokr/ui'
@@ -8,33 +10,6 @@ import './landing.css'
 gsap.registerPlugin(ScrollTrigger)
 
 const install = 'pnpm add @ryokr/ui'
-export function Copy({ text, label = 'Copy code' }: { text: string; label?: string }) {
-   const [done, set] = useState(false)
-   useEffect(() => {
-      if (!done) return
-      const timer = setTimeout(() => set(false), 1800)
-      return () => clearTimeout(timer)
-   }, [done])
-   return (
-      <button
-         type="button"
-         className="copy"
-         aria-label={label}
-         onClick={async () => {
-            try {
-               await navigator.clipboard.writeText(text)
-               set(true)
-               showToast('Copied to clipboard')
-            } catch {
-               window.prompt('Copy this text', text)
-            }
-         }}
-      >
-         {done ? '✓' : <FluentIcon path={PATHS.copy} width={18} height={18} />}
-      </button>
-   )
-}
-
 const blades = Array.from({ length: 24 }, (_, i) => i)
 function Sculpture({ amount, spin }: { amount: number; spin: boolean }) {
    const rotor = useRef<HTMLDivElement>(null)
@@ -76,6 +51,29 @@ export function Landing() {
             .timeline({ defaults: { duration: 0.38, ease: 'power2.out', clearProps: 'opacity,transform' } })
             .from(q('.intro h1, .intro .lead'), { opacity: 0, y: 10, stagger: 0.045 })
             .from(q('.art'), { rotation: -12, scale: 0.96 }, '<')
+         for (const section of q('.chapter')) {
+            const heading = section.querySelector('h2')
+            gsap.from(heading, {
+               scrollTrigger: { trigger: section, start: 'top 93%', once: true },
+               duration: 0.52,
+               y: 22,
+               opacity: 0.2,
+               ease: 'power3.out',
+               clearProps: 'opacity,transform',
+            })
+         }
+         for (const selector of ['.fold', '.pick-grid button']) {
+            const elements = q(selector)
+            gsap.from(elements, {
+               scrollTrigger: { trigger: elements[0], start: 'top 98%', once: true },
+               duration: 0.52,
+               scale: 0.88,
+               y: 16,
+               stagger: 0.035,
+               ease: 'power3.out',
+               clearProps: 'transform',
+            })
+         }
          gsap.from(q('.portals > a'), {
             scrollTrigger: { trigger: q('.portals')[0], start: 'top 98%', once: true },
             y: 12,
@@ -122,8 +120,10 @@ export function Example() {
             </div>
             <Studio />
          </section>
+         <MotionStudy />
+         <PaletteStudy />
          <section className="chapter" id="lab">
-            <p className="eyebrow">01 / LIVE PLAYGROUND</p>
+            <p className="eyebrow">03 / LIVE PLAYGROUND</p>
             <h2>Make it yours.</h2>
             <div className="workbench">
                <div className="settings-panel">
@@ -158,8 +158,9 @@ export function Example() {
                </div>
             </div>
          </section>
+         <IconStudy />
          <section className="chapter">
-            <p className="eyebrow">02 / LIBRARY</p>
+            <p className="eyebrow">05 / LIBRARY</p>
             <h2>Explore the collection.</h2>
             <div className="portals">
                {[
