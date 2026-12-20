@@ -27,12 +27,14 @@ function Sculpture({ amount, spin }: { amount: number; spin: boolean }) {
    }, [spin])
    return (
       <div className="art" aria-hidden="true">
-         <div ref={rotor} className="orb">
-            {blades.map((i) => (
-               <div key={i} style={{ transform: 'rotate(' + i * 15 + 'deg) translateY(-' + amount * 0.23 + '%)' }}>
-                  <i />
-               </div>
-            ))}
+         <div className="bloom">
+            <div ref={rotor} className="orb">
+               {blades.map((i) => (
+                  <div key={i} style={{ transform: 'rotate(' + i * 15 + 'deg) translateY(-' + amount * 0.23 + '%)' }}>
+                     <i />
+                  </div>
+               ))}
+            </div>
          </div>
       </div>
    )
@@ -47,40 +49,67 @@ export function Landing() {
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
          const q = gsap.utils.selector(root.current)
-         gsap
+         const entrance = gsap
             .timeline({ defaults: { duration: 0.38, ease: 'power2.out', clearProps: 'opacity,transform' } })
             .from(q('.intro h1, .intro .lead'), { opacity: 0, y: 10, stagger: 0.045 })
             .from(q('.art'), { rotation: -12, scale: 0.96 }, '<')
+         gsap.to(q('.bloom'), {
+            rotation: 24,
+            scale: 0.84,
+            ease: 'none',
+            scrollTrigger: { trigger: q('.art')[0], start: 'top 16%', end: 'bottom top', scrub: true },
+         })
          for (const section of q('.chapter')) {
             const heading = section.querySelector('h2')
-            gsap.from(heading, {
-               scrollTrigger: { trigger: section, start: 'top 93%', once: true },
-               duration: 0.52,
-               y: 22,
-               opacity: 0.2,
-               ease: 'power3.out',
-               clearProps: 'opacity,transform',
+            const title = gsap.timeline({
+               scrollTrigger: { trigger: heading, start: 'clamp(top 96%)', end: 'clamp(top 68%)', scrub: true },
+               defaults: { ease: 'power2.out' },
             })
+            title.from(heading, { y: 36, opacity: 0.35, rotation: 1.5, transformOrigin: 'left bottom' })
          }
-         for (const selector of ['.fold', '.pick-grid button']) {
+         for (const selector of ['.fold', '.pick-grid button', '.portals > a', '.workbench > *']) {
             const elements = q(selector)
             gsap.from(elements, {
-               scrollTrigger: { trigger: elements[0], start: 'top 98%', once: true },
-               duration: 0.52,
-               scale: 0.88,
-               y: 16,
-               stagger: 0.035,
+               scrollTrigger: {
+                  trigger: elements[0],
+                  start: 'top 96%',
+                  end: 'bottom 4%',
+                  toggleActions: 'restart complete restart complete',
+               },
+               duration: 0.55,
+               scale: 0.94,
+               y: 24,
+               stagger: { amount: 0.18, from: 'start' },
                ease: 'power3.out',
                clearProps: 'transform',
             })
          }
-         gsap.from(q('.portals > a'), {
-            scrollTrigger: { trigger: q('.portals')[0], start: 'top 98%', once: true },
-            y: 12,
-            stagger: 0.045,
-            duration: 0.32,
-            clearProps: 'transform',
-         })
+         const atEnd = () => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+         const wrap = () => {
+            if (!atEnd() || document.querySelector('dialog[open]')) return
+            window.scrollTo({ top: 0, behavior: 'instant' })
+            ScrollTrigger.update()
+            entrance.restart()
+         }
+         const wheel = (event: WheelEvent) => {
+            if (!event.ctrlKey && event.deltaY > 0 && Math.abs(event.deltaX) < event.deltaY) wrap()
+         }
+         let startY = 0
+         const begin = (event: TouchEvent) => {
+            startY = event.touches.length === 1 && atEnd() ? event.touches[0].clientY : 0
+         }
+         const finish = (event: TouchEvent) => {
+            if (startY && startY - event.changedTouches[0].clientY > 48) wrap()
+            startY = 0
+         }
+         window.addEventListener('wheel', wheel, { passive: true })
+         window.addEventListener('touchstart', begin, { passive: true })
+         window.addEventListener('touchend', finish, { passive: true })
+         return () => {
+            window.removeEventListener('wheel', wheel)
+            window.removeEventListener('touchstart', begin)
+            window.removeEventListener('touchend', finish)
+         }
       })
       return () => mm.revert()
    }, [])

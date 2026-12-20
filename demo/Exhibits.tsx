@@ -59,7 +59,11 @@ function MotionStudy() {
             return
          }
          gsap
-            .timeline({ scrollTrigger: first ? { trigger: node, start: 'top 92%', once: true } : undefined })
+            .timeline({
+               scrollTrigger: first
+                  ? { trigger: node, start: 'top 92%', end: 'bottom 8%', toggleActions: 'restart complete restart complete' }
+                  : undefined,
+            })
             .fromTo(
                bars,
                { scaleY: 0.08, yPercent: 0, rotation: 0 },

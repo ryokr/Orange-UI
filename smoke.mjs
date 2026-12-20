@@ -41,7 +41,16 @@ try {
    await page.getByRole('button', { name: 'Replay motion' }).click()
    await page.getByRole('radio', { name: 'Wave' }).press('ArrowRight')
    await page.waitForFunction(() => document.querySelector('input[aria-label=Pulse]')?.checked)
+   for (let pass = 0; pass < 2; pass++) {
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+      await page.mouse.wheel(0, 120)
+      await page.waitForFunction(() => window.scrollY < 200)
+   }
    await page.emulateMedia({ reducedMotion: 'reduce' })
+   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+   await page.mouse.wheel(0, 120)
+   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+   assert.ok(await page.evaluate(() => window.scrollY > 200))
    await page.getByRole('button', { name: 'Replay motion' }).waitFor({ state: 'hidden' })
    await page.getByRole('radio', { name: 'Pulse' }).press('ArrowRight')
    await page.waitForFunction(() => document.querySelector('.score i:nth-child(17)')?.style.transform.includes('rotate(21deg)'))

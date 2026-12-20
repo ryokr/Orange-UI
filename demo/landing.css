@@ -515,3 +515,9 @@
       padding-inline: 10px;
    }
 }
+
+.bloom {
+   width: 100%;
+   display: grid;
+   place-items: center;
+}
