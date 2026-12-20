@@ -521,3 +521,13 @@
    display: grid;
    place-items: center;
 }
+
+main.looping {
+   overflow: clip;
+   overflow-anchor: none;
+}
+main.looping::after {
+   content: "";
+   display: block;
+   height: calc(110vh + 64px);
+}

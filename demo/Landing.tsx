@@ -1,3 +1,4 @@
+import { continuousScroll } from './continuousScroll'
 import { Copy } from './Copy'
 import { MotionStudy, PaletteStudy, IconStudy } from './Exhibits'
 import { version } from '@ryokr/ui/package.json'
@@ -49,18 +50,29 @@ export function Landing() {
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
          const q = gsap.utils.selector(root.current)
-         const entrance = gsap
+         gsap
             .timeline({ defaults: { duration: 0.38, ease: 'power2.out', clearProps: 'opacity,transform' } })
             .from(q('.intro h1, .intro .lead'), { opacity: 0, y: 10, stagger: 0.045 })
             .from(q('.art'), { rotation: -12, scale: 0.96 }, '<')
+         const resetOutsideView = (trigger: ScrollTrigger) => {
+            if (trigger.progress === 1) trigger.animation?.progress(0)
+         }
          gsap.to(q('.bloom'), {
             rotation: 24,
             scale: 0.84,
             ease: 'none',
-            scrollTrigger: { trigger: q('.art')[0], start: 'top 16%', end: 'bottom top', scrub: true },
+            scrollTrigger: {
+               trigger: q('.art')[0],
+               start: 'clamp(top 16%)',
+               end: 'bottom top',
+               scrub: true,
+               onLeave: resetOutsideView,
+               onRefresh: resetOutsideView,
+            },
          })
          for (const section of q('.chapter')) {
             const heading = section.querySelector('h2')
+            if (section.classList.contains('rhythm')) continue
             const title = gsap.timeline({
                scrollTrigger: { trigger: heading, start: 'clamp(top 96%)', end: 'clamp(top 68%)', scrub: true },
                defaults: { ease: 'power2.out' },
@@ -84,32 +96,7 @@ export function Landing() {
                clearProps: 'transform',
             })
          }
-         const atEnd = () => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
-         const wrap = () => {
-            if (!atEnd() || document.querySelector('dialog[open]')) return
-            window.scrollTo({ top: 0, behavior: 'instant' })
-            ScrollTrigger.update()
-            entrance.restart()
-         }
-         const wheel = (event: WheelEvent) => {
-            if (!event.ctrlKey && event.deltaY > 0 && Math.abs(event.deltaX) < event.deltaY) wrap()
-         }
-         let startY = 0
-         const begin = (event: TouchEvent) => {
-            startY = event.touches.length === 1 && atEnd() ? event.touches[0].clientY : 0
-         }
-         const finish = (event: TouchEvent) => {
-            if (startY && startY - event.changedTouches[0].clientY > 48) wrap()
-            startY = 0
-         }
-         window.addEventListener('wheel', wheel, { passive: true })
-         window.addEventListener('touchstart', begin, { passive: true })
-         window.addEventListener('touchend', finish, { passive: true })
-         return () => {
-            window.removeEventListener('wheel', wheel)
-            window.removeEventListener('touchstart', begin)
-            window.removeEventListener('touchend', finish)
-         }
+         return continuousScroll(root.current!)
       })
       return () => mm.revert()
    }, [])
@@ -124,32 +111,34 @@ export function Example() {
 }`
    return (
       <div className="landing" ref={root}>
-         <section className="hero">
-            <div className="intro">
-               <p className="eyebrow">
-                  <span /> PREACT 11 / v{version}
-               </p>
-               <h1>
-                  Orange<span> UI</span>
-               </h1>
-               <p className="lead">A Preact toolkit for interfaces you can feel. Try the sliders, switch palettes and copy the code.</p>
-               <div className="actions">
-                  <a className="explore" href="#components">
-                     Explore components <span>↗</span>
-                  </a>
-                  <a href="#api">API reference →</a>
+         <div className="opening">
+            <section className="hero">
+               <div className="intro">
+                  <p className="eyebrow">
+                     <span /> PREACT 11 / v{version}
+                  </p>
+                  <h1>
+                     Orange<span> UI</span>
+                  </h1>
+                  <p className="lead">A Preact toolkit for interfaces you can feel. Try the sliders, switch palettes and copy the code.</p>
+                  <div className="actions">
+                     <a className="explore" href="#components">
+                        Explore components <span>↗</span>
+                     </a>
+                     <a href="#api">API reference →</a>
+                  </div>
+                  <div className="command">
+                     <code>
+                        <span>$ </span>
+                        {install}
+                     </code>
+                     <Copy text={install} label="Copy install command" />
+                  </div>
                </div>
-               <div className="command">
-                  <code>
-                     <span>$ </span>
-                     {install}
-                  </code>
-                  <Copy text={install} label="Copy install command" />
-               </div>
-            </div>
-            <Studio />
-         </section>
-         <MotionStudy />
+               <Studio />
+            </section>
+            <MotionStudy />
+         </div>
          <PaletteStudy />
          <section className="chapter" id="lab">
             <p className="eyebrow">03 / LIVE PLAYGROUND</p>
