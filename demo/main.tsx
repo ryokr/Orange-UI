@@ -74,7 +74,9 @@ function App() {
          setMessage('')
          setRoute(location.hash)
          window.scrollTo(0, 0)
-         requestAnimationFrame(() => document.querySelector('main')?.focus({ preventScroll: true }))
+         requestAnimationFrame(() => {
+            if (!document.activeElement?.matches('input,select,textarea')) document.querySelector('main')?.focus({ preventScroll: true })
+         })
       }
       window.addEventListener('notice', notify)
       window.addEventListener('hashchange', route)

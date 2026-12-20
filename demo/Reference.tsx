@@ -1,5 +1,5 @@
 import * as examples from './examples'
-import { useEffect, useRef, useState } from 'preact/hooks'
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { Button, FluentIcon, PATHS } from '@ryokr/ui'
 import { version } from '@ryokr/ui/package.json'
 import api from './api.generated.json'
@@ -155,7 +155,7 @@ function Article({ entry }: { entry: Entry }) {
 }
 export function Reference({ selected }: { selected: string }) {
    const [query, search] = useState('')
-   useEffect(() => {
+   useLayoutEffect(() => {
       search('')
    }, [selected])
    const input = useRef<HTMLInputElement>(null)
