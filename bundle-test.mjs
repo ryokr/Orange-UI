@@ -1,18 +1,27 @@
 import { build } from 'vite'
 import assert from 'node:assert/strict'
 
-const {output} = await build({
-   configFile:false,
-   logLevel:'error',
-   plugins:[{
-      name:'consumer',
-      resolveId(id){if(id==='consumer') return process.cwd()+'/consumer.js'},
-      load(id){if(id.endsWith('/consumer.js')) return "import { Button } from '@ryokr/ui'; console.log(Button)"}
-   }],
-   build:{write:false, rolldownOptions:{input:'consumer'}}
+const { output } = await build({
+   configFile: false,
+   logLevel: 'error',
+   plugins: [
+      {
+         name: 'consumer',
+         resolveId(id) {
+            if (id === 'orange-probe') return process.cwd() + '/orange-probe.js'
+         },
+         load(id) {
+            if (id.endsWith('/orange-probe.js')) return "import { Button } from '@ryokr/ui'; console.log(Button)"
+         },
+      },
+   ],
+   build: { write: false, rolldownOptions: { input: 'orange-probe' } },
 })
-const css=output.filter(x=>x.fileName.endsWith('.css')).map(x=>x.source).join('')
-console.log('Button CSS',css.length,'JS',output[0].code.length)
+const css = output
+   .filter((x) => x.fileName.endsWith('.css'))
+   .map((x) => x.source)
+   .join('')
+console.log('Button CSS', css.length, 'JS', output[0].code.length)
 assert.ok(css.includes('.ui-btn'))
 assert.ok(!css.includes('.ui-dialog'))
 assert.ok(!css.includes('.ui-pill'))

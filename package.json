@@ -31,16 +31,18 @@
     "prepack": "pnpm build",
     "smoke": "pnpm test && node smoke.mjs",
     "lint": "biome lint src demo tests bundle-test.mjs styles.mjs smoke.mjs standalone.mjs --diagnostic-level=error api-docs.mjs",
-    "format": "biome format --write src demo tests bundle-test.mjs styles.mjs smoke.mjs standalone.mjs",
+    "format": "biome format --write src demo tests bundle-test.mjs styles.mjs smoke.mjs standalone.mjs api-docs.mjs",
     "typecheck": "pnpm build && tsc -p demo",
     "unit": "node --test tests/ui.test.mjs",
-    "check": "pnpm lint && pnpm smoke && pnpm unit && npm pack --dry-run --ignore-scripts"
+    "check": "node tests/version.mjs && pnpm lint && pnpm smoke && pnpm unit && node tests/pack.mjs",
+    "version:next": "node tests/version.mjs bump"
   },
   "peerDependencies": {
     "preact": "^11.3.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@fontsource/barlow": "5.3.1",
     "@preact/preset-vite": "2.10.6",
     "gsap": "3.15.1",
     "playwright-core": "1.57.0",

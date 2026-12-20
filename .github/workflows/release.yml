@@ -1,7 +1,7 @@
 name: Release
 on:
   push:
-    tags: ['v*']
+    tags: ['v4.0.*']
   workflow_dispatch:
     inputs:
       publish:
@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           version=$(node -p 'require("./package.json").version')
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          node tests/version.mjs
           archive="./release/ryokr-ui-$version.tgz"
           tar -xOf "$archive" package/package.json | jq -e --arg v "$version" '.name=="@ryokr/ui" and .version==$v'
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main
@@ -52,9 +52,10 @@ jobs:
           fi
           npm publish "$archive" --access public --ignore-scripts --dry-run
           if [[ "$PUBLISH" == true ]]; then
-            npm publish "$archive" --access public --ignore-scripts
+            npm view @ryokr/ui versions --json --prefer-online | node tests/version.mjs release
+            npm publish "$archive" --access public --ignore-scripts --provenance
             expected=$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)
-            for attempt in {1..20}; do
+            for attempt in {1..60}; do
               actual=$(npm view "@ryokr/ui@$version" dist.integrity --prefer-online --fetch-retries=0 2>/dev/null || true)
               if [[ "$actual" == "sha512-$expected" ]]; then
                 echo "Verified @ryokr/ui@$version on npm"
