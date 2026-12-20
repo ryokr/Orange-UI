@@ -1,0 +1,7 @@
+contact_links:
+  - name: Usage and integration questions
+    url: https://github.com/ryokr/Orange-UI/discussions
+    about: Ask for help with the library.
+  - name: Private vulnerability report
+    url: https://github.com/ryokr/Orange-UI/security/advisories/new
+    about: Share security concerns privately.

@@ -1,78 +1,110 @@
 # Orange UI
 
-A Preact 11 component library with Orange palettes and Fluent System Icons. No Tauri runtime or asset server required.
+[![npm version](https://img.shields.io/npm/v/%40ryokr%2Fui)](https://www.npmjs.com/package/@ryokr/ui)
+[![CI](https://github.com/ryokr/Orange-UI/actions/workflows/ci.yml/badge.svg)](https://github.com/ryokr/Orange-UI/actions/workflows/ci.yml)
+[![Source license](https://img.shields.io/badge/source-MIT-green)](https://github.com/ryokr/Orange-UI/blob/main/LICENSE)
+
+Themeable controls for Preact with TypeScript declarations, animated Fluent icons and automatic CSS imports. Try a keyboard-operated slider, edit a button or sort a table in the [live playground](https://ryokr.github.io/Orange-UI/).
+
+[![Orange UI in light mode with the adjustable Bloom sculpture](https://raw.githubusercontent.com/ryokr/Orange-UI/main/docs/home.png)](https://ryokr.github.io/Orange-UI/)
+
+[Component gallery](https://ryokr.github.io/Orange-UI/#components) · [Workspace examples](https://ryokr.github.io/Orange-UI/#patterns) · [Icons](https://ryokr.github.io/Orange-UI/#icons) · [TypeScript API](https://ryokr.github.io/Orange-UI/#api) · [Mobile preview](https://raw.githubusercontent.com/ryokr/Orange-UI/main/docs/mobile.png)
 
 ## Install
 
-    pnpm add @ryokr/ui preact@^11.3.0
+```sh
+pnpm add @ryokr/ui preact@^11.3.0
+```
 
-## Install from a local release
-
-    pnpm add preact@^11.3.0 ./ryokr-ui-VERSION.tgz
-
-Configure JSX with jsxImportSource set to preact. Browser bundlers load the CSS for imported component groups automatically. Mount the optional gradient definitions once per page for gradient accents. Mount Tooltip if you use rich tooltips.
+Use Preact 11.3 or newer within 11.x and a CSS-aware ESM bundler such as Vite. In TypeScript use `"jsx": "react-jsx"` and `"jsxImportSource": "preact"`. The playground follows main. Check the npm badge for the published version and the [changelog](https://github.com/ryokr/Orange-UI/blob/main/CHANGELOG.md) for unreleased changes.
 
 ```tsx
-import { Button, FluentIcon, PATHS, IconGradientDefs, Tooltip } from '@ryokr/ui'
+import { useState } from 'preact/hooks'
+import { Button, Card, PillSlider } from '@ryokr/ui'
 
-export function App() {
-  return <>
-    <IconGradientDefs />
-    <Button variant="primary" onClick={() => alert('Saved')}>
-      <FluentIcon path={PATHS.add} /> Add
-    </Button>
-    <Tooltip />
-  </>
+export function Volume() {
+  const [level, setLevel] = useState(40)
+  return (
+    <Card title="Playback">
+      <PillSlider ariaLabel="Volume" value={level} min={0} max={100}
+        leftContent="Volume" rightContent={level + '%'}
+        onInput={setLevel} onChange={setLevel} />
+      <Button onClick={() => setLevel(40)}>Reset volume</Button>
+    </Card>
+  )
 }
 ```
 
-Set data-theme on the html element to light or dark and data-color-theme to orange, aurora, pastel or cherry. The stylesheet supplies global custom properties and component classes. Supply your own page background, font and text color. For example use var(--text-main) on a dark surface. Toast takes a message prop. The host controls dismissal.
+The host supplies its page background, text color and font. Browser imports load the shared design tokens and CSS for the component groups used. No application provider or animation dependency is required.
 
-## Styles and server rendering
+## Configure the theme
 
-Use the root import with a bundler that supports CSS imports and package exports. The browser build uses static CSS imports without runtime injection. Shared tokens are global. Some controls share styles. The exact output depends on the bundler and its production tree shaking.
+Set `data-theme="light"` or `"dark"` and `data-color-theme="orange"`, `"aurora"`, `"pastel"` or `"cherry"` on the document root. Without attributes the tokens default to dark and orange. For system preference, resolve the mode in your app. Apply overrides after the library styles.
 
-Node resolves the same API without CSS for server rendering. Include a browser entry for hydration and styles. To manage styles explicitly, use @ryokr/ui/unstyled for components and import @ryokr/ui/styles.css once for the full stylesheet. The latter also includes optional acrylic surface classes. The previous explicit stylesheet import is no longer needed for normal browser usage.
+```css
+:root[data-theme="light"] {
+  --radius-md: 14px;
+  --radius-sm: 8px;
+}
+body {
+  background: #15151a;
+  color: var(--text-main);
+  font: 14px/1.5 system-ui, sans-serif;
+}
+:root[data-theme="light"] body { background: #faf8f5; }
+```
 
-## Development
+See [tokens.css](https://github.com/ryokr/Orange-UI/blob/main/src/styles/tokens.css) for palette stops, surfaces and focus colors. Tokens are global. Check contrast in both modes when overriding them.
 
-- pnpm install
-- pnpm dev builds the package and runs the showcase. Rebuild after library changes.
-- pnpm test builds and type-checks the package and demo, then creates Orange-UI.html for offline use.
-- pnpm smoke runs the builds and browser checks with installed Edge. Set BROWSER_CHANNEL to chrome to use installed Chrome.
-- pnpm pack creates the installable tarball. Only the library, declarations, CSS, documentation and icon license ship.
+## Choose an entry point
 
-The demo imports the package through its public exports. See demo/UiShowcase.tsx for examples and src/components/ui/index.ts for exports. The icons page copies JSX. The path data in paths.ts was extracted from the YTMS Fluent sprite. See fluent-LICENSE.txt for Microsoft's license.
+| Import | Behavior |
+| --- | --- |
+| `@ryokr/ui` | Typed browser modules with CSS. Node resolves the CSS-free ESM bundle for SSR. |
+| `@ryokr/ui/unstyled` | Same components without automatic CSS. Existing classes remain. |
+| `@ryokr/ui/styles.css` | Full stylesheet, including optional acrylic surfaces. Load once with the unstyled entry. |
 
-Release instructions are in RELEASE.md in the source repository.
-
+For SSR, render with Preact on the server and hydrate with matching props in the browser. Include client styles in the page. CommonJS callers can use dynamic `import()`. There is no separate CommonJS or React build. Native dialog, popover and modern CSS features require current browsers.
 
 ## Component guide
 
-Open Patterns in the showcase for a file manager and preferences example. See demo/Patterns.tsx for runnable usage.
+The [searchable reference](https://ryokr.github.io/Orange-UI/#api) lists prop types, callbacks, exported aliases and hooks from the build. Search by export, then read the corresponding declaration.
 
-| Area | Components added in 0.3 |
+| Task | Starting points |
 | --- | --- |
-| Layout and display | Stack, Card, Divider, Badge, Chip, Stat, Accordion |
-| Inputs | Input, PasswordInput, Select, MultiSelect, Checkbox, Autocomplete, Rating |
-| Navigation and data | Breadcrumbs, Steps, Tabs, Pagination, DataTable |
-| Feedback | Alert, Progress, Spinner, Skeleton |
-| Overlays | Drawer, Popover |
+| Arrange content | Stack, Card, Divider, ResponsiveGrid, Stat, Avatar |
+| Collect input | Input, TextField, NumberField, DateField, Select, MultiSelect, TagEditor, Rating |
+| Navigate | Tabs, Steps, Breadcrumbs, Pagination, DropdownMenu |
+| Present data | DataTable, DetailList, Badge, SearchField, EmptyState |
+| Give feedback | Alert, InlineNotice, Toast, Progress, Spinner, Skeleton |
+| Open surfaces | Dialog, Drawer, Popover, Disclosure, Accordion, Tooltip |
+| Adjust media | PillSlider, TimelinePill, PlaybackControls, SegmentedPillChooser |
 
-Input supports native types including file, time, color, email and date. Autocomplete uses a native datalist. Tabs can manage selection internally or accept value and onChange. Steps uses a zero-based current index. Pagination starts at 1. DataTable sorts locally with each column's compare function and optionally paginates via pageSize. Provide stable row keys.
-
-Mount Drawer when open and unmount it on dismissal. Popover uses the browser's native popover API, so use a modern browser. The showcase uses local sample data and does not save profile changes.
+Use stable row keys. A column with a comparator can be sorted. Pagination is one-based. Steps uses a zero-based current index.
 
 ```tsx
-import { Card, DataTable } from '@ryokr/ui'
+import { DataTable } from '@ryokr/ui'
 
-const rows = [{ id: 1, name: 'Aurora' }, { id: 2, name: 'Cherry' }]
-export function Library() {
-   return <Card>
-      <DataTable caption="Files" rows={rows} rowKey={row => row.id} pageSize={10}
-         columns={[{ id: 'name', label: 'Name', cell: row => row.name,
-            compare: (a, b) => a.name.localeCompare(b.name) }]} />
-   </Card>
+const files = [{ name: 'Aurora' }, { name: 'Cherry' }]
+export function Files() {
+  return <DataTable caption="Files" rows={files} rowKey={file => file.name}
+    pageSize={10} columns={[{
+      id: 'name', label: 'Name', cell: file => file.name,
+      compare: (a, b) => a.name.localeCompare(b.name)
+    }]} />
 }
 ```
 
+## Accessibility and interaction
+
+- Give icon-only buttons an `ariaLabel`. Icons are decorative. Use `FluentIcon` with `PATHS` or a named icon. Mount `IconGradientDefs` once for gradient accents.
+- Label inputs and sliders. Supply a visible error to Input when invalid. Use arrow keys for sliders and tabs. In a tab list, Home and End jump to the first and last enabled tabs. Tab moves into the panel.
+- Mount Dialog or Drawer on demand. Unmount it in `onDismiss` and keep its trigger in the page for focus restoration. Escape dismisses a modal.
+- Toast accepts a message. The host controls dismissal. The optional Tooltip host observes titles and pointer or focus events globally. Mount it once and keep essential help visible.
+- Honor reduced motion and test custom themes with keyboard navigation and assistive technology. The [examples](https://github.com/ryokr/Orange-UI/tree/main/demo) show controlled state and persisted theme selection.
+
+## Project
+
+[Contributing](https://github.com/ryokr/Orange-UI/blob/main/CONTRIBUTING.md) · [Architecture](https://github.com/ryokr/Orange-UI/blob/main/BONE.md) · [Development](https://github.com/ryokr/Orange-UI/blob/main/GUIDE.md) · [Support](https://github.com/ryokr/Orange-UI/blob/main/SUPPORT.md) · [Security](https://github.com/ryokr/Orange-UI/security/policy)
+
+Source is available under the [MIT license](https://github.com/ryokr/Orange-UI/blob/main/LICENSE). Microsoft Fluent System Icons retain their [separate license](https://github.com/ryokr/Orange-UI/blob/main/fluent-LICENSE.txt). The showcase uses [Barlow](https://github.com/ryokr/Orange-UI/blob/main/demo/public/Barlow-LICENSE.txt) and GSAP. Neither ships in the UI runtime.

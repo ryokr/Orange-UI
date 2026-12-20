@@ -1,0 +1,15 @@
+name: Feature request
+description: Propose a new capability or API improvement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to build?
+      description: Describe the user need and the current limitation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested API or interaction
+      description: Include sample JSX, keyboard behavior or alternatives where useful.

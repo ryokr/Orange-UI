@@ -1,0 +1,26 @@
+name: Bug report
+description: Report an issue with a component, package or showcase
+body:
+  - type: markdown
+    attributes:
+      value: Report security issues privately via the Security tab.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction and steps
+      description: Include code or a small repository. Remove secrets and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Orange UI, Preact, bundler, OS, browser and assistive technology if relevant.
+    validations:
+      required: true
