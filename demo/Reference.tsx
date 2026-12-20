@@ -174,6 +174,7 @@ export function Reference({ selected }: { selected: string }) {
             document.activeElement !== input.current
          ) {
             e.preventDefault()
+            input.current?.focus()
             input.current?.select()
          }
       }
