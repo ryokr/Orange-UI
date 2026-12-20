@@ -141,7 +141,7 @@ export function Example() {
          <section className="hero">
             <div className="intro">
                <p className="eyebrow">
-                  <span /> PREACT 11 / v{version} PREVIEW
+                  <span /> PREACT 11 / v{version}
                </p>
                <h1>
                   Orange<span> UI</span>

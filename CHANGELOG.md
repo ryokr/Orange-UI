@@ -1,6 +1,6 @@
 # Changelog
 
-## 4.0.0 (unreleased)
+## 4.0.0 (2026-12-20)
 
 - Improved native button attribute forwarding, tab focus targeting, invalid input handling and keyboard focus indicators.
 - Added a searchable type reference, animated playground, theme controls and mobile previews.
