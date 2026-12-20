@@ -1,6 +1,6 @@
 # Contributing
 
-Start with the [development guide](GUIDE.md) and [architecture](BONE.md). Search existing issues before opening a new one. For a proposed API change, show the use case and a small example.
+Start with the [development guide](../docs/GUIDE.md) and [architecture](../docs/BONE.md). Search existing issues before opening a new one. For a proposed API change, show the use case and a small example.
 
 Use a focused branch and Conventional Commits such as `fix(tabs): skip disabled options`. Preserve public names and interaction semantics. Add a regression test for fixes and a live example for controls. Keep documentation with the change.
 

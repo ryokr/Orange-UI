@@ -12,7 +12,7 @@ try {
       errors.push(e)
       console.error(e)
    })
-   await page.goto(new URL('./Orange-UI.html', import.meta.url).href)
+   await page.goto(new URL('../artifacts/Orange-UI.html', import.meta.url).href)
    await page.getByRole('heading', { name: 'Orange UI' }).waitFor()
    await page.goto(server.resolvedUrls.local[0])
    const explore = page.getByRole('link', { name: /Explore components/ })
@@ -80,7 +80,7 @@ try {
    for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 850 })
       console.log(width, await page.evaluate(() => document.documentElement.scrollWidth))
-      await page.screenshot({ path: 'preview-' + width + '.png' })
+      await page.screenshot({ path: 'artifacts/preview-' + width + '.png' })
    }
    await page.getByText('Icons', { exact: true }).click()
    await page.locator('.glyphs button').first().waitFor()

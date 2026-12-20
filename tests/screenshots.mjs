@@ -7,7 +7,7 @@ try {
          colorScheme: width === 1280 ? 'light' : 'dark',
          reducedMotion: 'no-preference',
       })
-      await page.goto(new URL('../Orange-UI.html', import.meta.url).href)
+      await page.goto(new URL('../artifacts/Orange-UI.html', import.meta.url).href)
       await page.getByRole('slider', { name: 'Bloom spread' }).waitFor()
       await page.evaluate(() => document.fonts.ready)
       await page.waitForFunction(() => document.querySelector('.art')?.style.transform === '')

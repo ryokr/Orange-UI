@@ -105,6 +105,6 @@ export function Files() {
 
 ## Project
 
-[Contributing](https://github.com/ryokr/Orange-UI/blob/main/CONTRIBUTING.md) · [Architecture](https://github.com/ryokr/Orange-UI/blob/main/BONE.md) · [Development](https://github.com/ryokr/Orange-UI/blob/main/GUIDE.md) · [Support](https://github.com/ryokr/Orange-UI/blob/main/SUPPORT.md) · [Security](https://github.com/ryokr/Orange-UI/security/policy)
+[Contributing](https://github.com/ryokr/Orange-UI/blob/main/.github/CONTRIBUTING.md) · [Architecture](https://github.com/ryokr/Orange-UI/blob/main/docs/BONE.md) · [Development](https://github.com/ryokr/Orange-UI/blob/main/docs/GUIDE.md) · [Support](https://github.com/ryokr/Orange-UI/blob/main/.github/SUPPORT.md) · [Security](https://github.com/ryokr/Orange-UI/security/policy)
 
 Source is available under the [MIT license](https://github.com/ryokr/Orange-UI/blob/main/LICENSE). Microsoft Fluent System Icons retain their [separate license](https://github.com/ryokr/Orange-UI/blob/main/fluent-LICENSE.txt). The showcase uses [Barlow](https://github.com/ryokr/Orange-UI/blob/main/demo/public/Barlow-LICENSE.txt) and GSAP. Neither ships in the UI runtime.
