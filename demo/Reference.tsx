@@ -1,46 +1,258 @@
-import { PageHeader } from './PageHeader'
-import { useState } from 'preact/hooks'
-import { Input } from '@ryokr/ui'
+import { useEffect, useRef, useState } from 'preact/hooks'
+import { Button, FluentIcon, PATHS } from '@ryokr/ui'
+import { version } from '@ryokr/ui/package.json'
 import api from './api.generated.json'
 import { Copy } from './Copy'
+import './reference.css'
 
-export function Reference() {
+const groups = ['Components', 'Hooks', 'Utilities', 'Constants', 'Types', 'Icons']
+const entries = [...api.entries].sort((a, b) => groups.indexOf(a.kind) - groups.indexOf(b.kind) || a.name.localeCompare(b.name))
+type Entry = (typeof entries)[number]
+const examples: Record<string, string> = {
+   Button: '<Button variant="primary" type="submit">Save changes</Button>',
+   CheckboxRow: `import { useState } from 'preact/hooks'
+
+export function Preferences() {
+  const [enabled, setEnabled] = useState(false)
+  return (
+    <CheckboxRow
+      label="Email updates"
+      checked={enabled}
+      onChange={setEnabled}
+    />
+  )
+}`,
+   Input: '<Input label="Display name" placeholder="Your name" />',
+   Badge: '<Badge>New</Badge>',
+   Card: '<Card title="Workspace">Your projects</Card>',
+   Progress: '<Progress label="Upload" value={65} max={100} />',
+   DataTable:
+      '<DataTable\n  caption="Projects"\n  rows={[{ id: 1, name: "Orange UI" }]}\n  rowKey={(row) => row.id}\n  columns={[{ id: "name", label: "Project", cell: (row) => row.name }]}\n/>',
+}
+const types = new Set(entries.filter((e) => e.kind === 'Types').map((e) => e.name))
+function Syntax({ text, links }: { text: string; links?: boolean }) {
+   return (
+      <code>
+         {text.split(/('[^'\n]*'|"[^"\n]*"|[a-zA-Z_$][\w$]*|\b\d+\b|=>|[<>?=|:])/g).map((part, i) => {
+            if (!part || i % 2 === 0) return part
+            if (links && types.has(part))
+               return (
+                  <a className="typ" key={i} href={'#api/' + part}>
+                     {part}
+                  </a>
+               )
+            const token = /^['"]/.test(part)
+               ? 'str'
+               : /^(import|export|declare|type|const|from|function|interface|extends|readonly|keyof|typeof|in|as)$/.test(part)
+                 ? 'kw'
+                 : /^[A-Z]|^(string|number|boolean|void|undefined|null|true|false|unknown)$/.test(part)
+                   ? 'typ'
+                   : /^\w/.test(part)
+                     ? 'id'
+                     : 'op'
+            return (
+               <span className={token} key={i}>
+                  {part}
+               </span>
+            )
+         })}
+      </code>
+   )
+}
+function Code({ label, text }: { label: string; text: string }) {
+   return (
+      <div className="api-code">
+         <div>
+            <span>{label}</span>
+            <Copy text={text} label={'Copy ' + label} />
+         </div>
+         {/* biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard access to scrollable code. */}
+         <pre tabIndex={0}>
+            <Syntax text={text} />
+         </pre>
+      </div>
+   )
+}
+function Article({ entry }: { entry: Entry }) {
+   const { name, kind, group, props, signature } = entry
+   const [expanded, expand] = useState(false)
+   const usage =
+      'import ' + (kind === 'Types' ? 'type ' : '') + '{ ' + name + " } from '@ryokr/ui'" + (examples[name] ? '\n\n' + examples[name] : '')
+   const module = api.modules[group as keyof typeof api.modules]
+   return (
+      <article className="api-doc">
+         <div className="api-path">
+            {kind} <span>/</span> {group}
+         </div>
+         <div className="api-heading">
+            <h2>{name}</h2>
+            <Copy label="Copy permalink" text={location.href.split('#')[0] + '#api/' + name} />
+         </div>
+         <Code label={examples[name] ? 'Usage · TSX' : 'Import · TypeScript'} text={usage} />
+         {props.length > 0 && (
+            <section>
+               <h3>
+                  Props <small>{props.length}</small>
+               </h3>
+               <table>
+                  <thead>
+                     <tr>
+                        <th>Property</th>
+                        <th>Type</th>
+                        <th>Required</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {props.map((prop) => (
+                        <tr key={prop.name}>
+                           <th scope="row">
+                              <code>{prop.name}</code>
+                           </th>
+                           <td>
+                              <Syntax links text={prop.type} />
+                           </td>
+                           <td>{prop.optional ? 'No' : <strong>Yes</strong>}</td>
+                        </tr>
+                     ))}
+                  </tbody>
+               </table>
+            </section>
+         )}
+         <section>
+            <h3>Declaration</h3>
+            <Code label={name + ' · TypeScript'} text={signature} />
+         </section>
+         {signature !== module && (
+            <details onToggle={(e) => expand(e.currentTarget.open)}>
+               <summary>Full module · {group}.d.ts</summary>
+               {expanded && <Code label="declarations" text={module} />}
+            </details>
+         )}
+      </article>
+   )
+}
+export function Reference({ selected }: { selected: string }) {
    const [query, search] = useState('')
-   const [selected, pick] = useState('Button')
-   const all = Object.entries(api)
-   const matches = all.filter(([key, m]) => [key, ...m.names].some((n) => n.toLowerCase().includes(query.trim().toLowerCase())))
-   const shown = matches.find(([key]) => key === selected) ?? matches[0]
+   useEffect(() => {
+      search('')
+   }, [selected])
+   const input = useRef<HTMLInputElement>(null)
+   const term = query.trim().toLowerCase()
+   const matches = entries.filter((e) => [e.name, e.group, e.kind].some((s) => s.toLowerCase().includes(term)))
+   const shown =
+      matches.find((e) => e.name.toLowerCase() === term) || matches.find((e) => e.name === selected) || (term ? matches[0] : undefined)
+   useEffect(() => {
+      const shortcut = (e: KeyboardEvent) => {
+         if (
+            e.key === '/' &&
+            !(e.target instanceof HTMLSelectElement) &&
+            !e.metaKey &&
+            !e.ctrlKey &&
+            !e.altKey &&
+            document.activeElement !== input.current
+         ) {
+            e.preventDefault()
+            input.current?.select()
+         }
+      }
+      window.addEventListener('keydown', shortcut)
+      return () => window.removeEventListener('keydown', shortcut)
+   }, [])
+   useEffect(() => {
+      const list = document.querySelector<HTMLElement>('.api-list')
+      const active = list?.querySelector<HTMLElement>('[aria-current]')
+      if (
+         list &&
+         active &&
+         (active.offsetTop < list.scrollTop || active.offsetTop + active.offsetHeight > list.scrollTop + list.clientHeight)
+      )
+         list.scrollTop = active.offsetTop - list.clientHeight / 3
+   }, [shown?.name, term])
    return (
       <section className="reference">
-         <PageHeader
-            section="API"
-            title="API reference"
-            description="Find a component, hook or type. Optional props are marked with a question mark."
-         />
-         <Input label="Find an export" type="search" value={query} onInput={(e) => search(e.currentTarget.value)} />
-         <div className="api-layout">
-            <nav aria-label="Modules" className="api-list">
-               {matches.map(([key]) => (
-                  <button type="button" key={key} aria-pressed={key === shown?.[0]} onClick={() => pick(key)}>
-                     {key}
-                  </button>
-               ))}
-            </nav>
-            {shown ? (
-               <article>
-                  <div className="row">
-                     <h2>{shown[0]}</h2>
-                     <Copy label="Copy declarations" text={shown[1].source} />
-                  </div>
-                  {/* biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users scroll long lines here. */}
-                  <pre key={shown[0]} tabIndex={0}>
-                     <code>{shown[1].source}</code>
-                  </pre>
-               </article>
-            ) : (
-               <p role="status">No matching exports.</p>
+         <aside>
+            <div className="api-heading">
+               <h1>API reference</h1>
+               <small>v{version}</small>
+            </div>
+            <label className="api-search">
+               <FluentIcon path={PATHS.search} width={18} height={18} />
+               <input
+                  ref={input}
+                  type="search"
+                  placeholder="Find an export"
+                  aria-label="Find an export"
+                  value={query}
+                  onInput={(e) => search(e.currentTarget.value)}
+               />
+               <kbd>/</kbd>
+            </label>
+            {shown && (
+               <select
+                  className="api-picker"
+                  aria-label="Browse exports"
+                  value={shown.name}
+                  onChange={(e) => {
+                     location.hash = 'api/' + e.currentTarget.value
+                     search('')
+                  }}
+               >
+                  {groups.map((kind) => {
+                     const items = matches.filter((e) => e.kind === kind)
+                     return (
+                        items.length > 0 && (
+                           <optgroup label={kind} key={kind}>
+                              {items.map((e) => (
+                                 <option key={e.name} value={e.name}>
+                                    {e.name}
+                                 </option>
+                              ))}
+                           </optgroup>
+                        )
+                     )
+                  })}
+               </select>
             )}
-         </div>
+            <nav className="api-list" aria-label="Public exports">
+               {groups.map((kind) => {
+                  const items = matches.filter((e) => e.kind === kind)
+                  return (
+                     items.length > 0 && (
+                        <div key={kind}>
+                           <h2>
+                              {kind} <span>{items.length}</span>
+                           </h2>
+                           {items.map((e) => (
+                              <a
+                                 key={e.name}
+                                 href={'#api/' + e.name}
+                                 aria-current={shown === e ? 'page' : undefined}
+                                 onClick={() => search('')}
+                              >
+                                 {e.name}
+                              </a>
+                           ))}
+                        </div>
+                     )
+                  )
+               })}
+            </nav>
+         </aside>
+         {shown ? (
+            <Article key={shown.name} entry={shown} />
+         ) : (
+            <p role="status">
+               No matching exports.{' '}
+               <Button
+                  onClick={() => {
+                     search('')
+                     location.hash = 'api'
+                  }}
+               >
+                  Reset reference
+               </Button>
+            </p>
+         )}
       </section>
    )
 }

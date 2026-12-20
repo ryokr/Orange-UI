@@ -68,7 +68,7 @@ For SSR, render with Preact on the server and hydrate with matching props in the
 
 ## Component guide
 
-The [searchable reference](https://ryokr.github.io/Orange-UI/#api) lists prop types, callbacks, exported aliases and hooks from the build. Search by export, then read the corresponding declaration.
+The [searchable reference](https://ryokr.github.io/Orange-UI/#api) lists prop types, callbacks, exported aliases and hooks from the build. Explore the [Button props](https://ryokr.github.io/Orange-UI/#api/Button) and [DataTable example](https://ryokr.github.io/Orange-UI/#api/DataTable).
 
 | Task | Starting points |
 | --- | --- |

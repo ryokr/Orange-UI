@@ -111,13 +111,11 @@ main {
 }
 .topbar nav a:hover,
 .landing footer a:hover,
-.actions a:not(.explore):hover,
-.api-list button:hover {
+.actions a:not(.explore):hover {
    background: var(--bg-hover);
    color: var(--text-main);
 }
-.topbar nav a[aria-current],
-.api-list [aria-pressed="true"] {
+.topbar nav a[aria-current] {
    background: color-mix(in srgb, var(--primary-color) 14%, var(--canvas));
    color: var(--text-main);
 }
@@ -151,14 +149,12 @@ main {
 .page-actions {
    flex-wrap: wrap;
 }
-.reference,
 .library-page,
 .showcase {
    display: grid;
    gap: 18px;
    grid-template-columns: minmax(0, 1fr);
 }
-.reference article,
 .showcase-section,
 .pattern-grid .ui-surface,
 .glyphs button,
@@ -184,12 +180,10 @@ main > .ui-stack .ui-surface {
    line-height: 34px;
    color: var(--text-muted);
 }
-.icon-tools .ui-control,
-.reference > .ui-control {
+.icon-tools .ui-control {
    max-width: 460px;
 }
-.icon-tools input,
-.reference input {
+.icon-tools input {
    background: var(--panel);
    min-height: 40px;
 }
@@ -217,43 +211,6 @@ main > .ui-stack .ui-surface {
 .glyphs button:hover {
    border-color: var(--primary-color);
    background: var(--bg-hover);
-}
-.api-layout {
-   display: grid;
-   grid-template-columns: 240px minmax(0, 1fr);
-   gap: 20px;
-}
-.api-list {
-   display: flex;
-   flex-direction: column;
-   gap: 3px;
-   max-height: 60vh;
-   overflow: auto;
-   padding: 4px;
-}
-.api-list button {
-   border: 0;
-   border-radius: 9px;
-   background: none;
-   text-align: left;
-   padding: 9px 12px;
-   cursor: pointer;
-   font-weight: 500;
-}
-.reference article {
-   overflow: hidden;
-   align-self: start;
-}
-.reference .row {
-   border-bottom: 1px solid var(--line);
-   padding: 16px 20px;
-}
-.reference pre {
-   overflow: auto;
-   max-height: 52vh;
-   padding: 20px;
-   line-height: 1.7;
-   font-size: 13px;
 }
 @media (min-width: 960px) {
    .showcase {
@@ -298,19 +255,6 @@ main > .ui-stack .ui-surface {
    }
    .icon-tools .ui-control {
       grid-column: 1 / -1;
-   }
-   .api-layout {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 12px;
-   }
-   .api-list {
-      flex-direction: row;
-   }
-   .api-list button {
-      white-space: nowrap;
-   }
-   .reference pre {
-      padding: 14px;
    }
    main > .ui-stack .ui-surface {
       padding: 14px;

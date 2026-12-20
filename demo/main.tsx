@@ -61,6 +61,7 @@ function Icons() {
 function App() {
    const { mode, setMode } = useTheme()
    const [routeName, setRoute] = useState(location.hash)
+   const apiRoute = routeName === '#api' || routeName.startsWith('#api/')
    const [message, setMessage] = useState('')
    useEffect(() => {
       let timer: number
@@ -93,7 +94,11 @@ function App() {
             </a>
             <nav aria-label="Main">
                {['Components', 'Patterns', 'Icons', 'API'].map((name) => (
-                  <a key={name} href={'#' + name.toLowerCase()} aria-current={routeName === '#' + name.toLowerCase() ? 'page' : undefined}>
+                  <a
+                     key={name}
+                     href={'#' + name.toLowerCase()}
+                     aria-current={routeName === '#' + name.toLowerCase() || (name === 'API' && apiRoute) ? 'page' : undefined}
+                  >
                      {name}
                   </a>
                ))}
@@ -114,8 +119,8 @@ function App() {
                <Patterns />
             ) : routeName === '#components' ? (
                <UiShowcase />
-            ) : routeName === '#api' ? (
-               <Reference />
+            ) : apiRoute ? (
+               <Reference selected={routeName.split('/')[1] || 'Button'} />
             ) : (
                <Landing />
             )}

@@ -1,0 +1,276 @@
+.reference {
+   display: grid;
+   grid-template-columns: 264px minmax(0, 1fr);
+   gap: clamp(24px, 4vw, 64px);
+   padding-top: 20px;
+   align-items: start;
+}
+.reference aside {
+   position: sticky;
+   top: 92px;
+   display: flex;
+   flex-direction: column;
+   max-height: calc(100dvh - 110px);
+   border-right: 1px solid var(--line);
+   padding-right: 20px;
+   gap: 18px;
+}
+.api-heading,
+.api-search,
+.api-list h2,
+.api-code > div,
+.api-path {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+}
+.api-heading,
+.api-code > div,
+.api-list h2 {
+   justify-content: space-between;
+}
+.reference h1 {
+   font-size: 24px;
+   letter-spacing: -0.035em;
+}
+.reference small,
+.api-search kbd {
+   font:
+      12px Consolas,
+      monospace;
+   color: var(--text-muted);
+   background: var(--panel);
+   border: 1px solid var(--line);
+   border-radius: 6px;
+   padding: 3px 6px;
+}
+.api-search {
+   background: var(--panel);
+   border: 1px solid var(--border-strong);
+   border-radius: 10px;
+   padding: 10px 12px;
+}
+.api-search:focus-within {
+   outline: 2px solid var(--primary-color);
+}
+.api-search input {
+   min-width: 0;
+   flex: 1;
+   background: none;
+   border: 0;
+   outline: none;
+}
+.api-search input::placeholder {
+   color: var(--text-muted);
+}
+.api-list {
+   position: relative;
+   overflow: auto;
+   scrollbar-width: thin;
+   scrollbar-color: var(--border-strong) transparent;
+   padding: 0 8px 8px 0;
+}
+.api-list h2,
+.api-path {
+   font:
+      600 12px / 1.5 "Segoe UI",
+      sans-serif;
+   color: var(--text-muted);
+   letter-spacing: 0.08em;
+   text-transform: uppercase;
+}
+.api-list h2 {
+   padding: 12px 10px;
+}
+.api-list a {
+   display: block;
+   border-radius: 8px;
+   padding: 8px 10px;
+   overflow-wrap: anywhere;
+   font-weight: 500;
+}
+.api-list a:hover {
+   background: var(--bg-hover);
+}
+.api-list a:focus-visible {
+   outline-offset: -2px;
+}
+.api-list a[aria-current] {
+   background: color-mix(in srgb, var(--primary-color) 13%, var(--canvas));
+   font-weight: 650;
+   box-shadow: inset 3px 0 var(--primary-color);
+}
+.api-path:before {
+   content: "";
+   width: 8px;
+   height: 8px;
+   border-radius: 50%;
+   background: var(--primary-color);
+}
+.api-doc {
+   min-width: 0;
+   overflow-wrap: anywhere;
+   padding-top: 6px;
+}
+.api-doc h2 {
+   font-size: clamp(34px, 4vw, 54px);
+   letter-spacing: -0.04em;
+   line-height: 1.1;
+   margin: 12px 0 24px;
+}
+.api-doc h3 {
+   font-size: 23px;
+   margin: 30px 0 12px;
+   letter-spacing: -0.02em;
+}
+.api-doc small {
+   vertical-align: middle;
+}
+.api-doc .copy {
+   flex: none;
+}
+.api-code {
+   background: #19191f;
+   border-radius: 16px;
+   color: #f0eff5;
+   overflow: hidden;
+}
+.api-code > div {
+   padding: 9px 16px 9px 22px;
+   color: #c2c1cc;
+   border-bottom: 1px solid #38383e;
+   font-size: 13px;
+   font-weight: 600;
+}
+.api-code .copy:hover {
+   background: #393941;
+}
+.api-code pre {
+   padding: 18px 22px;
+   overflow: auto;
+   max-height: 55vh;
+   outline-offset: -3px;
+   tab-size: 3;
+}
+.api-doc code {
+   font:
+      13px / 1.8 Consolas,
+      "Courier New",
+      monospace;
+}
+.api-code .kw {
+   color: #d6aaff;
+}
+.api-code .str {
+   color: #a4e5bd;
+}
+.api-code .id {
+   color: #a5d6ff;
+}
+.api-code .typ {
+   color: #ffb476;
+}
+.api-code .op {
+   color: #bcbdd4;
+}
+.api-doc table {
+   width: 100%;
+   table-layout: fixed;
+   background: var(--panel);
+   border: 1px solid var(--line);
+   border-spacing: 0;
+   border-radius: 14px;
+   text-align: left;
+}
+.api-doc th,
+.api-doc td {
+   padding: 11px 16px;
+   vertical-align: top;
+}
+.api-doc tbody :is(th, td) {
+   border-top: 1px solid var(--line);
+}
+.api-doc thead,
+.api-doc td:last-child {
+   font-size: 13px;
+   color: var(--text-muted);
+}
+.api-doc th:first-child {
+   width: 28%;
+}
+.api-doc th:last-child {
+   width: 100px;
+}
+.api-doc th code {
+   font-weight: 700;
+}
+.api-doc td strong {
+   color: var(--text-main);
+}
+.api-doc td .typ {
+   color: color-mix(in srgb, #ae73ff 45%, var(--text-main));
+}
+.api-doc td .str {
+   color: color-mix(in srgb, #28b584 45%, var(--text-main));
+}
+.api-doc details {
+   margin-top: 18px;
+}
+.api-doc summary {
+   cursor: pointer;
+   font-weight: 600;
+   padding: 12px 0;
+}
+.api-picker {
+   display: none;
+}
+.api-doc td a {
+   text-decoration: underline;
+   text-underline-offset: 3px;
+}
+@media (max-width: 800px) {
+   .reference {
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: 8px;
+   }
+   .reference aside {
+      position: static;
+      padding: 0;
+      border: none;
+      gap: 10px;
+      max-height: none;
+   }
+   .api-list {
+      display: none;
+   }
+   .api-picker {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      color: var(--text-main);
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font: inherit;
+   }
+   .api-code pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+   }
+   .api-doc th,
+   .api-doc td {
+      padding: 9px 7px;
+   }
+   .api-doc th:last-child {
+      width: 74px;
+   }
+   .api-doc code {
+      font-size: 12px;
+   }
+   .api-code pre {
+      padding: 14px;
+   }
+   .api-search kbd {
+      display: none;
+   }
+}

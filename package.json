@@ -49,6 +49,7 @@
     "preact": "11.3.0",
     "preact-render-to-string": "6.8.4",
     "typescript": "7.0.2",
+    "typescript-parser": "npm:typescript@5.9.3",
     "vite": "8.4.2"
   },
   "description": "Themeable Preact components with TypeScript, animated Fluent icons, form controls, sliders and data tables.",
