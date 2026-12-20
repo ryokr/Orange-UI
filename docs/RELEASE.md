@@ -1,6 +1,6 @@
 # Releasing Orange UI
 
-The repository uses a fixed 4.0.x release line. The first candidate is 4.0.0. Subsequent updates increment the last number only. This is a project numbering convention. Keep updates backwards compatible and document changes in [CHANGELOG.md](CHANGELOG.md).
+The repository uses a fixed 4.0.x release line. The first release in this line was 4.0.0. Subsequent updates increment the last number only. This is a project numbering convention. Keep updates backwards compatible and document changes in [CHANGELOG.md](../CHANGELOG.md).
 
 ## Prepare and verify
 
