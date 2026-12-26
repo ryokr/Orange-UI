@@ -4,7 +4,7 @@ The repository uses a fixed 4.0.x release line. The first release in this line w
 
 ## First publication under the new name
 
-The last scoped release was 4.0.2. Before switching consumers, verify npm ownership of `orange-ui` and publish the reviewed 4.0.3 archive with an authorized npm account. Configure trusted publishing for the new package and verify a public installation. The existing version-sequence workflow expects a published version and applies to subsequent releases.
+For 4.0.3 only, the release workflow requires a public registry 404 for `orange-ui` and checks the version against the previous package, `@ryokr/ui`. A 404 does not establish ownership or publishing permission. Confirm the publisher configuration for the exact new package before triggering a release. Verify a public installation before switching consumers. Subsequent releases check the version history of `orange-ui`.
 
 ## Prepare and verify
 
