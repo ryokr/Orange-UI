@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks'
-import { FluentIcon, PATHS } from 'orange-ui'
+import { FluentIcon, PATHS } from '@ryokr/orange-ui'
 import { showToast } from './theme'
 export function Copy({ text, label = 'Copy code' }: { text: string; label?: string }) {
    const [done, set] = useState(false)

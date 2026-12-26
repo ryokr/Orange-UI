@@ -21,6 +21,6 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: orange-ui, Preact, bundler, OS, browser and assistive technology if relevant.
+      description: @ryokr/orange-ui, Preact, bundler, OS, browser and assistive technology if relevant.
     validations:
       required: true

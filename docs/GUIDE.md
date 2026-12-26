@@ -32,4 +32,4 @@ Use GroupedMenu for commands and DropdownMenu for selecting one value. Give sect
 
 ## Desktop integration
 
-Import DesktopProvider and controls from `orange-ui/desktop`. Pass a stable value such as `{ sprite: () => '/icons.svg' }` to the provider in each window. The sprite needs regular and filled symbols named after the glyph IDs in src/desktop/names.ts. Supply styles for the desktop classes. DropdownMenu requires choices.active and choices.open. Optional host callbacks provide scrollbars, overlay bounds, pending edits and toast state. Use the same entry for previewRef and Tooltip so both share the preview registry.
+Import DesktopProvider and controls from `@ryokr/orange-ui/desktop`. Pass a stable value such as `{ sprite: () => '/icons.svg' }` to the provider in each window. The sprite needs regular and filled symbols named after the glyph IDs in src/desktop/names.ts. Supply styles for the desktop classes. DropdownMenu requires choices.active and choices.open. Optional host callbacks provide scrollbars, overlay bounds, pending edits and toast state. Use the same entry for previewRef and Tooltip so both share the preview registry.

@@ -2,16 +2,16 @@ import type { RefObject } from 'preact'
 import { continuousScroll } from './continuousScroll'
 import { Copy } from './Copy'
 import { MotionStudy, PaletteStudy, IconStudy } from './Exhibits'
-import { version } from 'orange-ui/package.json'
+import { version } from '@ryokr/orange-ui/package.json'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
-import { Button, FluentIcon, PATHS, PillSlider, SegmentedPillChooser, FluentToggle, type ButtonVariant } from 'orange-ui'
+import { Button, FluentIcon, PATHS, PillSlider, SegmentedPillChooser, FluentToggle, type ButtonVariant } from '@ryokr/orange-ui'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { COLOR_THEMES, THEME_MODES, useTheme, showToast } from './theme'
 import './landing.css'
 gsap.registerPlugin(ScrollTrigger)
 
-const install = 'pnpm add orange-ui'
+const install = 'pnpm add @ryokr/orange-ui'
 const blades = Array.from({ length: 24 }, (_, i) => i)
 const initialSpread = 46
 const petalTransform = (i: number, amount: number) => 'rotate(' + i * 15 + 'deg) translateY(-' + amount * 0.23 + '%)'
@@ -105,7 +105,7 @@ export function Landing() {
       })
       return () => mm.revert()
    }, [])
-   const snippet = `import { Button } from 'orange-ui'
+   const snippet = `import { Button } from '@ryokr/orange-ui'
 
 export function Example() {
   return (
@@ -123,7 +123,7 @@ export function Example() {
                      <span /> PREACT 11 / v{version}
                   </p>
                   <h1>
-                     orange<span>-ui</span>
+                     Orange<span> UI</span>
                   </h1>
                   <p className="lead">A Preact toolkit for interfaces you can feel. Try the sliders, switch palettes and copy the code.</p>
                   <div className="actions">
@@ -228,7 +228,7 @@ export function Example() {
          </section>
          <footer className="row">
             <a href="https://github.com/ryokr/Orange-UI">GitHub ↗</a>
-            <a href="https://www.npmjs.com/package/orange-ui">npm ↗</a>
+            <a href="https://www.npmjs.com/package/@ryokr/orange-ui">npm ↗</a>
             <Button
                onClick={() => {
                   window.scrollTo(0, 0)

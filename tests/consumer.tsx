@@ -1,6 +1,6 @@
 /** @jsxImportSource preact */
-import { Button, DataTable, Input, GroupedMenu, PlaybackControls, PillSlider, type ButtonProps } from 'orange-ui'
-import { Dialog } from 'orange-ui/unstyled'
+import { Button, DataTable, Input, GroupedMenu, PlaybackControls, PillSlider, type ButtonProps } from '@ryokr/orange-ui'
+import { Dialog } from '@ryokr/orange-ui/unstyled'
 const button: ButtonProps = { children: 'Save', variant: 'primary', 'aria-label': 'Save' }
 export const Example = () => (
    <Dialog title="Files" onDismiss={() => {}}>

@@ -13,7 +13,7 @@ try {
       console.error(e)
    })
    await page.goto(new URL('../artifacts/orange-ui.html', import.meta.url).href)
-   await page.getByRole('heading', { name: 'orange-ui' }).waitFor()
+   await page.getByRole('heading', { name: 'Orange UI' }).waitFor()
    await page.goto(server.resolvedUrls.local[0])
    for (const width of [320, 390, 750, 768, 1024, 1280]) {
       await page.setViewportSize({ width, height: 800 })
@@ -217,7 +217,7 @@ try {
          document.documentElement.dataset.colorTheme = 'orange'
       }, theme)
       for (const [hash, title] of Object.entries({
-         home: 'orange-ui',
+         home: 'Orange UI',
          components: 'Component playground',
          icons: 'Fluent icons',
          api: 'API reference',

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { Button, DataTable, FluentIcon, Input, isAdjustmentWheel, PATHS, Pagination, Progress, Rating, Tabs } from 'orange-ui'
+import { Button, DataTable, FluentIcon, Input, isAdjustmentWheel, PATHS, Pagination, Progress, Rating, Tabs } from '@ryokr/orange-ui'
 import { h } from 'preact'
 import render from 'preact-render-to-string'
 import { formatDuration, formatTimecode } from '../dist/utils/formatDuration.js'
@@ -53,7 +53,7 @@ test('progress uses a noninteractive pill with bounded values', () => {
 })
 
 test('desktop controls use host sprites and preserve native class names', async () => {
-   const { DesktopProvider, Button, SearchField, DropdownMenu } = await import('orange-ui/desktop')
+   const { DesktopProvider, Button, SearchField, DropdownMenu } = await import('@ryokr/orange-ui/desktop')
    const view = render(
       h(
          DesktopProvider,

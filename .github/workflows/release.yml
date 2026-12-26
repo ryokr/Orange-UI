@@ -42,8 +42,8 @@ jobs:
           set -euo pipefail
           version=$(node -p 'require("./package.json").version')
           node tests/version.mjs
-          archive="./release/orange-ui-$version.tgz"
-          tar -xOf "$archive" package/package.json | jq -e --arg v "$version" '.name=="orange-ui" and .version==$v'
+          archive="./release/ryokr-orange-ui-$version.tgz"
+          tar -xOf "$archive" package/package.json | jq -e --arg v "$version" '.name=="@ryokr/orange-ui" and .version==$v'
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
             [[ "$GITHUB_REF" == "refs/tags/v$version" ]]
@@ -54,18 +54,18 @@ jobs:
           if [[ "$PUBLISH" == true ]]; then
             if [[ "$version" == "4.0.3" ]]; then
               # Continue the scoped version line only when the new name has no public package.
-              status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' https://registry.npmjs.org/orange-ui)
-              [[ "$status" == "404" ]] || { echo "::error::Expected an unpublished orange-ui package, got HTTP $status"; exit 1; }
+              status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' https://registry.npmjs.org/@ryokr%2Forange-ui)
+              [[ "$status" == "404" ]] || { echo "::error::Expected an unpublished @ryokr/orange-ui package, got HTTP $status"; exit 1; }
               npm view @ryokr/ui versions --json --prefer-online | node tests/version.mjs release
             else
-              npm view orange-ui versions --json --prefer-online | node tests/version.mjs release
+              npm view @ryokr/orange-ui versions --json --prefer-online | node tests/version.mjs release
             fi
             npm publish "$archive" --access public --ignore-scripts --provenance
             expected=$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)
             for attempt in {1..60}; do
-              actual=$(npm view "orange-ui@$version" dist.integrity --prefer-online --fetch-retries=0 2>/dev/null || true)
+              actual=$(npm view "@ryokr/orange-ui@$version" dist.integrity --prefer-online --fetch-retries=0 2>/dev/null || true)
               if [[ "$actual" == "sha512-$expected" ]]; then
-                echo "Verified orange-ui@$version on npm"
+                echo "Verified @ryokr/orange-ui@$version on npm"
                 exit 0
               fi
               sleep 6

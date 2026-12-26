@@ -1,8 +1,8 @@
 # Changelog
 
-## 4.0.3 (unreleased)
+## 4.0.3
 
-- Renamed the package to `orange-ui`. Replace the package name in dependencies and imports, keeping subpaths such as `/desktop` and `/unstyled` unchanged.
+- Moved from `@ryokr/ui` to `@ryokr/orange-ui`. Replace the package name in dependencies and imports, keeping subpaths such as `/desktop` and `/unstyled` unchanged.
 
 ## 4.0.2
 
