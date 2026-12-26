@@ -26,3 +26,7 @@ The read-only verify.yml workflow is shared between CI and Release. Pages write 
 GroupedMenu owns its trigger and uses the browser popover layer. It tracks viewport and anchor changes only while open. Toast retains its last message through dismissal using the internal useExit hook.
 
 Progress shares PillTrack with the interactive pill controls. Its progressbar role exposes bounded numeric values and omits aria-valuenow during indeterminate work.
+
+## Desktop controls
+
+The separate `@ryokr/ui/desktop` entry compiles from src/desktop/index.ts through tsc. It uses unprefixed classes and host-provided styles and sprites. It shares wheel handling, horizontal selection and exit timing with the standard entry. Keep host integrations in DesktopHost so neither entry depends on a desktop runtime.

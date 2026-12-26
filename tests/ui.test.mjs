@@ -1,9 +1,10 @@
-import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { Button, DataTable, FluentIcon, Input, isAdjustmentWheel, PATHS, Pagination, Progress, Rating, Tabs } from '@ryokr/ui'
 import { h } from 'preact'
 import render from 'preact-render-to-string'
-import { Progress, Button, Input, DataTable, Tabs, Pagination, Rating, PATHS, FluentIcon, isAdjustmentWheel } from '@ryokr/ui'
 import { formatDuration, formatTimecode } from '../dist/utils/formatDuration.js'
+
 test('server rendering preserves native button attributes and field descriptions', () => {
    const button = render(h(Button, { id: 'save', 'aria-label': 'Save', children: 'Save' }))
    assert.match(button, /id="save"/)
@@ -49,4 +50,20 @@ test('progress uses a noninteractive pill with bounded values', () => {
    assert.match(bar(1, 4), /25%/)
    assert.match(bar(1, 4), /ui-pill-fill/)
    assert.doesNotMatch(bar(NaN), /aria-valuenow|tabindex|NaN/i)
+})
+
+test('desktop controls use host sprites and preserve native class names', async () => {
+   const { DesktopProvider, Button, SearchField, DropdownMenu } = await import('@ryokr/ui/desktop')
+   const view = render(
+      h(
+         DesktopProvider,
+         { value: { sprite: () => '/icons.svg' } },
+         h(Button, { variant: 'primary' }, 'Save'),
+         h(SearchField, { label: 'Search', value: '' }),
+         h(DropdownMenu, { label: 'Theme', options: [{ value: 'light', label: 'Light' }], value: 'light' }),
+      ),
+   )
+   assert.match(view, /class="btn btn--primary"/)
+   assert.match(view, /icons.svg#search/)
+   assert.match(view, /<button(?=[^>]*class="dropdown-select")[^>]*\bdisabled\b/)
 })

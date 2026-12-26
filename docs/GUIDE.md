@@ -29,3 +29,7 @@ Verify that choosing an API export keeps the current search. The Pill variants g
 Use SearchField controls to name the results region by ID. PillSlider keyboardStep changes arrow increments independently from pointer input. Set ariaValueText for units and wheelRef for an external wheel target. PlaybackControls shows seek buttons only when their callbacks are supplied. Button onIntent runs on pointer entry and focus, so keep it idempotent. Dialog exiting disables interaction during dismissal. Unmount after the exit animation, immediately for reduced motion.
 
 Use GroupedMenu for commands and DropdownMenu for selecting one value. Give sections and items stable IDs. Set checked for a toggle and keepOpen for repeated actions. Arrow keys move between enabled items, Home and End move to the edges and Escape returns focus to the trigger.
+
+## Desktop integration
+
+Import DesktopProvider and controls from `@ryokr/ui/desktop`. Pass a stable value such as `{ sprite: () => '/icons.svg' }` to the provider in each window. The sprite needs regular and filled symbols named after the glyph IDs in src/desktop/names.ts. Supply styles for the desktop classes. DropdownMenu requires choices.active and choices.open. Optional host callbacks provide scrollbars, overlay bounds, pending edits and toast state. Use the same entry for previewRef and Tooltip so both share the preview registry.
