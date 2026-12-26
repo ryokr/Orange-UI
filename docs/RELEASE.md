@@ -1,10 +1,14 @@
-# Releasing Orange UI
+# Releasing orange-ui
 
 The repository uses a fixed 4.0.x release line. The first release in this line was 4.0.0. Subsequent updates increment the last number only. This is a project numbering convention. Keep updates backwards compatible and document changes in [CHANGELOG.md](../CHANGELOG.md).
 
+## First publication under the new name
+
+The last scoped release was 4.0.2. Before switching consumers, verify npm ownership of `orange-ui` and publish the reviewed 4.0.3 archive with an authorized npm account. Configure trusted publishing for the new package and verify a public installation. The existing version-sequence workflow expects a published version and applies to subsequent releases.
+
 ## Prepare and verify
 
-1. Review the currently published versions with `npm view @ryokr/ui versions --json`. If the local version is already published, run `pnpm version:next` once. It changes only package.json.
+1. Review the currently published versions with `npm view orange-ui versions --json`. If the local version is already published, run `pnpm version:next` once. It changes only package.json.
 2. Run `pnpm check` and `pnpm pack`. Review the package inventory. Update the changelog, then commit and merge the reviewed changes into main.
 3. Check CI and Pages. Run the **Release** workflow on main with **Publish** unchecked to verify a dry run. Neither ordinary pushes to main nor dry runs publish to npm.
 

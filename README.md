@@ -1,7 +1,7 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/ryokr/Orange-UI/main/docs/readme/mark.svg" width="82" alt="">
 </p>
-<h1 align="center">Orange UI</h1>
+<h1 align="center">orange-ui</h1>
 
 <p align="center">
   Themeable Preact components with TypeScript, Fluent icons and automatic CSS imports.
@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@ryokr/ui"><img alt="@ryokr/ui on npm" src="https://img.shields.io/npm/v/%40ryokr%2Fui?label=npm&amp;color=d84c00"></a>
+  <a href="https://www.npmjs.com/package/orange-ui"><img alt="orange-ui on npm" src="https://img.shields.io/npm/v/orange-ui?label=npm&amp;color=d84c00"></a>
   <a href="https://github.com/ryokr/Orange-UI/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/ryokr/Orange-UI/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/ryokr/Orange-UI/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-287b56"></a>
 </p>
@@ -32,7 +32,7 @@
 ## Install
 
 ```sh
-pnpm add @ryokr/ui preact@^11.3.0
+pnpm add orange-ui preact@^11.3.0
 ```
 
 Use **Preact 11.3 or later in the 11.x series** and a CSS-aware ESM bundler such as Vite. For TypeScript, set `"jsx": "react-jsx"` and `"jsxImportSource": "preact"`.
@@ -43,7 +43,7 @@ The browser entry loads the styles for the components you import. Your app suppl
 
 ```tsx
 import { useState } from 'preact/hooks'
-import { Button, Card, PillSlider } from '@ryokr/ui'
+import { Button, Card, PillSlider } from 'orange-ui'
 
 export function Volume() {
   const [level, setLevel] = useState(40)
@@ -60,7 +60,7 @@ export function Volume() {
 
 [Try the slider](https://ryokr.github.io/Orange-UI/#api/PillSlider) · [Browse icons](https://ryokr.github.io/Orange-UI/#icons) · [Explore workspace patterns](https://ryokr.github.io/Orange-UI/#patterns) · [Mobile preview](https://raw.githubusercontent.com/ryokr/Orange-UI/main/docs/mobile.png)
 
-[![Orange UI playground with the interactive orange bloom and theme controls](https://raw.githubusercontent.com/ryokr/Orange-UI/main/docs/home.png)](https://ryokr.github.io/Orange-UI/)
+[![orange-ui playground with the interactive orange bloom and theme controls](https://raw.githubusercontent.com/ryokr/Orange-UI/main/docs/home.png)](https://ryokr.github.io/Orange-UI/)
 
 ## Component guide
 
@@ -101,10 +101,10 @@ See [tokens.css](https://github.com/ryokr/Orange-UI/blob/main/src/styles/tokens.
 
 | Import | Behavior |
 | --- | --- |
-| `@ryokr/ui` | Typed browser modules with CSS. Node resolves the CSS-free ESM bundle for SSR. |
-| `@ryokr/ui/unstyled` | Same components without automatic CSS. Existing classes remain. |
-| `@ryokr/ui/styles.css` | Full stylesheet, including optional acrylic surfaces. Load once with the unstyled entry. |
-| `@ryokr/ui/desktop` | Desktop controls with host CSS, SVG sprites and menu integration. See the [DesktopProvider guide](https://github.com/ryokr/Orange-UI/blob/main/docs/GUIDE.md#desktop-integration). |
+| `orange-ui` | Typed browser modules with CSS. Node resolves the CSS-free ESM bundle for SSR. |
+| `orange-ui/unstyled` | Same components without automatic CSS. Existing classes remain. |
+| `orange-ui/styles.css` | Full stylesheet, including optional acrylic surfaces. Load once with the unstyled entry. |
+| `orange-ui/desktop` | Desktop controls with host CSS, SVG sprites and menu integration. See the [DesktopProvider guide](https://github.com/ryokr/Orange-UI/blob/main/docs/GUIDE.md#desktop-integration). |
 
 For SSR, render with Preact on the server and hydrate with matching props in the browser. Include client styles in the page. CommonJS callers can use dynamic `import()`. There is no separate CommonJS or React build. Native dialog, popover and modern CSS features require current browsers.
 
@@ -122,6 +122,6 @@ For SSR, render with Preact on the server and hydrate with matching props in the
 
 Source is available under the [MIT license](https://github.com/ryokr/Orange-UI/blob/main/LICENSE). Microsoft Fluent System Icons retain their [separate license](https://github.com/ryokr/Orange-UI/blob/main/fluent-LICENSE.txt). The showcase uses [Barlow](https://github.com/ryokr/Orange-UI/blob/main/demo/public/Barlow-LICENSE.txt) and GSAP. Neither ships in the UI runtime.
 
-The playground tracks `main`. Check [npm](https://www.npmjs.com/package/@ryokr/ui) for the published version and the [changelog](https://github.com/ryokr/Orange-UI/blob/main/CHANGELOG.md) for upcoming changes.
+The playground tracks `main`. Check [npm](https://www.npmjs.com/package/orange-ui) for the published version and the [changelog](https://github.com/ryokr/Orange-UI/blob/main/CHANGELOG.md) for upcoming changes.
 
 [Back to top ↑](#orange-ui)

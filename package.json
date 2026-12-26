@@ -1,6 +1,6 @@
 {
-  "name": "@ryokr/ui",
-  "version": "4.0.2",
+  "name": "orange-ui",
+  "version": "4.0.3",
   "type": "module",
   "files": [
     "dist",

@@ -1,6 +1,6 @@
 # Community conduct
 
-Orange UI uses GitHub issues, discussions and pull requests. Follow the [GitHub Community Guidelines](https://docs.github.com/en/site-policy/github-terms/github-community-guidelines).
+orange-ui uses GitHub issues, discussions and pull requests. Follow the [GitHub Community Guidelines](https://docs.github.com/en/site-policy/github-terms/github-community-guidelines).
 
 Critique implementation choices respectfully, make examples accessible, and protect other people's privacy. Avoid harassment, personal attacks and unsolicited promotion.
 

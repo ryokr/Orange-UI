@@ -1,6 +1,6 @@
 export type ColorTheme = 'orange' | 'aurora' | 'pastel' | 'cherry'
 export type ThemeMode = 'system' | 'dark' | 'light'
-import type { SegmentedOption } from '@ryokr/ui'
+import type { SegmentedOption } from 'orange-ui'
 
 export const THEME_MODES: SegmentedOption<ThemeMode>[] = [
    { id: 'system', name: 'System' },

@@ -4,7 +4,7 @@ import { Landing } from './Landing'
 import { Reference } from './Reference'
 import { render } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
-import { IconGradientDefs, Tooltip, Toast, FluentIcon, PATHS, Button, Input } from '@ryokr/ui'
+import { IconGradientDefs, Tooltip, Toast, FluentIcon, PATHS, Button, Input } from 'orange-ui'
 import './showcase.css'
 import './app.css'
 import { UiShowcase } from './UiShowcase'
@@ -92,7 +92,7 @@ function App() {
          <header className="topbar">
             <a className="brand" href="#home">
                <span />
-               Orange UI
+               orange-ui
             </a>
             <nav aria-label="Main">
                {['Components', 'Patterns', 'Icons', 'API'].map((name) => (
@@ -109,7 +109,7 @@ function App() {
                <a href="https://github.com/ryokr/Orange-UI" target="_blank" rel="noopener noreferrer">
                   GitHub <FluentIcon path={PATHS.openExternal} width={14} height={14} />
                </a>
-               <a href="https://www.npmjs.com/package/@ryokr/ui" target="_blank" rel="noopener noreferrer">
+               <a href="https://www.npmjs.com/package/orange-ui" target="_blank" rel="noopener noreferrer">
                   npm <FluentIcon path={PATHS.openExternal} width={14} height={14} />
                </a>
                <Button

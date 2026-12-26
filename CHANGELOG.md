@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.3 (unreleased)
+
+- Renamed the package to `orange-ui`. Replace the package name in dependencies and imports, keeping subpaths such as `/desktop` and `/unstyled` unchanged.
+
 ## 4.0.2
 
 - Added `@ryokr/ui/desktop` for Preact apps that supply their own CSS and icon sprites. DesktopProvider connects menus, scrollbars, overlays and notifications. The default entry remains unchanged.

@@ -2,7 +2,7 @@ import { PageHeader } from './PageHeader'
 import type { JSX } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
 import { useTheme, COLOR_THEMES, THEME_MODES, showToast, type ColorTheme, type ThemeMode } from './theme'
-import type { DockPosition } from '@ryokr/ui'
+import type { DockPosition } from 'orange-ui'
 import {
    Avatar,
    Button,
@@ -39,7 +39,7 @@ import {
    TextField,
    TimelinePill,
    WindowPositionDock,
-} from '@ryokr/ui'
+} from 'orange-ui'
 
 const DEMO_CARDS: CardChooserItem<'acrylic' | 'mica' | 'solid'>[] = [
    { id: 'acrylic', name: 'Acrylic', badge: 'BLUR', description: 'Translucent acrylic surface with backdrop vibrancy.' },
@@ -338,7 +338,7 @@ export const UiShowcase = (): JSX.Element => {
             title="Component playground"
             description="Switch palettes and test the controls with your mouse or keyboard."
          >
-            <Button variant="primary" onClick={() => showToast('Hello from Orange UI!')}>
+            <Button variant="primary" onClick={() => showToast('Hello from orange-ui!')}>
                <IconSparkles width={14} height={14} />
                <span>Trigger Toast</span>
             </Button>

@@ -31,7 +31,7 @@ import {
    Stat,
    InlineNotice,
    Tabs,
-} from '@ryokr/ui'
+} from 'orange-ui'
 const files = ['Aurora', 'Cherry', 'Amber', 'Forest', 'Stone', 'Lilac'].map((name, i) => ({ name, size: [26, 18, 35, 12, 8, 16][i] }))
 const options = ['Design', 'Engineering', 'Support'].map((label) => ({ value: label, label }))
 const used = files.reduce((sum, file) => sum + file.size, 0)

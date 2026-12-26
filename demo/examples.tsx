@@ -62,7 +62,7 @@ import {
    PATHS,
    richTooltipAttrs,
    type DockPosition,
-} from '@ryokr/ui'
+} from 'orange-ui'
 /** Trigger an action with a native button and a visual variant. */
 export function ButtonDemo() {
    const [saved, setSaved] = useState(false)
@@ -165,7 +165,7 @@ export function EmptyStateDemo() {
 /** Mark an item as a favorite or remove it from favorites. */
 export function FavoriteButtonDemo() {
    const [selected, set] = useState(false)
-   return <FavoriteButton item="Orange UI" selected={selected} onChange={set} />
+   return <FavoriteButton item="orange-ui" selected={selected} onChange={set} />
 }
 /** Switch a setting on or off. */
 export function FluentToggleDemo() {
@@ -174,7 +174,7 @@ export function FluentToggleDemo() {
 }
 /** Edit one line of text with a controlled value. */
 export function TextFieldDemo() {
-   const [value, set] = useState('Orange UI')
+   const [value, set] = useState('orange-ui')
    return <TextField label="Project" value={value} onChange={set} />
 }
 /** Edit longer text across multiple lines. */
@@ -403,7 +403,7 @@ export function DataTableDemo() {
       <DataTable
          caption="Projects"
          rows={[
-            { id: 1, name: 'Orange UI' },
+            { id: 1, name: 'orange-ui' },
             { id: 2, name: 'Showcase' },
          ]}
          rowKey={(row) => row.id}
@@ -547,7 +547,7 @@ export function GroupedMenuDemo() {
       <Stack>
          <GroupedMenu
             label="File actions"
-            header={{ title: 'Orange UI', subtitle: 'Design file' }}
+            header={{ title: 'orange-ui', subtitle: 'Design file' }}
             sections={[
                {
                   id: 'file',

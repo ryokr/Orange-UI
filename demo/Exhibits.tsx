@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks'
-import { Button, FluentIcon, FluentToggle, PATHS, PillSlider, SegmentedPillChooser } from '@ryokr/ui'
+import { Button, FluentIcon, FluentToggle, PATHS, PillSlider, SegmentedPillChooser } from 'orange-ui'
 import { COLOR_THEMES, useTheme } from './theme'
 import { Copy } from './Copy'
 import './exhibits.css'

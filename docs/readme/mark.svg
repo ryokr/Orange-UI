@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
-  <title>Orange UI bloom</title>
+  <title>orange-ui bloom</title>
   <defs>
     <linearGradient id="fill" x1="0" y1="0" x2=".6" y2="1">
       <stop stop-color="#ffca54"/><stop offset=".5" stop-color="#ff7415"/><stop offset="1" stop-color="#be3900"/>

@@ -1,7 +1,7 @@
 import * as examples from './examples'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
-import { Button, SearchField, Tooltip, richTooltipAttrs } from '@ryokr/ui'
-import { version } from '@ryokr/ui/package.json'
+import { Button, SearchField, Tooltip, richTooltipAttrs } from 'orange-ui'
+import { version } from 'orange-ui/package.json'
 import api from './api.generated.json'
 import { Copy } from './Copy'
 import './reference.css'
@@ -66,7 +66,7 @@ function Article({ entry }: { entry: Entry }) {
       kind === 'Pill variants'
          ? entries.filter((e) => e.kind === kind && e.name !== name)
          : entries.filter((e) => e.name !== name && (e.group === group || e.name === name + 'Props')).slice(0, 4)
-   const usage = 'import ' + (kind === 'Types' ? 'type ' : '') + '{ ' + name + " } from '@ryokr/ui'"
+   const usage = 'import ' + (kind === 'Types' ? 'type ' : '') + '{ ' + name + " } from 'orange-ui'"
    const module = api.modules[group as keyof typeof api.modules]
    return (
       <article className="api-doc">

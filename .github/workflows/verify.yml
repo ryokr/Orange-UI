@@ -24,7 +24,7 @@ jobs:
       - name: Check installed package in a clean project
         run: |
           pnpm pack --pack-destination "$RUNNER_TEMP"
-          archive="$RUNNER_TEMP/ryokr-ui-$(node -p 'require("./package.json").version').tgz"
+          archive="$RUNNER_TEMP/orange-ui-$(node -p 'require("./package.json").version').tgz"
           mkdir release
           cp "$archive" release/
           mkdir "$RUNNER_TEMP/consumer"
@@ -33,7 +33,7 @@ jobs:
           echo '{"private":true,"type":"module"}' > package.json
           pnpm add --prefer-offline "$archive" preact@11.3.0 vite@8.4.2 typescript@7.0.2
           pnpm exec tsc --noEmit --strict --jsx react-jsx --module nodenext --target es2022 consumer.tsx
-          node --input-type=module -e "import {Button,DataTable} from '@ryokr/ui'; import {Drawer} from '@ryokr/ui/unstyled'; console.log(Button.name,DataTable.name,Drawer.name)"
+          node --input-type=module -e "import {Button,DataTable} from 'orange-ui'; import {Drawer} from 'orange-ui/unstyled'; console.log(Button.name,DataTable.name,Drawer.name)"
           node bundle-test.mjs
       - uses: actions/upload-artifact@v7
         with:
@@ -44,7 +44,7 @@ jobs:
         with:
           name: showcase
           path: |
-            artifacts/Orange-UI.html
+            artifacts/orange-ui.html
             artifacts/preview-*.png
       - uses: actions/upload-pages-artifact@v3
         if: github.workflow == 'CI' && github.ref == 'refs/heads/main' && github.event_name == 'push'

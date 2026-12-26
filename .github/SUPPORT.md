@@ -5,4 +5,4 @@
 - For a reproducible defect or a feature proposal, [open an issue](https://github.com/ryokr/Orange-UI/issues/new/choose).
 - For security concerns, use [private reporting](SECURITY.md).
 
-For missing styles, check which package entry your bundler resolves. The unstyled entry requires an explicit stylesheet. For installation problems, compare `pnpm list @ryokr/ui` with `npm view @ryokr/ui version`.
+For missing styles, check which package entry your bundler resolves. The unstyled entry requires an explicit stylesheet. For installation problems, compare `pnpm list orange-ui` with `npm view orange-ui version`.

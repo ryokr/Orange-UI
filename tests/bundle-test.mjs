@@ -11,7 +11,7 @@ const { output } = await build({
             if (id === 'orange-probe') return process.cwd() + '/orange-probe.js'
          },
          load(id) {
-            if (id.endsWith('/orange-probe.js')) return "import { Button } from '@ryokr/ui'; console.log(Button)"
+            if (id.endsWith('/orange-probe.js')) return "import { Button } from 'orange-ui'; console.log(Button)"
          },
       },
    ],
