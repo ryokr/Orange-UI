@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.2
+
+- Added `@ryokr/ui/desktop` for Preact apps that supply their own CSS and icon sprites. DesktopProvider connects menus, scrollbars, overlays and notifications. The default entry remains unchanged.
+
 ## 4.0.1 (2026-12-26)
 
 - Added [GroupedMenu](https://ryokr.github.io/Orange-UI/#api/GroupedMenu) with labeled sections, checkable actions, keyboard navigation and focus restoration.

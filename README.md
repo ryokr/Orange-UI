@@ -104,6 +104,7 @@ See [tokens.css](https://github.com/ryokr/Orange-UI/blob/main/src/styles/tokens.
 | `@ryokr/ui` | Typed browser modules with CSS. Node resolves the CSS-free ESM bundle for SSR. |
 | `@ryokr/ui/unstyled` | Same components without automatic CSS. Existing classes remain. |
 | `@ryokr/ui/styles.css` | Full stylesheet, including optional acrylic surfaces. Load once with the unstyled entry. |
+| `@ryokr/ui/desktop` | Desktop controls with host CSS, SVG sprites and menu integration. See the [DesktopProvider guide](https://github.com/ryokr/Orange-UI/blob/main/docs/GUIDE.md#desktop-integration). |
 
 For SSR, render with Preact on the server and hydrate with matching props in the browser. Include client styles in the page. CommonJS callers can use dynamic `import()`. There is no separate CommonJS or React build. Native dialog, popover and modern CSS features require current browsers.
 
