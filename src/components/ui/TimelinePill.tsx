@@ -13,7 +13,15 @@ export interface TimelinePillProps {
    orientation?: 'horizontal' | 'vertical'
 }
 
-export function TimelinePill({ label, positionSeconds, durationSeconds, onSeek, onPrevious, onNext, orientation }: TimelinePillProps): JSX.Element {
+export function TimelinePill({
+   label,
+   positionSeconds,
+   durationSeconds,
+   onSeek,
+   onPrevious,
+   onNext,
+   orientation,
+}: TimelinePillProps): JSX.Element {
    const duration = Number.isFinite(durationSeconds) ? Math.max(0, durationSeconds) : 0
    const position = Number.isFinite(positionSeconds) ? Math.max(0, Math.min(positionSeconds, duration)) : 0
    const hasTrackScroll = Boolean(onPrevious || onNext)
@@ -35,6 +43,7 @@ export function TimelinePill({ label, positionSeconds, durationSeconds, onSeek, 
       <PillSlider
          className="ui-pill--progress"
          ariaLabel={label}
+         ariaValueText={formatDuration(position) + ' of ' + formatDuration(duration)}
          orientation={orientation}
          value={position}
          min={0}

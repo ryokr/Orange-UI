@@ -35,3 +35,13 @@
    display: grid;
    gap: 12px;
 }
+
+.ui-dialog[open][data-exiting="true"] {
+   animation: orangeDialogExit 0.16s var(--ease) both;
+}
+@keyframes orangeDialogExit {
+   to {
+      opacity: 0;
+      transform: translateY(5px);
+   }
+}

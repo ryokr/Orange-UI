@@ -89,28 +89,20 @@ export function computeTooltipPosition(
    const maxX = viewportRect.right - TOOLTIP_VIEWPORT_PAD
    const minY = viewportRect.top + TOOLTIP_VIEWPORT_PAD
    const maxY = viewportRect.bottom - TOOLTIP_VIEWPORT_PAD
-   const relLeft = rect.left - viewportRect.left
-   const relTop = rect.top - viewportRect.top
-
-   const besideRight = relLeft < 54 && rect.right + 8 + tipW <= maxX
-   const besideLeft = viewportRect.right - rect.right < 54 && rect.left - 8 - tipW >= minX
-   if (rect.width <= 48 && (besideRight || besideLeft)) {
-      const left = Math.round(besideRight ? rect.right + 8 : rect.left - tipW - 8)
-      const top = Math.round(Math.max(minY, Math.min(rect.top + (rect.height - tipH) / 2, maxY - tipH)))
-      return { left, top, side: besideRight ? 'right' : 'left' }
-   }
-
+   const SIDE_GAP = 8
+   const clampX = (x: number) => Math.max(minX, Math.min(x, maxX - tipW))
+   const clampY = (y: number) => Math.max(minY, Math.min(y, maxY - tipH))
    let left: number
    if (align === 'left') {
-      left = Math.round(Math.max(minX, Math.min(rect.left, maxX - tipW)))
+      left = clampX(rect.left)
    } else if (align === 'right') {
-      left = Math.round(Math.max(minX, Math.min(rect.right - tipW, maxX - tipW)))
+      left = clampX(rect.right - tipW)
    } else {
       let anchorX = rect.left + rect.width / 2
       if (rect.width > 240 && Number.isFinite(pointerX) && pointerX >= rect.left && pointerX <= rect.right) {
          anchorX = Math.max(rect.left + 24, Math.min(pointerX, rect.right - 24))
       }
-      left = Math.round(Math.max(minX, Math.min(anchorX - tipW / 2, maxX - tipW)))
+      left = clampX(anchorX - tipW / 2)
    }
 
    const GAP = 6
@@ -119,24 +111,13 @@ export function computeTooltipPosition(
    const fitsAbove = aboveY >= minY
    const fitsBelow = belowY + tipH <= maxY
 
-   if (relTop < 48) {
-      const top = fitsBelow ? belowY : Math.max(minY, Math.min(maxY - tipH, belowY))
-      return { left, top, side: 'below' }
-   }
+   // Keep edge buttons clear of their horizontal neighbors, even while gliding.
+   if (fitsBelow && (!fitsAbove || (isGliding && lastSide === 'below'))) return { left, top: belowY, side: 'below' }
+   if (fitsAbove) return { left, top: aboveY, side: 'above' }
 
-   let side: 'above' | 'below'
-   if (isGliding && lastSide === 'above' && fitsAbove) {
-      side = 'above'
-   } else if (isGliding && lastSide === 'below' && fitsBelow) {
-      side = 'below'
-   } else if (fitsAbove) {
-      side = 'above'
-   } else if (fitsBelow) {
-      side = 'below'
-   } else {
-      side = aboveY - minY >= maxY - (belowY + tipH) ? 'above' : 'below'
-   }
-
-   const top = side === 'above' ? Math.max(minY, aboveY) : Math.min(maxY - tipH, belowY)
-   return { left, top, side }
+   const top = clampY(rect.top + (rect.height - tipH) / 2)
+   if (rect.right + SIDE_GAP + tipW <= maxX) return { left: rect.right + SIDE_GAP, top, side: 'right' }
+   if (rect.left - SIDE_GAP - tipW >= minX) return { left: rect.left - SIDE_GAP - tipW, top, side: 'left' }
+   const above = rect.top - minY >= maxY - rect.bottom
+   return { left, top: clampY(above ? aboveY : belowY), side: above ? 'above' : 'below' }
 }

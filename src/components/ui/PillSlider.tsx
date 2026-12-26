@@ -1,4 +1,12 @@
-import type { ComponentChildren, JSX, RefObject, TargetedKeyboardEvent, TargetedMouseEvent, TargetedPointerEvent, TargetedWheelEvent } from 'preact'
+import type {
+   ComponentChildren,
+   JSX,
+   RefObject,
+   TargetedKeyboardEvent,
+   TargetedMouseEvent,
+   TargetedPointerEvent,
+   TargetedWheelEvent,
+} from 'preact'
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks'
 import { isAdjustmentWheel } from '../../utils/wheel.js'
 
@@ -9,6 +17,9 @@ export const PILL_SLIDER_RESET_HINT = 'Drag or scroll to adjust · Double-click 
 export interface PillSliderProps {
    className?: string
    orientation?: 'horizontal' | 'vertical'
+   ariaValueText?: string
+   keyboardStep?: number
+   wheelRef?: RefObject<HTMLElement | null>
    ariaLabel?: string
    value?: number
    min?: number
@@ -37,6 +48,9 @@ export const PillSlider = ({
    className = '',
    orientation = 'horizontal',
    ariaLabel,
+   ariaValueText,
+   keyboardStep,
+   wheelRef,
    value = 0,
    min = 0,
    max = 100,
@@ -95,7 +109,7 @@ export const PillSlider = ({
    const hasWheelStep = wheelStep > 0
 
    useEffect(() => {
-      const el = rootRef.current
+      const el = (wheelRef ?? rootRef).current
       if (!el || disabled || !hasWheelStep) return
 
       const onWheel = (e: WheelEvent): void => {
@@ -118,7 +132,7 @@ export const PillSlider = ({
 
       el.addEventListener('wheel', onWheel, { passive: false })
       return () => el.removeEventListener('wheel', onWheel)
-   }, [disabled, hasWheelStep, rootRef])
+   }, [disabled, hasWheelStep, rootRef, wheelRef])
 
    const computeFromPointer = useCallback((clientX: number, clientY: number): ComputedSliderPosition => {
       const cur = latestRef.current
@@ -221,7 +235,9 @@ export const PillSlider = ({
       (e: TargetedKeyboardEvent<HTMLDivElement>): void => {
          if (disabled) return
          const cur = latestRef.current
-         const keyStep = (cur.step > 0 ? cur.step : cur.range / 100) * (e.shiftKey ? 5 : 1)
+         const keyStep =
+            (keyboardStep && keyboardStep > 0 && Number.isFinite(keyboardStep) ? keyboardStep : cur.step > 0 ? cur.step : cur.range / 100) *
+            (e.shiftKey ? 5 : 1)
          let target: number
          if (e.key === 'ArrowRight' || e.key === 'ArrowUp') target = cur.clampedValue + keyStep
          else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') target = cur.clampedValue - keyStep
@@ -234,7 +250,7 @@ export const PillSlider = ({
          cur.onInput?.(next)
          void cur.onChange?.(next)
       },
-      [disabled, defaultValue],
+      [disabled, defaultValue, keyboardStep],
    )
 
    const renderInnerContent = (): ComponentChildren => {
@@ -273,6 +289,7 @@ export const PillSlider = ({
          aria-valuemin={min}
          aria-valuemax={max}
          aria-valuenow={clampedValue}
+         aria-valuetext={ariaValueText}
          aria-disabled={disabled}
          className={`${rootClasses} ${defaultFraction !== null ? 'ui-pill--has-default' : ''}`.trim()}
          style={{

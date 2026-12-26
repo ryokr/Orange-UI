@@ -223,7 +223,16 @@ export function PillSliderDemo() {
    const [value, set] = useState(60)
    return (
       <Stack>
-         <PillSlider ariaLabel="Volume" value={value} min={0} max={100} onInput={set} centerContent={value + '%'} />
+         <PillSlider
+            ariaLabel="Volume"
+            ariaValueText={value + ' percent'}
+            keyboardStep={5}
+            value={value}
+            min={0}
+            max={100}
+            onInput={set}
+            centerContent={value + '%'}
+         />
          <PillSlider
             className="ui-pill--progress"
             ariaLabel="Level"
@@ -253,7 +262,19 @@ export function PillSliderDemo() {
 /** Toggle playback and optionally provide track navigation. */
 export function PlaybackControlsDemo() {
    const [playing, set] = useState(false)
-   return <PlaybackControls label="Sample track" playing={playing} onToggle={() => set(!playing)} />
+   const [time, seek] = useState(45)
+   return (
+      <Stack>
+         <PlaybackControls
+            label="Sample track"
+            playing={playing}
+            onToggle={() => set(!playing)}
+            onBackTen={() => seek((t) => Math.max(0, t - 10))}
+            onForwardThirty={() => seek((t) => Math.min(180, t + 30))}
+         />
+         <TimelinePill label="Position" positionSeconds={time} durationSeconds={180} onSeek={seek} />
+      </Stack>
+   )
 }
 /** Fit columns into the available width. */
 export function ResponsiveGridDemo() {

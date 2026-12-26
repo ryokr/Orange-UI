@@ -246,6 +246,8 @@ function TimelineExamples(): JSX.Element {
          <div className="showcase-player">
             <PlaybackControls
                label="Timeline preview controls"
+               onBackTen={() => setPosition((t) => Math.max(0, t - 10))}
+               onForwardThirty={() => setPosition((t) => Math.min(track.duration, t + 30))}
                playing={playing}
                onPrevious={trackIndex > 0 ? () => selectTrack(trackIndex - 1) : undefined}
                onNext={trackIndex < PREVIEW_TRACKS.length - 1 ? () => selectTrack(trackIndex + 1) : undefined}

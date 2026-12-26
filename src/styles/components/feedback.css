@@ -150,3 +150,13 @@
    line-height: 1.42;
    color: var(--text-muted);
 }
+
+.ui-toast[data-exiting="true"] {
+   animation: orangeToastExit 0.16s var(--ease) both;
+}
+@keyframes orangeToastExit {
+   to {
+      opacity: 0;
+      transform: translate(-50%, 8px);
+   }
+}

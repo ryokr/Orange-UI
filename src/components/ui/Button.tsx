@@ -12,6 +12,7 @@ export interface ButtonProps extends Omit<JSX.IntrinsicElements['button'], 'clas
    title?: string
    ariaLabel?: string
    className?: string
+   onIntent?: () => void
    onClick?: (e: TargetedMouseEvent<HTMLButtonElement>) => void
    children: ComponentChildren
 }
@@ -25,6 +26,7 @@ export const Button = ({
    title,
    ariaLabel,
    className = '',
+   onIntent,
    onClick,
    children,
    ...props
@@ -42,6 +44,14 @@ export const Button = ({
    return (
       <button
          {...props}
+         onPointerEnter={(event) => {
+            props.onPointerEnter?.(event)
+            if (!disabled) onIntent?.()
+         }}
+         onFocus={(event) => {
+            props.onFocus?.(event)
+            if (!disabled) onIntent?.()
+         }}
          type={type}
          className={classes}
          disabled={disabled}

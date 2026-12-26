@@ -212,6 +212,7 @@ export function Reference({ selected }: { selected: string }) {
             <div ref={field} className="api-search">
                <SearchField
                   label="Find an export"
+                  controls="api-results"
                   value={query}
                   resultCount={term ? matches.length : undefined}
                   onChange={(value) => {
@@ -248,7 +249,7 @@ export function Reference({ selected }: { selected: string }) {
                   })}
                </select>
             )}
-            <nav className="api-list" aria-label="Public exports">
+            <nav id="api-results" className="api-list" aria-label="Public exports">
                {groups.map((kind) => {
                   const items = matches.filter((e) => e.kind === kind)
                   return (

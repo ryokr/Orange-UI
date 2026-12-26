@@ -3,13 +3,14 @@ import { useId, useLayoutEffect, useRef } from 'preact/hooks'
 import { IconClose } from './Icons.js'
 
 export interface DialogProps {
+   exiting?: boolean
    title: string
    onDismiss: () => void
    children: ComponentChildren
 }
 
 /** Mount to open. The caller unmounts the dialog on dismissal. */
-export function Dialog({ title, onDismiss, children }: DialogProps): JSX.Element {
+export function Dialog({ exiting, title, onDismiss, children }: DialogProps): JSX.Element {
    const ref = useRef<HTMLDialogElement>(null)
    const titleId = useId()
    useLayoutEffect(() => {
@@ -20,11 +21,13 @@ export function Dialog({ title, onDismiss, children }: DialogProps): JSX.Element
    return (
       <dialog
          ref={ref}
+         data-exiting={exiting}
+         inert={exiting}
          className="ui-dialog"
          aria-labelledby={titleId}
          onCancel={(event) => {
             event.preventDefault()
-            onDismiss()
+            if (!exiting) onDismiss()
          }}
       >
          <header className="ui-dialog-header">

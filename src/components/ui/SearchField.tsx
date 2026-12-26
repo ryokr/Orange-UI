@@ -6,10 +6,11 @@ export interface SearchFieldProps {
    label: string
    value: string
    onChange: (value: string) => void
+   controls?: string
    resultCount?: number
 }
 
-export function SearchField({ label, value, onChange, resultCount }: SearchFieldProps): JSX.Element {
+export function SearchField({ label, value, onChange, resultCount, controls }: SearchFieldProps): JSX.Element {
    const input = useRef<HTMLInputElement>(null)
    function clear(): void {
       onChange('')
@@ -25,6 +26,7 @@ export function SearchField({ label, value, onChange, resultCount }: SearchField
             type="search"
             className="ui-search-input"
             aria-label={label}
+            aria-controls={controls}
             placeholder={label}
             value={value}
             onInput={(e) => onChange(e.currentTarget.value)}

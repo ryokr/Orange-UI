@@ -128,8 +128,25 @@
 }
 
 .ui-playback-button {
-   width: 26px;
-   height: 26px;
+   width: 32px;
+   height: 32px;
+   display: grid;
+   place-items: center;
+   padding: 0;
+   border: 1px solid transparent;
+   border-radius: 50%;
+   background: transparent;
+   color: var(--text-main);
+   cursor: pointer;
+   transition:
+      background-color 0.15s var(--ease),
+      transform 0.15s var(--ease);
+}
+.ui-playback-button:enabled:hover {
+   background: var(--bg-hover);
+}
+.ui-playback-button:enabled:active {
+   transform: scale(0.94);
 }
 
 .ui-playback-button:disabled {
