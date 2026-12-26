@@ -1,14 +1,12 @@
 # Changelog
 
-## Unreleased
+## 4.0.1 (2026-12-26)
 
-- Added GroupedMenu with labeled sections, optional icons, checkable actions and keyboard navigation.
-
-- Added optional playback seeks, slider keyboard and wheel controls, accessible value text and search associations. Buttons support intent callbacks. Dialog and toast exits respect reduced motion. Tooltips prefer vertical space before falling back to the sides.
-
-- Render Progress with the shared pill track and accessible progressbar semantics. Updated field, checkbox, navigation and interaction styles.
-
-- Preserve nested button styles in drawers and alerts. Theme password and file picker hover states.
+- Added [GroupedMenu](https://ryokr.github.io/Orange-UI/#api/GroupedMenu) with labeled sections, checkable actions, keyboard navigation and focus restoration.
+- Added optional 10-second rewind and 30-second forward actions to PlaybackControls. PillSlider now supports separate keyboard increments, an external wheel target and accessible value descriptions.
+- Added Button intent callbacks, SearchField result associations and Dialog exit states. Improved tooltip placement and toast dismissal.
+- Updated form controls, navigation and hover styles. Progress now uses the shared pill track with a progressbar role. If you target the native progress element in CSS or tests, use the progressbar role instead.
+- Added searchable API previews with copyable TSX examples, responsive navigation and smoother showcase animations.
 
 ## 4.0.0 (2026-12-20)
 
