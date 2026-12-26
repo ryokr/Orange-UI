@@ -23,4 +23,6 @@ Barlow is a showcase-only font. Its Latin 700 WOFF2 is bundled locally. The site
 Vite uses its built-in Oxc JSX transform with the Preact runtime for both builds. No prerender plugin is required.
 The read-only verify.yml workflow is shared between CI and Release. Pages write permissions exist only on the deployment job in ci.yml.
 
+GroupedMenu owns its trigger and uses the browser popover layer. It tracks viewport and anchor changes only while open. Toast retains its last message through dismissal using the internal useExit hook.
+
 Progress shares PillTrack with the interactive pill controls. Its progressbar role exposes bounded numeric values and omits aria-valuenow during indeterminate work.

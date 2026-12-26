@@ -1,0 +1,79 @@
+.ui-grouped-menu {
+   position: fixed;
+   inset: auto;
+   margin: 0;
+   padding: 5px;
+   width: max-content;
+   min-width: min(224px, 100vw - 16px);
+   max-width: min(320px, 100vw - 16px);
+   overflow: auto;
+   overscroll-behavior: contain;
+   background: var(--bg-flyout);
+   color: var(--text-main);
+   border: 1px solid var(--border-strong);
+   border-radius: var(--radius-md);
+   box-shadow: var(--shadow-flyout);
+   font: inherit;
+   box-sizing: border-box;
+}
+.ui-grouped-menu small {
+   color: var(--text-muted);
+   font-size: 12px;
+}
+.ui-grouped-menu fieldset {
+   margin: 0;
+   padding: 0;
+   min-width: 0;
+   border: 0;
+}
+.ui-menu-header,
+.ui-grouped-menu fieldset > small {
+   display: grid;
+   gap: 3px;
+   padding: 7px 10px;
+}
+.ui-grouped-menu fieldset:not(:first-child) {
+   border-top: 1px solid var(--border-subtle);
+   padding-top: 4px;
+   margin-top: 4px;
+}
+.ui-grouped-menu button {
+   display: grid;
+   grid-template-columns: 18px 1fr auto;
+   align-items: center;
+   gap: 10px;
+   width: 100%;
+   padding: 8px 10px;
+   background: transparent;
+   border: none;
+   border-radius: var(--radius-sm);
+   cursor: pointer;
+   color: inherit;
+   text-align: start;
+   font: inherit;
+   overflow-wrap: anywhere;
+   transition: background-color 0.15s var(--ease);
+}
+.ui-grouped-menu button span:first-child {
+   display: grid;
+   place-items: center;
+}
+.ui-grouped-menu button:enabled:is(:hover, :focus) {
+   background: var(--bg-hover);
+}
+.ui-grouped-menu button:focus-visible {
+   outline: 2px solid var(--primary-color);
+   outline-offset: -2px;
+}
+.ui-grouped-menu button[data-variant="danger"] {
+   color: var(--destructive-text);
+}
+.ui-grouped-menu button:disabled {
+   opacity: 0.5;
+   cursor: default;
+}
+@media (prefers-reduced-motion: no-preference) {
+   .ui-grouped-menu:popover-open {
+      animation: orangeDropdownFadeIn 0.12s var(--ease);
+   }
+}

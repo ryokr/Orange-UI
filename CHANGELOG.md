@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added GroupedMenu with labeled sections, optional icons, checkable actions and keyboard navigation.
+
 - Added optional playback seeks, slider keyboard and wheel controls, accessible value text and search associations. Buttons support intent callbacks. Dialog and toast exits respect reduced motion. Tooltips prefer vertical space before falling back to the sides.
 
 - Render Progress with the shared pill track and accessible progressbar semantics. Updated field, checkbox, navigation and interaction styles.

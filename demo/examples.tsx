@@ -23,6 +23,7 @@ import {
    PillSlider,
    PlaybackControls,
    ResponsiveGrid,
+   GroupedMenu,
    GridRow,
    SearchField,
    SegmentedPillChooser,
@@ -537,4 +538,33 @@ export function DrawerDemo() {
 /** Reveal contextual information beside a trigger. */
 export function PopoverDemo() {
    return <Popover label="Storage details">115 MB of 250 MB used</Popover>
+}
+/** Organize related actions and checkable preferences in a keyboard-accessible menu. */
+export function GroupedMenuDemo() {
+   const [favorite, setFavorite] = useState(false)
+   const [status, setStatus] = useState('Ready')
+   return (
+      <Stack>
+         <GroupedMenu
+            label="File actions"
+            header={{ title: 'Orange UI', subtitle: 'Design file' }}
+            sections={[
+               {
+                  id: 'file',
+                  label: 'File',
+                  items: [
+                     { id: 'open', label: 'Open', icon: 'folderOpen', onSelect: () => setStatus('Opened') },
+                     { id: 'save', label: 'Save', disabled: true, onSelect: () => setStatus('Saved') },
+                     { id: 'favorite', label: 'Favorite', checked: favorite, keepOpen: true, onSelect: () => setFavorite(!favorite) },
+                  ],
+               },
+               {
+                  id: 'manage',
+                  items: [{ id: 'remove', label: 'Remove', variant: 'danger', onSelect: () => setStatus('Removed from preview') }],
+               },
+            ]}
+         />
+         <span role="status">{status}</span>
+      </Stack>
+   )
 }

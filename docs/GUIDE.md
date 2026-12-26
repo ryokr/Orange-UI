@@ -27,3 +27,5 @@ The browser suite runs axe-core across all five showcase routes at mobile and de
 Verify that choosing an API export keeps the current search. The Pill variants group includes horizontal, vertical, compact, setting, timeline and read-only progress examples.
 
 Use SearchField controls to name the results region by ID. PillSlider keyboardStep changes arrow increments independently from pointer input. Set ariaValueText for units and wheelRef for an external wheel target. PlaybackControls shows seek buttons only when their callbacks are supplied. Button onIntent runs on pointer entry and focus, so keep it idempotent. Dialog exiting disables interaction during dismissal. Unmount after the exit animation, immediately for reduced motion.
+
+Use GroupedMenu for commands and DropdownMenu for selecting one value. Give sections and items stable IDs. Set checked for a toggle and keepOpen for repeated actions. Arrow keys move between enabled items, Home and End move to the edges and Escape returns focus to the trigger.

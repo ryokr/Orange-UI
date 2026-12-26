@@ -2,7 +2,8 @@ import { cpSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 
 // Add static imports only to browser modules. Node and declaration files remain CSS-free.
 const groups = {
-   buttons: 'Button Dialog PlaybackControls Surfaces',
+   'grouped-menu': 'GroupedMenu',
+   buttons: 'GroupedMenu Button Dialog PlaybackControls Surfaces',
    navigation: 'Navigation',
    inputs: 'Inputs',
    surfaces: 'Surfaces',
