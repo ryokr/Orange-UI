@@ -52,14 +52,7 @@ jobs:
           fi
           npm publish "$archive" --access public --ignore-scripts --dry-run
           if [[ "$PUBLISH" == true ]]; then
-            if [[ "$version" == "4.0.3" ]]; then
-              # Continue the scoped version line only when the new name has no public package.
-              status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' https://registry.npmjs.org/@ryokr%2Forange-ui)
-              [[ "$status" == "404" ]] || { echo "::error::Expected an unpublished @ryokr/orange-ui package, got HTTP $status"; exit 1; }
-              npm view @ryokr/ui versions --json --prefer-online | node tests/version.mjs release
-            else
-              npm view @ryokr/orange-ui versions --json --prefer-online | node tests/version.mjs release
-            fi
+            npm view @ryokr/orange-ui versions --json --prefer-online | node tests/version.mjs release
             npm publish "$archive" --access public --ignore-scripts --provenance
             expected=$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)
             for attempt in {1..60}; do

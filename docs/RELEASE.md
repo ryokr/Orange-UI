@@ -2,9 +2,7 @@
 
 The repository uses a fixed 4.0.x release line. The first release in this line was 4.0.0. Subsequent updates increment the last number only. This is a project numbering convention. Keep updates backwards compatible and document changes in [CHANGELOG.md](../CHANGELOG.md).
 
-## First publication under the new name
-
-For 4.0.3 only, the release workflow requires a public registry 404 for `@ryokr/orange-ui` and checks the version against the previous package, `@ryokr/ui`. A 404 does not establish ownership or publishing permission. Confirm the publisher configuration for the exact new package before triggering a release. Verify a public installation before switching consumers. Subsequent releases check the version history of `@ryokr/orange-ui`.
+The first release under `@ryokr/orange-ui` was 4.0.3. Keep `@ryokr/ui` available for existing consumers. Configure the trusted publisher on the new package before the next automated release.
 
 ## Prepare and verify
 
