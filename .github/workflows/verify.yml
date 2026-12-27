@@ -46,7 +46,7 @@ jobs:
           path: |
             artifacts/orange-ui.html
             artifacts/preview-*.png
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: github.workflow == 'CI' && github.ref == 'refs/heads/main' && github.event_name == 'push'
         with:
           path: demo/dist
